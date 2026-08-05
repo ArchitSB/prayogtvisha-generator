@@ -1,0 +1,469 @@
+{
+  "$id": "prayogtvisha/design-tokens",
+  "version": "1.1.0",
+  "sources": {
+    "spec": {
+      "document": "Prayogtvisha design-system-draftv2.pdf",
+      "status": "draft",
+      "self_labelled_version": "header 'DESIGN SYSTEM · v2'; footer 'Kiko & Friends Design System v5.0'; §03 lineage 'Rajdhani (v3.1)' -> 'Baloo 2 (v5.0)'",
+      "sections_encoded": ["01 Font 1 Title", "02 Font 2 Headers & Body", "03 Font 3 SFX", "04 Type Scale", "05 Colour Palette", "06 Character Mapping", "07 Lettering Rules", "08 Design Tokens"]
+    },
+    "asbuilt": {
+      "document": "Tara's Tong Trouble Digital.pdf",
+      "status": "delivered work",
+      "page_size_pt": [595.276, 841.89],
+      "pages": 3,
+      "extraction_method": "PyMuPDF 1.28 — embedded font names, span point sizes, span colours, vector fill/stroke rects, image bboxes; page renders at 110dpi for visual layout",
+      "note": "Predates spec v2. Where the two disagree, this is the default (see conflict_policy)."
+    }
+  },
+
+  "conflict_policy": {
+    "rule": "Where the design system PDF (spec) and the shipped comic (asbuilt) disagree, BOTH values are encoded. Nothing is silently resolved.",
+    "default_source": "asbuilt",
+    "resolution_shape": "A conflicted value is an object { spec, asbuilt, default, value, conflict_id }. `value` is always a copy of whichever of spec/asbuilt `default` names, so a renderer can read `.value` and ignore the rest.",
+    "configurability": "A build may override globally with render.source_preference = 'asbuilt' | 'spec', or per-token via render.overrides['<token>'].",
+    "exceptions_to_default": [
+      {
+        "conflict_ids": ["C1", "C6", "C7"],
+        "subject": "font families",
+        "default_source": "spec",
+        "reason": "The as-built faces are not usable by a pipeline: NF-PAGKAKI-Full and CanvaSchoolFontRegular are Canva-platform proprietary (not licensable, not on Google Fonts), the dialogue face is embedded as unnamed Type3 vector outlines so it cannot be identified at all, and Comic Sans MS is a Microsoft core font. Defaulting to as-built here would make the pipeline unbuildable. The operator separately and explicitly designated Rozha One as the title family.",
+        "flagged": true
+      }
+    ]
+  },
+
+  "constants": {
+    "RENDER_SCALE_A4": 0.62,
+    "RENDER_SCALE_A4_derivation": "A4 portrait width 595.276pt / spec reference canvas width 960pt = 0.620079, rounded to 0.62 as the canonical named constant.",
+    "RENDER_SCALE_SLIDE": 1.0,
+    "usage": "Never inline 0.62. Read this constant. pt_a4 = round(pt_ref * RENDER_SCALE_A4, 1)."
+  },
+
+  "conflicts": {
+    "_note": "Registry mirroring ASSUMPTIONS.md at the repo root. Inline values cite these ids.",
+    "C1": { "title": "Title font family", "spec": "Rozha One (per §01 metadata; §01's name string is find-and-replace corrupted to 'MUKTA')", "asbuilt": "NF-PAGKAKI-Full @45pt #003468", "default": "spec", "confidence": "high", "needs_client_confirmation": "no", "note": "Operator-confirmed. Exception to default-to-asbuilt: see conflict_policy.exceptions_to_default." },
+    "C2": { "title": "Primary navy", "spec": "#243063", "asbuilt": "#003468", "default": "asbuilt", "confidence": "high", "needs_client_confirmation": "no" },
+    "C3": { "title": "Type scale baseline", "spec": "§04 tokens on a 960x540pt canvas (speech 22pt, masthead 72pt, sfx-lg 48pt)", "asbuilt": "A4 measured (speech 14pt, masthead 45pt, SFX 30.4pt)", "default": "asbuilt", "confidence": "high", "needs_client_confirmation": "no", "note": "The two agree to within 2% once RENDER_SCALE_A4 is applied — three independent slots corroborate. asbuilt is default per policy, but the delta is negligible." },
+    "C4": { "title": "Dialogue ink", "spec": "--navy-800 #1D264F (text_primary)", "asbuilt": "#231F20 (most bubbles), #232323, #000000", "default": "asbuilt", "confidence": "medium", "needs_client_confirmation": "yes", "note": "As-built is inconsistent across three near-blacks — likely three different lettering passes, not a decision." },
+    "C5": { "title": "Panel / box frame stroke", "spec": "--stroke-comic 3px solid #444243", "asbuilt": "4.5pt solid #000000 (only measurable vector frames: p1 student-info box, p2 tier-3 collage frames)", "default": "asbuilt", "confidence": "medium", "needs_client_confirmation": "yes", "note": "Most panel borders are baked into the raster art and cannot be measured." },
+    "C6": { "title": "Dialogue font family", "spec": "Mukta Regular 400", "asbuilt": "unnamed embedded Type3 vector outlines @14pt", "default": "spec", "confidence": "medium", "needs_client_confirmation": "yes", "note": "The as-built face is unidentifiable by construction — outlines carry no family name. Exception to default-to-asbuilt." },
+    "C7": { "title": "SFX font family", "spec": "Baloo 2", "asbuilt": "CanvaSchoolFontRegular @30.4pt #1D1612", "default": "spec", "confidence": "high", "needs_client_confirmation": "no", "note": "Exception to default-to-asbuilt: Canva-proprietary." },
+    "C8": { "title": "Emphasis mechanism", "spec": "weight 700, never caps, never size", "asbuilt": "ALL CAPS stressed words, no bold spans anywhere", "default": "hybrid", "confidence": "medium", "needs_client_confirmation": "yes" },
+    "C9": { "title": "Interruption / trail-off punctuation", "spec": "double-dash '--'; whisper ends '...'", "asbuilt": "zero double-dashes; trailing '..' and '...' used interchangeably; up to '!!!!'", "default": "hybrid", "confidence": "medium", "needs_client_confirmation": "yes" },
+    "C10": { "title": "Worksheet register", "spec": "absent — v2 has no worksheet surface", "asbuilt": "headings 20pt, body/chips/labels 18pt, page no. 15pt, blues #8AC0EF and #9CC3E6", "default": "asbuilt", "confidence": "high", "needs_client_confirmation": "yes", "note": "Gap rather than conflict: the spec never covers this surface, so as-built is the only source." },
+    "C11": { "title": "Page format", "spec": "absent — v2 never states a page size", "asbuilt": "A4 portrait 595.276 x 841.89pt, ~12.4pt margins", "default": "asbuilt", "confidence": "high", "needs_client_confirmation": "no" },
+    "C12": { "title": "Skin-tone and neutral ramps", "spec": "absent from the palette", "asbuilt": "#F5A693, #FFB9A5, #626368, #7C716F, #D9D2E8, #F7E08A used in illustrations and annotated on §08's own callouts", "default": "asbuilt", "confidence": "high", "needs_client_confirmation": "yes", "note": "The spec's own illustration callouts cite hexes the spec does not tokenise." },
+    "C13": { "title": "Suvarna Tai's relation to Tara", "spec": "§07 SFX key says 'Grandma'; §04 sample string says 'Grandmother held the cup with both hands'", "asbuilt": "Tara says 'But maa..'; p3 says 'what Tara, Kiko and Maa discovered'; art shows a grey-haired woman in reading glasses", "bible": "'Widowed young, she raised Tara' — reads as mother or unrelated community elder", "default": "grandmother", "confidence": "high", "needs_client_confirmation": "no", "note": "One character, not two. 'Maa' is affectionate address. Owns Sari Orange #DD663B. Full write-up in ASSUMPTIONS.md §A5; character detail in characters.json." }
+  },
+
+  "canvas": {
+    "reference": {
+      "name": "spec reference canvas",
+      "width_pt": 960,
+      "height_pt": 540,
+      "aspect": "16:9",
+      "rationale": "The §04 point sizes are only self-consistent on a 16:9 slide canvas. Every pt_ref in this file is expressed here."
+    },
+    "targets": {
+      "comic_a4_portrait": {
+        "width_pt": 595.276,
+        "height_pt": 841.89,
+        "scale_from_reference": "@constants.RENDER_SCALE_A4",
+        "margin_pt": 12.4,
+        "margin_source": "asbuilt (measured: left 12.4, right 12.5, top 10.5, bottom 10.4)",
+        "corroboration": [
+          "--t-speech 22 x 0.62 = 13.6 vs 14.0 measured (+2.6%)",
+          "--t-masthead 72 x 0.62 = 44.6 vs 45.0 measured (+0.8%)",
+          "--t-sfx-lg 48 x 0.62 = 29.8 vs 30.4 measured (+2.1%)"
+        ]
+      },
+      "slide_16x9": { "width_pt": 960, "height_pt": 540, "scale_from_reference": "@constants.RENDER_SCALE_SLIDE" },
+      "worksheet_a4_portrait": {
+        "width_pt": 595.276,
+        "height_pt": 841.89,
+        "scale_from_reference": "@constants.RENDER_SCALE_A4",
+        "note": "Same sheet as the comic but its own type register — see type_scale.worksheet and conflict C10."
+      }
+    },
+    "rounding": "Round scaled sizes to 1dp. Never round below a register minimum (lettering_rules.minimums)."
+  },
+
+  "fonts": {
+    "title": {
+      "family": { "spec": "Rozha One", "asbuilt": "NF-PAGKAKI-Full", "default": "spec", "value": "Rozha One", "conflict_id": "C1" },
+      "role": "comic mastheads, chapter openers, arc titles, cover branding, worksheet banner",
+      "foundry": "Indian Type Foundry (ITF)",
+      "foundry_location": "Ahmedabad, Gujarat, India (est. 2009)",
+      "classification": "Devanagari-influenced high-contrast display serif",
+      "weights_available": [400],
+      "weights_permitted": [400],
+      "display_only": true,
+      "google_fonts": "https://fonts.google.com/specimen/Rozha+One",
+      "license": "SIL OFL 1.1",
+      "corruption_note": "§01 is headed 'MUKTA — Title' but its metadata block describes a single-weight-400 high-contrast ITF display serif, which Mukta is not. The same find-and-replace bug appears in §02 ('Mukta handles every typographic job that Mukta and Baloo 2 do not') and §04 ('Mukta handles all heading and body roles; ... Mukta handles all comic titles'), confirming Font 1's name was overwritten document-wide. §01's metadata survived and identifies Rozha One.",
+      "do_not_use_for": ["speech bubbles", "narration", "captions", "SFX", "body copy", "anything below the title minimum"]
+    },
+    "body": {
+      "family": { "spec": "Mukta", "asbuilt": "unnamed Type3 outlines", "default": "spec", "value": "Mukta", "conflict_id": "C6" },
+      "role": "all headers, body copy, speech bubbles, narration, captions, whispers, footnotes, slide headings, slide body, data labels",
+      "foundry": "Ek Type Collective",
+      "foundry_location": "Mumbai, Maharashtra, India",
+      "classification": "Mono-linear humanist sans",
+      "weights_available": [200, 300, 400, 500, 600, 700, 800],
+      "weight_names": { "200": "ExtraLight", "300": "Light", "400": "Regular", "500": "Medium", "600": "SemiBold", "700": "Bold", "800": "ExtraBold" },
+      "weight_roles": {
+        "200": "attribution, footnotes, smallest caption text",
+        "300": "whisper balloons, secondary captions, metadata",
+        "400": "speech bubble body, narration",
+        "500": "slide body copy",
+        "600": "card titles, data labels, panel subheadings, micro panel annotations",
+        "700": "headings, in-bubble emphasis",
+        "800": "display headings, slide titles"
+      },
+      "script_support": ["Devanagari", "Gujarati", "Gurmukhi", "Tamil", "Latin"],
+      "script_variants": {
+        "Devanagari": { "family": "Mukta", "languages": ["Hindi", "Marathi", "Nepali", "Sanskrit"] },
+        "Gujarati": { "family": "Mukta Vaani", "languages": ["Gujarati"], "note": "§02 credits say 'Mukta Vaani'; the §02 specimen card says 'Mukta Bhai'. Google Fonts ships Mukta Vaani." },
+        "Gurmukhi": { "family": "Mukta Mahee", "languages": ["Punjabi"] },
+        "Tamil": { "family": "Mukta Malar", "languages": ["Tamil"] }
+      },
+      "google_fonts": "https://fonts.google.com/specimen/Mukta",
+      "license": "SIL OFL 1.1",
+      "localisation_note": "§02: a Hindi, Marathi, Punjabi or Tamil edition needs only a swap to the matching script variant at identical weights."
+    },
+    "sfx": {
+      "family": { "spec": "Baloo 2", "asbuilt": "CanvaSchoolFontRegular", "default": "spec", "value": "Baloo 2", "conflict_id": "C7" },
+      "role": "sound effects, action words, panel energy",
+      "foundry": "Ek Type Collective",
+      "foundry_location": "Mumbai, Maharashtra, India",
+      "classification": "Spurless rounded display with ink-pooling Devanagari joins",
+      "weights_available": [400, 500, 600, 700, 800],
+      "variable_font": true,
+      "variable_axis": "wght 400-800 continuous",
+      "script_support": ["Devanagari", "Gujarati", "Bengali", "Gurmukhi", "Kannada", "Telugu", "Malayalam", "Tamil", "Odia", "Urdu", "Latin"],
+      "google_fonts": "https://fonts.google.com/specimen/Baloo+2",
+      "license": "SIL OFL 1.1",
+      "pairing_note": "§03/§07: Baloo 2 and Mukta are both Ek Type and share proportion grammar.",
+      "replaces": "Rajdhani (superseded SFX font, spec lineage v3.1)"
+    },
+    "asbuilt_inventory": {
+      "_note": "Every font actually embedded in the shipped comic, with where it was used. Kept for forensics; none is permitted in generated work.",
+      "NF-PAGKAKI-Full": { "used_for": ["p1 masthead 'TARA'S TONG TROUBLE' @45pt", "p3 banner 'LET'S THINK LIKE TARA !' @45pt"], "color": "#003468", "status": "Canva-proprietary" },
+      "Baloo-Regular": { "used_for": ["p3 exercise headings @20pt", "p3 table chip labels @18pt", "p3 row labels @18pt", "p3 'BONUS:' @18pt"], "colors": ["#003468", "#FEFEFE", "#8AC0EF"], "status": "superseded by Baloo 2" },
+      "Type3 (unnamed outlines)": { "used_for": ["all p1/p2 dialogue @14pt", "p3 body and questions @18pt", "page numbers @15pt", "p1 student-info labels @14.5-15pt"], "colors": ["#000000", "#231F20", "#232323", "#FFFFFF"], "status": "vectorised; family unrecoverable" },
+      "CanvaSchoolFontRegular": { "used_for": ["p2 SFX 'SWOOSH' @30.4pt"], "color": "#1D1612", "status": "Canva-proprietary" },
+      "BryndanWrite": { "used_for": ["p1 in-art signage 'GENERAL STORE' @17.2pt"], "color": "#4C2620", "status": "in-art lettering" },
+      "ComicSansMS": { "used_for": ["p2 in-art signage 'JEWELLERY' @20.7pt / 'CORNER' @16.2pt"], "color": "#231F20", "status": "Microsoft core font" }
+    },
+    "forbidden": {
+      "families": ["NF-PAGKAKI-Full", "Baloo-Regular", "CanvaSchoolFontRegular", "BryndanWrite", "Comic Sans MS", "Rajdhani"],
+      "allowlist": ["Rozha One", "Mukta", "Mukta Vaani", "Mukta Mahee", "Mukta Malar", "Baloo 2"],
+      "check": "LT009 — fail the build if any font embedded in the output PDF is outside the allowlist."
+    }
+  },
+
+  "type_scale": {
+    "_units": "pt_ref is on the 960x540 spec canvas. pt_a4_spec = round(pt_ref * RENDER_SCALE_A4, 1). pt_a4_asbuilt is measured from the shipped comic, null where nothing comparable was measured. pt_a4 is the render value and follows conflict_policy (asbuilt when present).",
+    "comic": {
+      "--t-masthead":    { "font": "title", "weight": 400, "pt_ref": 72, "pt_a4_spec": 44.6, "pt_a4_asbuilt": 45.0, "pt_a4": 45.0, "conflict_id": "C3", "role": "cover masthead", "case": "upper" },
+      "--t-ch-title":    { "font": "title", "weight": 400, "pt_ref": 52, "pt_a4_spec": 32.2, "pt_a4_asbuilt": null, "pt_a4": 32.2, "role": "chapter title", "case": "upper" },
+      "--t-arc-title":   { "font": "title", "weight": 400, "pt_ref": 40, "pt_a4_spec": 24.8, "pt_a4_asbuilt": null, "pt_a4": 24.8, "role": "arc / issue title", "case": "upper" },
+      "--t-sfx-mega":    { "font": "sfx", "weight": 800, "pt_ref": 64, "pt_a4_spec": 39.7, "pt_a4_asbuilt": null, "pt_a4": 39.7, "pt_ref_is_minimum": true, "role": "mega SFX (explosions)" },
+      "--t-sfx-lg":      { "font": "sfx", "weight": 700, "pt_ref": 48, "pt_a4_spec": 29.8, "pt_a4_asbuilt": 30.4, "pt_a4": 30.4, "conflict_id": "C3", "role": "large SFX (big actions)", "asbuilt_evidence": "'SWOOSH' on p2 @30.4pt — the shipped comic's only SFX" },
+      "--t-sfx-mid":     { "font": "sfx", "weight": 600, "pt_ref": 36, "pt_a4_spec": 22.3, "pt_a4_asbuilt": null, "pt_a4": 22.3, "role": "mid SFX", "source": "§03 specimen table only; no --t- token in §04" },
+      "--t-sfx-sm":      { "font": "sfx", "weight": 500, "pt_ref": 30, "pt_a4_spec": 18.6, "pt_a4_asbuilt": null, "pt_a4": 18.6, "role": "panel action tag", "spec_internal_conflict": "§03 lists this slot at 28pt, §04 at 30pt. Using §04 (it is the token table)." },
+      "--t-sfx-ambient": { "font": "sfx", "weight": 400, "pt_ref": 22, "pt_a4_spec": 13.6, "pt_a4_asbuilt": null, "pt_a4": 13.6, "role": "ambient panel sound" },
+      "--t-speech":      { "font": "body", "weight": 400, "pt_ref": 22, "pt_a4_spec": 13.6, "pt_a4_asbuilt": 14.0, "pt_a4": 14.0, "conflict_id": "C3", "role": "speech bubble body", "case": "sentence" },
+      "--t-emphasis":    { "font": "body", "weight": 700, "pt_ref": 22, "pt_a4_spec": 13.6, "pt_a4_asbuilt": 14.0, "pt_a4": 14.0, "conflict_id": "C3", "role": "in-bubble emphasis", "rule": "identical point size to --t-speech; emphasis changes weight or case only" },
+      "--t-narration":   { "font": "body", "weight": 400, "pt_ref": 20, "pt_a4_spec": 12.4, "pt_a4_asbuilt": null, "pt_a4": 12.4, "role": "narration box", "asbuilt_note": "The shipped comic contains ZERO narration boxes — all 21 lettering units are speech. Unverifiable as-built." },
+      "--t-caption":     { "font": "body", "weight": 600, "pt_ref": 16, "pt_a4_spec": 9.9, "pt_a4_asbuilt": null, "pt_a4": 9.9, "role": "caption, label, metadata, micro annotation" },
+      "--t-whisper":     { "font": "body", "weight": 300, "pt_ref": 15, "pt_a4_spec": 9.3, "pt_a4_asbuilt": null, "pt_a4": 9.3, "role": "whisper balloon" },
+      "--t-footnote":    { "font": "body", "weight": 200, "pt_ref": 14, "pt_a4_spec": 8.7, "pt_a4_asbuilt": null, "pt_a4": 8.7, "role": "attribution, source, legal note" },
+      "--t-page-number": { "font": "body", "weight": 400, "pt_ref": 24.2, "pt_a4_spec": 15.0, "pt_a4_asbuilt": 15.0, "pt_a4": 15.0, "role": "folio", "source": "asbuilt only — spec has no folio token; pt_ref back-derived as 15.0 / RENDER_SCALE_A4" },
+      "--t-in-art-sign": { "font": "body", "weight": 700, "pt_ref": 27.7, "pt_a4_spec": 17.2, "pt_a4_asbuilt": 17.2, "pt_a4": 17.2, "role": "signage lettered inside the artwork (shop boards, shelf labels)", "source": "asbuilt only — measured 17.2pt ('GENERAL STORE') and 20.7/16.2pt ('JEWELLERY CORNER'); spec has no in-art register", "note": "Hand-lettered in the shipped comic. Treat as illustration, not typesetting, unless the client wants it tokenised." }
+    },
+    "worksheet": {
+      "_source": "asbuilt only (conflict C10 — the spec has no worksheet surface)",
+      "--w-banner":     { "font": "title", "weight": 400, "pt_a4": 45.0, "role": "worksheet banner ('LET'S THINK LIKE TARA !')", "case": "upper", "color_ref": "title_navy" },
+      "--w-ex-heading": { "font": "body", "weight": 700, "pt_a4": 20.0, "role": "exercise heading ('EXERCISE 1: WHAT DID TARA SEE?')", "case": "upper", "color_ref": "title_navy" },
+      "--w-sub":        { "font": "body", "weight": 700, "pt_a4": 18.0, "role": "sub-heading ('BONUS: Draw your tong below!')", "case": "sentence", "color_ref": "title_navy" },
+      "--w-chip-label": { "font": "body", "weight": 700, "pt_a4": 18.0, "role": "table header chip label", "case": "upper", "color": "#FEFEFE", "on_fill": "title_navy" },
+      "--w-row-label":  { "font": "body", "weight": 700, "pt_a4": 18.0, "role": "table row label (WOOD / GLASS / STEEL)", "case": "upper", "color": "#8AC0EF" },
+      "--w-body":       { "font": "body", "weight": 400, "pt_a4": 18.0, "role": "instructions, question stems, 'My answer:' rules", "case": "sentence", "color": "#232323" }
+    },
+    "slide": {
+      "--t-pres-h1":   { "font": "body", "weight": 800, "pt_ref": 40, "permitted_range_pt_ref": [36, 44], "role": "slide heading" },
+      "--t-pres-h2":   { "font": "body", "weight": 700, "pt_ref": 30, "role": "slide sub-section heading" },
+      "--t-pres-body": { "font": "body", "weight": 500, "pt_ref": 22, "minimum_pt_ref": 20, "role": "slide body copy" }
+    }
+  },
+
+  "deprecated_title_scale": {
+    "_note": "§01 'Title Display Scale' and §07 'One size per hierarchy level' give a second, incompatible title set. §04 is canonical (operator decision), so these are traceability only and MUST NOT be used. Under RENDER_SCALE_A4 they would give a 49.6pt masthead vs the 45pt actually shipped — further evidence §04 is the right baseline.",
+    "cover_masthead_pt_ref": 80,
+    "chapter_title_pt_ref": 56,
+    "issue_banner_pt_ref": 44,
+    "arc_act_title_pt_ref": 36,
+    "superseded_by": ["--t-masthead", "--t-ch-title", "--t-arc-title"]
+  },
+
+  "color": {
+    "primary_navy": {
+      "_conflict": "C2 — the whole ramp is derived from the base, so an as-built base of #003468 implies a re-derived ramp. Only the base is measured; the other nine stops exist in spec form only.",
+      "base_token": "--navy-700",
+      "base": { "spec": "#243063", "asbuilt": "#003468", "default": "asbuilt", "value": "#003468", "conflict_id": "C2" },
+      "ramp_spec": {
+        "navy-900": { "hex": "#161D3B", "role": "darkest ink" },
+        "navy-800": { "hex": "#1D264F", "role": "dark text" },
+        "navy-700": { "hex": "#243063", "role": "primary base" },
+        "navy-600": { "hex": "#454F7A", "role": "hover" },
+        "navy-500": { "hex": "#666E92", "role": "muted text" },
+        "navy-400": { "hex": "#9298B1", "role": "placeholder" },
+        "navy-300": { "hex": "#B2B7C8", "role": "border" },
+        "navy-200": { "hex": "#D3D6E0", "role": "dividers" },
+        "navy-100": { "hex": "#EDEEF3", "role": "bg tint" },
+        "navy-50":  { "hex": "#F8F9FA", "role": "page bg" }
+      },
+      "ramp_asbuilt": {
+        "navy-700": { "hex": "#003468", "role": "primary base", "measured_in": ["p1 masthead", "p3 banner", "p3 exercise headings", "p3 table chip fills", "p3 'BONUS:'"] },
+        "_note": "Only the base was measurable. The remaining nine stops are NOT re-derived here — doing so would invent values. Until the client confirms, a renderer using the as-built base should either (a) use the spec ramp for the other stops and accept the hue shift, or (b) request a re-derived as-built ramp. Flagged in ASSUMPTIONS.md."
+      }
+    },
+    "secondary_amber": {
+      "_note": "No as-built conflict — amber was not measurable in the shipped comic's lettering (it appears only in illustration).",
+      "base_token": "--amber-500",
+      "amber-900": { "hex": "#80562A", "role": "deep accent" },
+      "amber-800": { "hex": "#A66F36", "role": "dark CTA" },
+      "amber-700": { "hex": "#CC8942", "role": "active CTA" },
+      "amber-600": { "hex": "#EB9D4C", "role": "hover" },
+      "amber-500": { "hex": "#FFAB53", "role": "CTA base" },
+      "amber-400": { "hex": "#FFBC75", "role": "highlight" },
+      "amber-300": { "hex": "#FFCD98", "role": "tag bg" },
+      "amber-200": { "hex": "#FFDDBA", "role": "light fill" },
+      "amber-100": { "hex": "#FFEEDD", "role": "pale tint" },
+      "amber-50":  { "hex": "#FFF9F3", "role": "warm white" }
+    },
+    "tertiary": {
+      "parrot-green": { "hex": "#B7D16D", "role": "success / done / confirmed", "semantics": "natural, alive, mascot" },
+      "sari-orange":  { "hex": "#DD663B", "role": "accent / headings / borders / section markers", "semantics": "authority, heritage" },
+      "blue-blouse":  { "hex": "#377BBF", "role": "info / links / tooltips", "semantics": "calm, informational, steady" },
+      "sari-purple":  { "hex": "#9867AB", "role": "creative / badges / tags", "semantics": "ceremonial, artistic" },
+      "beak-red":     { "hex": "#F04E50", "role": "error / mega SFX / danger", "semantics": "alert, maximum energy" },
+      "hair-dark":    { "hex": "#444243", "role": "ink / text / panel outline", "semantics": "line-art ink" }
+    },
+    "semantic": {
+      "title_navy":      { "spec": "#243063", "asbuilt": "#003468", "default": "asbuilt", "value": "#003468", "conflict_id": "C2" },
+      "dialogue_ink":    { "spec": "#1D264F", "asbuilt": "#231F20", "default": "asbuilt", "value": "#231F20", "conflict_id": "C4" },
+      "panel_outline":   { "spec": "#444243", "asbuilt": "#000000", "default": "asbuilt", "value": "#000000", "conflict_id": "C5" },
+      "ink":             { "spec": "#444243", "asbuilt": "#231F20", "default": "asbuilt", "value": "#231F20", "conflict_id": "C4" },
+      "page_background": { "spec": "#F8F9FA", "asbuilt": "#FFFFFF", "default": "asbuilt", "value": "#FFFFFF", "conflict_id": null, "note": "p3's base fill is pure white; p1/p2 are fully covered by artwork." },
+      "text_muted": "#666E92",
+      "balloon_fill": "#FFFFFF",
+      "title_background_allowed": ["#003468", "#FFAB53"]
+    },
+    "worksheet_asbuilt": {
+      "_source": "measured on p3 (conflict C10 / gap G4)",
+      "heading": "#003468",
+      "chip_fill": "#003468",
+      "chip_label": "#FEFEFE",
+      "row_label": "#8AC0EF",
+      "rule_and_box_border": "#9CC3E6",
+      "body": "#232323",
+      "folio_on_dark": "#FFFFFF",
+      "_note": "#8AC0EF and #9CC3E6 have no palette equivalent — the nearest token, --blue-blouse #377BBF, is far darker. Either add a light-blue ramp to the spec or restate worksheets in --navy-300 / --blue-blouse."
+    },
+    "illustration_only_observed": {
+      "_note": "Conflict C12. Hexes annotated on §08's own illustration callouts plus values measured in the shipped comic. Usable by a colourist matching existing art; NOT valid for lettering or UI.",
+      "from_spec_callouts": ["#626368", "#7C716F", "#D9D2E8", "#F5A693", "#F7E08A", "#FFB9A5"],
+      "from_asbuilt": { "sfx_ink": "#1D1612", "signage_ink": "#4C2620", "dialogue_ink_variants": ["#000000", "#232323"] },
+      "gap": "The palette has no skin-tone ramp and no neutral/grey ramp, yet the illustrations need both."
+    }
+  },
+
+  "sfx_color_map": {
+    "_source": "§07 Baloo 2 SFX Register: 'Colour codes the acting character'. §06 keys the same hexes to UI semantics; the two uses are independent.",
+    "_rule": "Every SFX string is coloured by the character whose action makes the sound, not by the sound's meaning — except danger/breakage, which overrides.",
+    "by_character": {
+      "kiko":        { "hex": "#B7D16D", "token": "parrot-green", "source_wording": "Kiko calls = Parrot Green" },
+      "kabir":       { "hex": "#FFAB53", "token": "amber-500",   "source_wording": "Boy actions = Amber" },
+      "tara":        { "hex": "#003468", "token": "navy-700",    "source_wording": "Girl actions = Navy", "conflict_id": "C2", "spec_hex": "#243063" },
+      "suvarna_tai": { "hex": "#DD663B", "token": "sari-orange", "source_wording": "Grandma = Sari Orange" }
+    },
+    "overrides": {
+      "danger_or_breakage": { "hex": "#F04E50", "token": "beak-red", "precedence": "highest", "source_wording": "Danger/break = Beak Red" }
+    },
+    "unassigned_tokens": { "blue-blouse": "#377BBF", "sari-purple": "#9867AB", "_note": "No character owns these. Assign here if a fifth cast member is added." },
+    "resolution_note": "The source keys entries by role ('Boy actions', 'Girl actions', 'Grandma'), not by name. Mapped onto the confirmed three-human cast: the only boy is Kabir, the only girl is Tara, and Suvarna Tai is Tara's grandmother. Resolve by NAME, never by gender — the role-based reading breaks the moment a scene adds another child.",
+    "asbuilt_note": "The shipped comic has exactly one SFX ('SWOOSH', #1D1612) and it is not colour-coded to any character. The mapping is spec-only and unverified in production."
+  },
+
+  "sfx_intensity_map": {
+    "_source": "§03 'SFX Weight & Intensity System'",
+    "_rule": "Weight codes intensity; colour codes the actor. Set independently.",
+    "levels": [
+      { "level": "mega",    "weight": 800, "token": "--t-sfx-mega",    "pt_ref_min": 64, "example": "KABOOM" },
+      { "level": "large",   "weight": 700, "token": "--t-sfx-lg",      "pt_ref": 48, "example": "WHOOSH / CRASH" },
+      { "level": "mid",     "weight": 600, "token": "--t-sfx-mid",     "pt_ref": 36, "example": "SPLAT / THWACK / ZAP" },
+      { "level": "action",  "weight": 500, "token": "--t-sfx-sm",      "pt_ref": 30, "example": "FLUTTER / DRIP / SQUAWK" },
+      { "level": "ambient", "weight": 400, "token": "--t-sfx-ambient", "pt_ref": 22, "example": "...tick... ...drip... ...rustle..." }
+    ],
+    "spec_internal_conflict": "§07 calls weight 500 'ambient sounds' and 400 'the quietest effects'; §03 calls 500 an 'action tag' and 400 'ambient'. Using §03 — it is the register's own specimen table. The ordering is consistent either way."
+  },
+
+  "lettering_rules": {
+    "title_register": {
+      "font": "title",
+      "case": "upper",
+      "case_rule": "All-caps at all times. Sentence case forbidden — Rozha One's stroke contrast reads as capitals at display sizes.",
+      "one_size_per_level": "Never two hierarchy levels at the same point size. masthead > chapter > arc, strictly decreasing.",
+      "backgrounds_allowed": ["#003468", "#FFAB53"],
+      "background_rule": "Navy primary or amber only — echoes two-colour lithographic Sivakasi matchbox print.",
+      "minimum_pt_ref": 36,
+      "minimum_pt_a4": 22.3,
+      "below_minimum_fallback": { "font": "body", "weight": 800 },
+      "below_minimum_rule": "Never set the title face below the minimum — it loses serif contrast authority. Use Mukta ExtraBold 800 instead."
+    },
+    "speech_register": {
+      "font": "body",
+      "weight": 400,
+      "pt_a4": 14.0,
+      "case": "sentence",
+      "emphasis": {
+        "mechanism": ["allcaps_word", "weight_700"],
+        "preferred": "allcaps_word",
+        "size_change_forbidden": true,
+        "rule": "Emphasis is a capitalised stressed word or a weight change — never a point-size increase.",
+        "allcaps_max_words_per_bubble": 2,
+        "policy_note": "HYBRID (conflict C8, operator decision). Spec §07 permits weight-700 emphasis only; the shipped comic uses ALL CAPS exclusively ('different PROPERTIES!', 'tong NOW!!!!', 'WAIT!! Steel can be hammered!') and contains no bold spans at all. Caps are the house default because that is what shipped and it is standard in Indian children's comics; bold spans stay available but are never required. Capped at 2 words per bubble so caps stay emphatic.",
+        "asbuilt_evidence": ["different PROPERTIES!", "tong NOW!!!!", "WAIT!! Steel can be hammered!", "And BENT...", "Kiko BREAKS..", "Kiko WANTS!!", "Hmm.. WOOD keeps away heat but breaks..."]
+      },
+      "punctuation": {
+        "interruption_marker": "--",
+        "interruption_required": true,
+        "em_dash_forbidden": true,
+        "en_dash_forbidden_in_dialogue": true,
+        "semicolon_forbidden": true,
+        "trailing_trail_off_allowed": ["..", "..."],
+        "trailing_trail_off_preferred": "..",
+        "max_consecutive_exclamations": 3,
+        "exclamation_note": "The shipped comic reaches '!!!!' (4) on Tara's climactic line. Warn above 3, never hard-fail — it is house voice at peak.",
+        "policy_note": "HYBRID (conflict C9). Em-dash / semicolon bans and the double-dash requirement are enforced as hard machine checks because they are unambiguous and testable. Trailing '..' and stacked '!' are permitted because the shipped comic uses them throughout."
+      },
+      "balloon": { "shape": "rounded", "fill": "#FFFFFF", "stroke": "#000000", "tail_required": true }
+    },
+    "narration_register": {
+      "font": "body",
+      "weight": 400,
+      "pt_a4": 12.4,
+      "container": "rectangular caption box",
+      "container_rule": "Rectangular boxes, NOT speech bubbles.",
+      "border_colors": ["#003468", "#FFAB53"],
+      "asbuilt_note": "Unused in the shipped comic — all 21 lettering units are speech balloons. Spec-only register."
+    },
+    "whisper_register": {
+      "font": "body",
+      "weight": 300,
+      "pt_a4": 9.3,
+      "border_style": "dashed",
+      "distress_rule": "Distress dialogue shrinks progressively and ends in breath marks ( ... ).",
+      "asbuilt_note": "Unused in the shipped comic. Spec-only register."
+    },
+    "sfx_register": {
+      "font": "sfx",
+      "period_after_sfx_forbidden": true,
+      "balloon_forbidden": true,
+      "placement": "inside the panel artwork, as part of the illustration",
+      "minimum_pt_ref": 22,
+      "minimum_pt_a4": 13.6,
+      "minimum_conflict": "§03's section header says '28PT MINIMUM'; §07 says 'Minimum 22pt'; §04's lowest SFX token is 22pt. Using 22pt_ref — the only figure §07 states as a rule, and it matches the token table. 22-27pt_ref is legal but should be ambient weight 400.",
+      "below_minimum_fallback": { "font": "body", "weight": 600 },
+      "below_minimum_rule": "Below the minimum Baloo 2's rounded terminals blur in print — use Mukta SemiBold 600 for micro panel annotations."
+    },
+    "worksheet_register": {
+      "_source": "asbuilt only (conflict C10)",
+      "banner_case": "upper",
+      "exercise_heading_case": "upper",
+      "instruction_case": "sentence",
+      "answer_rule_glyph": "_",
+      "answer_rule_note": "The shipped comic draws answer lines as runs of underscores in the text layer (49, 49 and 40 characters for Q1/Q2/Q3). A renderer should draw a real rule instead and record the intended writing length."
+    },
+    "presentation_register": {
+      "body": { "font": "body", "weight": 500, "pt_ref_min": 20, "pt_ref_max": 22 },
+      "titles": { "font": "body", "weight": 800, "pt_ref_min": 36, "pt_ref_max": 44 },
+      "second_font_forbidden": "Seven Mukta weights mean a slide never needs another face."
+    },
+    "minimums": {
+      "_units": "pt_ref; multiply by the surface's scale constant",
+      "title": 36, "sfx": 22, "speech": 22, "narration": 20,
+      "presentation_body": 20, "caption": 16, "whisper": 15, "footnote": 14
+    }
+  },
+
+  "validators": {
+    "_note": "ECMAScript regexes applied to a lettering unit's plain text before typesetting. Every rule has an id the build log cites.",
+    "rules": [
+      { "id": "LT001", "applies_to": ["speech", "narration", "whisper"], "test": "no_match", "pattern": "\\u2014", "severity": "error", "message": "Em-dash forbidden in dialogue. Use a double-dash (--)." },
+      { "id": "LT002", "applies_to": ["speech", "narration", "whisper"], "test": "no_match", "pattern": ";", "severity": "error", "message": "Semicolons forbidden in comic dialogue." },
+      { "id": "LT003", "applies_to": ["speech"], "test": "max_count", "pattern": "\\b[A-Z]{2,}\\b", "limit": 2, "severity": "error", "message": "At most 2 all-caps emphasis words per bubble." },
+      { "id": "LT004", "applies_to": ["speech"], "test": "no_match", "pattern": "!{4,}", "severity": "warning", "message": "More than 3 consecutive exclamation marks." },
+      { "id": "LT005", "applies_to": ["sfx"], "test": "no_match", "pattern": "\\.$", "severity": "error", "message": "No period after an SFX string." },
+      { "id": "LT006", "applies_to": ["sfx"], "test": "flag_false", "field": "in_balloon", "severity": "error", "message": "SFX must not sit in a balloon; it is part of the artwork." },
+      { "id": "LT007", "applies_to": ["masthead", "chapter_title", "arc_title", "worksheet_banner", "exercise_heading"], "test": "match", "pattern": "^[^a-z]*$", "severity": "error", "message": "Title register is all-caps at all times." },
+      { "id": "LT008", "applies_to": ["speech"], "test": "match", "pattern": "^[\"'(\\u2018\\u201c]?[A-Z0-9]", "severity": "warning", "message": "Bubble should open in sentence case, not lowercase." },
+      { "id": "LT009", "applies_to": ["*"], "test": "font_in_allowlist", "source": "fonts.forbidden.allowlist", "severity": "error", "message": "Font outside the v2 system." },
+      { "id": "LT010", "applies_to": ["*"], "test": "size_at_or_above_register_minimum", "source": "lettering_rules.minimums", "severity": "error", "message": "Size below the register minimum." },
+      { "id": "LT011", "applies_to": ["title"], "test": "no_two_levels_same_size", "severity": "error", "message": "Two title hierarchy levels set at the same point size." },
+      { "id": "LT012", "applies_to": ["sfx"], "test": "color_matches_actor", "source": "sfx_color_map", "severity": "error", "message": "SFX colour does not match the acting character (or the beak-red danger override)." },
+      { "id": "LT013", "applies_to": ["emphasis"], "test": "size_equals_parent", "severity": "error", "message": "Emphasis changed point size; it must change weight or case only." },
+      { "id": "LT014", "applies_to": ["*"], "test": "hex_in_palette", "source": "color", "severity": "error", "message": "Colour is not a palette token. Illustration-only hexes are not valid for lettering or UI." },
+      { "id": "LT015", "applies_to": ["*"], "test": "spellcheck", "dictionary": "en-IN + project glossary", "severity": "error", "message": "Spelling error. The shipped comic ships 'STEAL' for 'STEEL' on page 2 — this gate exists to catch exactly that." },
+      { "id": "LT016", "applies_to": ["speech"], "test": "max_count", "pattern": "\\S+", "limit": 14, "severity": "warning", "message": "Bubble over 14 words. The shipped comic's longest is 11 ('Tara.. We need to get you a new mug before school tomorrow...')." },
+      { "id": "LT017", "applies_to": ["*"], "test": "conflict_source_declared", "severity": "warning", "message": "A conflicted token was read without declaring spec/asbuilt preference." }
+    ]
+  },
+
+  "tokens": {
+    "spacing": { "--space-1": 4, "--space-2": 8, "--space-3": 12, "--space-4": 16, "--space-6": 24, "--space-8": 32, "--space-12": 48, "--space-16": 64, "_unit": "px" },
+    "stroke": {
+      "--stroke-thin": "1.5px",
+      "--stroke-reg": "2.5px",
+      "--stroke-bold": "4px",
+      "--stroke-comic": { "spec": "3px solid #444243", "asbuilt": "4.5pt solid #000000", "default": "asbuilt", "value": "4.5pt solid #000000", "conflict_id": "C5" },
+      "--outline-color": { "spec": "#444243", "asbuilt": "#000000", "default": "asbuilt", "value": "#000000", "conflict_id": "C5" }
+    },
+    "radius": {
+      "--r-sm": { "value": "6px", "use": "tags" },
+      "--r-md": { "value": "10px", "use": "inputs" },
+      "--r-lg": { "value": "16px", "use": "cards" },
+      "--r-xl": { "value": "24px", "use": "modals" },
+      "--r-pill": { "value": "9999px", "use": "buttons" },
+      "--r-comic": { "value": "4px", "use": "panels", "asbuilt_note": "The shipped comic's measurable frames are square (0 radius)." }
+    },
+    "shadow": {
+      "--shadow-xs": "0 2px 6px rgba(36,48,99,.10)",
+      "--shadow-sm": "0 4px 12px rgba(36,48,99,.13)",
+      "--shadow-md": "0 6px 20px rgba(36,48,99,.16)",
+      "--shadow-comic": "4px 4px 0 #444243",
+      "--shadow-amber": "0 6px 20px rgba(255,171,83,.35)",
+      "_note": "rgba() colours are the SPEC navy #243063 (36,48,99) and amber #FFAB53. If a build defaults to the as-built navy #003468 these become (0,52,104) — not yet confirmed."
+    },
+    "_note": "Spec tokens are given in px and are surface-independent (UI/print furniture, not type)."
+  },
+
+  "notes": {
+    "assumptions_log": "../ASSUMPTIONS.md — every conflict in `conflicts` is written up there in full, with confidence and whether the client must confirm.",
+    "open_gaps": [
+      { "id": "G1", "gap": "Spec version label is self-inconsistent (header v2, footer v5.0, lineage v3.1 -> v5.0)." },
+      { "id": "G2", "gap": "No skin-tone or neutral/grey ramp, though §08's own illustration callouts cite #F5A693, #FFB9A5, #626368, #7C716F." },
+      { "id": "G3", "gap": "--blue-blouse and --sari-purple have no character owner in the SFX map." },
+      { "id": "G4", "gap": "Worksheet blues #8AC0EF and #9CC3E6 have no palette equivalent." },
+      { "id": "G5", "gap": "No leading, tracking, balloon padding or column-measure specs anywhere in v2. The renderer must invent them." },
+      { "id": "G6", "gap": "Gujarati variant is 'Mukta Vaani' in §02's credits and 'Mukta Bhai' in its specimen." },
+      { "id": "G7", "gap": "No print-production specs: bleed, trim, safe area, CMYK/spot behaviour, minimum raster resolution." },
+      { "id": "G8", "gap": "If the as-built navy base is canonical, the nine derived navy stops need re-deriving from #003468. Not done here — it would invent values." },
+      { "id": "G9", "gap": "No NCERT grade, subject or chapter mapping exists in any source PDF. Needed before the pipeline can claim curriculum alignment." }
+    ]
+  }
+}

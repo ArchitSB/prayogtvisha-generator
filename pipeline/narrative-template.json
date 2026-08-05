@@ -1,0 +1,309 @@
+{
+  "$id": "prayogtvisha/narrative-template",
+  "version": "1.0.0",
+  "derived_from": {
+    "document": "Tara's Tong Trouble Digital.pdf",
+    "role": "the only delivered comic. Everything here is reverse-engineered from it and is therefore a sample of one — see confidence notes.",
+    "method": "PyMuPDF 1.28 — image bboxes for panel artwork, vector fill/stroke rects for frames and worksheet furniture, text spans for every lettering unit with its point size and colour; 110dpi page renders for visual layout and tier structure.",
+    "topic": "materials and their properties — wood, glass, steel; thermal insulation, water resistance, brittleness, malleability",
+    "topic_note": "No grade, board or NCERT chapter is stated anywhere in the source PDFs. See ASSUMPTIONS.md gap G9."
+  },
+
+  "format": {
+    "page_size_pt": [595.276, 841.89],
+    "page_size_name": "A4 portrait",
+    "page_count": 3,
+    "page_roles": ["comic_opening", "comic_continuation", "worksheet"],
+    "margin_pt": { "left": 12.4, "right": 12.5, "top": 10.5, "bottom": 10.4 },
+    "bleed_pt": 0,
+    "gutter_pt": 0,
+    "gutter_note": "Panel artwork tiles edge-to-edge; the white gutter and the black frame are baked into each panel raster. A vector renderer should use an explicit ~6-8pt gutter and draw frames per design-tokens.json → tokens.stroke.--stroke-comic.",
+    "folio": { "position": "bottom outer corner", "pt": 15.0, "pages": [1, 2, 3] },
+    "logo": {
+      "page_1": { "position": "top left", "bbox_pt": [35.7, 33.0, 103.2, 93.8] },
+      "page_2": { "position": "bottom left, small, overlapping artwork", "bbox_pt": [9.8, 799.6, 43.6, 829.6] },
+      "page_3": { "position": "top left, beside the banner", "bbox_pt": [25.6, 29.2, 93.1, 90.0] }
+    }
+  },
+
+  "page_layouts": {
+    "_bbox_format": "[x0, y0, x1, y1] in pt, origin top-left, A4 595.276 x 841.89",
+    "page_1": {
+      "role": "comic_opening",
+      "structure": "3 tiers. Tier 1 is split: a left masthead column and one large establishing panel. Tiers 2 and 3 are full-width 2-panel rows.",
+      "panel_count": 5,
+      "tiers": [
+        {
+          "tier": 1,
+          "y_range_pt": [10.5, 367.9],
+          "height_pct": 42.4,
+          "cells": [
+            { "type": "masthead_column", "bbox_pt": [12.4, 10.5, 206.5, 367.9], "width_pct": 32.6, "contains": ["logo", "title_block", "student_info_box"] },
+            { "type": "panel", "id": "P1", "bbox_pt": [206.5, 10.5, 583.1, 368.4], "width_pct": 63.2, "height_pct": 42.5, "note": "largest panel in the comic — establishing shot" }
+          ]
+        },
+        {
+          "tier": 2,
+          "y_range_pt": [367.9, 600.5],
+          "height_pct": 27.6,
+          "cells": [
+            { "type": "panel", "id": "P2", "bbox_pt": [12.4, 367.9, 298.3, 600.5], "width_pct": 48.0 },
+            { "type": "panel", "id": "P3", "bbox_pt": [297.8, 367.9, 582.9, 600.5], "width_pct": 47.9 }
+          ]
+        },
+        {
+          "tier": 3,
+          "y_range_pt": [599.8, 831.6],
+          "height_pct": 27.5,
+          "cells": [
+            { "type": "panel", "id": "P4", "bbox_pt": [12.4, 599.8, 207.5, 831.6], "width_pct": 32.8, "note": "narrow — a single reaction beat" },
+            { "type": "panel", "id": "P5", "bbox_pt": [206.5, 599.8, 583.1, 831.6], "width_pct": 63.2 }
+          ]
+        }
+      ],
+      "masthead_column_contents": {
+        "title_block": {
+          "text_asbuilt": "TARA'S TONG TROUBLE",
+          "lines": 3,
+          "pt": 45.0,
+          "color_asbuilt": "#003468",
+          "case": "upper",
+          "token": "--t-masthead",
+          "align": "left"
+        },
+        "student_info_box": {
+          "bbox_pt": [27.6, 255.3, 203.4, 359.5],
+          "stroke": "4.5pt solid #000000",
+          "radius_pt": 0,
+          "fields": ["Name:", "Grade:", "Roll no:", "Date:"],
+          "field_layout": "Name on its own line; Grade and Roll no. share a line; Date on its own line",
+          "field_pt": [14.5, 15.0],
+          "purpose": "this is a worksheet as much as a comic — the child writes their name on page 1 and their answers on page 3",
+          "conflict_id": "C5"
+        }
+      }
+    },
+    "page_2": {
+      "role": "comic_continuation",
+      "structure": "3 tiers of increasing irregularity — two clean grid rows, then a collage tier where the grid breaks down. This escalation of layout mirrors the escalation of the story.",
+      "panel_count": 13,
+      "panel_count_confidence": "medium — tiers 1 and 2 are unambiguous at 3 each; tier 3 is a collage of 7 units whose framed/open boundaries are partly baked into the raster art. Counted from the 110dpi render plus two measurable vector frames.",
+      "tiers": [
+        {
+          "tier": 1,
+          "y_range_pt": [10.5, 200.3],
+          "height_pct": 22.5,
+          "layout": "grid",
+          "cells": [
+            { "type": "panel", "id": "P6", "bbox_pt": [12.4, 10.5, 184.2, 200.3], "width_pct": 28.9 },
+            { "type": "panel", "id": "P7", "bbox_pt": [184.2, 4.4, 354.7, 200.3], "width_pct": 28.6, "note": "the SFX panel; artwork breaks above the tier's top edge" },
+            { "type": "panel", "id": "P8", "bbox_pt": [354.7, 10.5, 582.8, 200.3], "width_pct": 38.3 }
+          ]
+        },
+        {
+          "tier": 2,
+          "y_range_pt": [199.9, 443.0],
+          "height_pct": 28.9,
+          "layout": "grid, unequal widths",
+          "cells": [
+            { "type": "panel", "id": "P9", "bbox_pt": [12.4, 199.9, 184.2, 443.0], "width_pct": 28.9 },
+            { "type": "panel", "id": "P10", "bbox_pt": [183.2, 199.9, 435.3, 443.0], "width_pct": 42.3, "note": "widest panel on the page — carries two speakers and the burn" },
+            { "type": "panel", "id": "P11", "bbox_pt": [434.3, 199.9, 582.9, 443.0], "width_pct": 24.9, "note": "narrowest — the derailment hook" }
+          ]
+        },
+        {
+          "tier": 3,
+          "y_range_pt": [437.4, 831.0],
+          "height_pct": 46.7,
+          "layout": "collage",
+          "layout_note": "The grid is abandoned. Open (unframed) units sit directly on white, framed units overlap them, and Kiko flies across what would have been a gutter. This is the visual signature of the final act.",
+          "unit_count": 7,
+          "framed": 4,
+          "open": 3,
+          "cells": [
+            { "type": "open_panel", "id": "P12", "approx_bbox_pt": [9.6, 437.4, 300.0, 560.0], "contains": "Kiko in flight with the stolen twig, breaking free of any frame" },
+            { "type": "open_panel", "id": "P13", "approx_bbox_pt": [292.0, 437.4, 373.0, 561.2], "contains": "small inset of Tara, furious, arms full" },
+            { "type": "panel", "id": "P14", "bbox_pt": [12.3, 442.0, 283.2, 825.4], "framed": true, "contains": "anvil and hammer; Tara watching; Kiko on a stand" },
+            { "type": "panel", "id": "P15", "bbox_pt": [194.5, 549.9, 358.0, 811.0], "framed": true, "frame": "4.5pt solid #000000", "contains": "gloved hands bending steel into a ring" },
+            { "type": "panel", "id": "P16", "bbox_pt": [371.8, 447.8, 577.2, 628.0], "framed": true, "frame_note": "shares one outer 4.5pt frame with P17 as a vertical stack", "contains": "Suvarna Tai holding the finished bangle; Kiko inspecting it" },
+            { "type": "panel", "id": "P17", "bbox_pt": [371.8, 628.0, 577.2, 810.9], "framed": true, "contains": "tools laid out on the workbench — pliers, scissors, steel rods" },
+            { "type": "open_panel", "id": "P18", "approx_bbox_pt": [446.6, 594.5, 590.0, 831.0], "contains": "Tara from behind, seen over her shoulder, with the largest bubble on the page; tail runs off the bottom edge" }
+          ]
+        }
+      ]
+    },
+    "page_3": {
+      "role": "worksheet",
+      "title_asbuilt": "LET'S THINK LIKE TARA !",
+      "structure": "banner, then two numbered exercises, then a bonus draw box with character art bleeding in from the bottom-right",
+      "blocks": [
+        { "id": "banner", "y_pt": [29.2, 130.0], "contains": ["logo", "banner_text"], "banner_pt": 45.0, "banner_color": "#003468", "case": "upper" },
+        { "id": "exercise_1", "y_pt": [175.0, 470.0], "type": "fill_in_table" },
+        { "id": "exercise_2", "y_pt": [545.0, 660.0], "type": "design_brief_with_questions" },
+        { "id": "bonus", "y_pt": [660.0, 831.0], "type": "draw_box" }
+      ],
+      "measured_furniture": {
+        "table_header_chips": {
+          "count": 3,
+          "labels": ["MATERIAL", "PROPERTY", "USE"],
+          "bbox_pt": [[38.2, 175.7, 161.4, 213.3], [233.3, 175.7, 356.5, 213.3], [428.3, 175.7, 551.5, 213.3]],
+          "size_pt": [123.2, 37.6],
+          "column_pitch_pt": 195.05,
+          "fill": "#003468",
+          "label_pt": 18.0,
+          "label_color": "#FEFEFE",
+          "radius_pt": 0
+        },
+        "table_rows": {
+          "labels": ["WOOD", "GLASS", "STEEL"],
+          "label_pt": 18.0,
+          "label_color": "#8AC0EF",
+          "column_rules": "two vertical rules in #9CC3E6 separating the three columns; no horizontal rules; answer space is blank white"
+        },
+        "bonus_draw_box": {
+          "bbox_pt": [38.4, 676.5, 422.5, 817.3],
+          "size_pt": [384.1, 140.8],
+          "border_color": "#9CC3E6"
+        },
+        "character_art": {
+          "tara": { "bbox_pt": [392.7, 619.7, 605.0, 842.5], "note": "bleeds off the right and bottom edges, holding the finished tong — the answer is shown in art while the questions stay open" },
+          "kiko": { "bbox_pt": [304.6, 648.8, 428.4, 725.3], "note": "overlaps the draw box border" }
+        },
+        "answer_rules": {
+          "glyph": "_",
+          "run_lengths": [49, 49, 40],
+          "note": "drawn as literal underscore runs in the text layer; a renderer should draw real rules"
+        }
+      }
+    }
+  },
+
+  "pedagogical_arc": {
+    "shape": "three candidate materials, each claimed then physically falsified, then a fourth property discovered by accident in a new context, then the principle named by an elder, then the solution withheld and handed to the reader as a composition task.",
+    "core_move": "The comic never states the answer. Tara ends on 'I know what to do with the tong NOW!!!!' and the artefact is never shown being built. The worksheet then asks the reader to do the one step the comic deliberately skipped — combining two materials into one two-part object.",
+    "beats": [
+      { "n": 1, "id": "domestic_pretext", "page": 1, "panels": ["P1"], "function": "An adult errand creates the scene, and the child is carrying an unrelated engineering goal into it. Two goals, one trip.", "asbuilt": ["Tara.. We need to get you a new mug before school tomorrow...", "But maa.. I still need to figure out materials for my new tong..."], "rule": "The science question is never the reason the characters left the house. It rides along." },
+      { "n": 2, "id": "candidate_1_claimed", "page": 1, "panels": ["P2"], "function": "The child asserts one true property as though it were the whole truth.", "asbuilt": ["Wood is great! Doesn't burn your hand.."], "property_surfaced": "thermal insulation", "rule": "The claim must be CORRECT but INCOMPLETE. Never a wrong claim — an incomplete one." },
+      { "n": 3, "id": "falsification_1", "page": 1, "panels": ["P3"], "function": "The adult performs a physical test and the material fails immediately and visibly.", "asbuilt": ["Oh no... It's leaking!"], "failure_mode": "demonstration", "agent": "suvarna_tai", "rule": "The disproof is an action, not an argument, and the adult performs it." },
+      { "n": 4, "id": "property_refined", "page": 1, "panels": ["P4"], "function": "The child restates the property as a TRADE-OFF instead of a verdict. This is the actual learning moment.", "asbuilt": ["Wood keeps the heat away, but not good for storing liquid.. hmm.."], "rule": "Every falsification must be followed by the child re-articulating the property with a 'but'. This beat is mandatory and is the unit of pedagogy." },
+      { "n": 5, "id": "candidate_2_claimed", "page": 1, "panels": ["P5"], "function": "The adult offers the next candidate; the child endorses it. The page turn lands between offer and test.", "asbuilt": ["What about this glass mug?", "Glass does not leak or deform."], "property_surfaced": "water resistance, rigidity", "rule": "End page 1 on an unresolved candidate. The page break is a suspense device." },
+      { "n": 6, "id": "falsification_2", "page": 2, "panels": ["P7", "P8"], "function": "Failure by near-miss rather than by test — the property is revealed counterfactually, so nothing has to break.", "asbuilt": ["Watch it!", "SWOOSH", "True! As long as nobody drops it!"], "failure_mode": "counterfactual", "sfx": "SWOOSH", "rule": "Vary the failure mode across candidates. Repeating 'demonstration' three times is flat." },
+      { "n": 7, "id": "candidate_3_claimed", "page": 2, "panels": ["P9"], "function": "Third candidate, offered by the adult.", "asbuilt": ["Maybe, a steel mug is better for having a glass of warm milk..."], "property_surfaced": "durability" },
+      { "n": 8, "id": "falsification_3_somatic", "page": 2, "panels": ["P10"], "function": "Failure lands on the child's own body. Pain as data.", "asbuilt": ["Careful.. Hold it from the wood coating in middle.", "Ouch! My finger! Steel gets so hot.."], "failure_mode": "somatic", "rule": "One failure per comic should be felt, not observed.", "planted_clue": "The steel mug has a wood coating in the middle. The composite solution is physically present in the panel, spoken aloud by the adult, one page before the child needs it — and neither character remarks on it. This is the comic's single best structural device: plant the answer as set dressing." },
+      { "n": 9, "id": "derailment", "page": 2, "panels": ["P11", "P12", "P13"], "function": "The animal's appetite plus time pressure drags the cast into a new location. The comic-relief character supplies the plot mechanism.", "asbuilt": ["Kiko sees shiny object..! Kiko WANTS!!", "YAAYYY... Kiko will also make a bangle..", "KIKO.. I am late already!!!"], "rule": "The final property must be discovered somewhere the characters had no intention of going. Kiko is how they get there. Layout signals it — this is where the grid breaks and Kiko crosses a frame." },
+      { "n": 10, "id": "property_4_discovered_by_observation", "page": 2, "panels": ["P14", "P15"], "function": "A new property of an already-failed material is discovered by watching a craftsperson work. The material that failed as a container succeeds as a mechanism.", "asbuilt": ["WAIT!! Steel can be hammered!", "And BENT...", "Kiko BREAKS.. Oh nooo.."], "property_surfaced": "malleability", "rule": "Rehabilitate a rejected material in a new role. This is what converts a list of failures into engineering." },
+      { "n": 11, "id": "principle_named", "page": 2, "panels": ["P16", "P17"], "function": "The elder states the abstraction, once, in plain words, only now.", "asbuilt": ["Different materials, different PROPERTIES!"], "agent": "suvarna_tai", "rule": "Exactly one abstraction per comic, spoken by an adult, after all evidence is on the page. Never earlier, never twice." },
+      { "n": 12, "id": "synthesis_withheld", "page": 2, "panels": ["P18"], "function": "The child recites the trade-off table in her own words and declares intent — then the comic stops.", "asbuilt": ["Hmm.. WOOD keeps away heat but breaks... STEAL gets hot but bends..", "I know what to do with the tong NOW!!!!"], "rule": "End on intent. Never show the finished artefact in the comic. Note the shipped typo 'STEAL' — see ASSUMPTIONS.md §A17.", "note": "Drawn from behind, over the shoulder, so the reader stands where Tara stands." },
+      { "n": 13, "id": "transfer_to_reader", "page": 3, "function": "The worksheet asks the reader to perform the withheld step: tabulate the properties, then compose two materials into one two-part object.", "rule": "The worksheet is not a comprehension quiz. Exercise 1 is recall; Exercise 2 is the design step the comic refused to take." }
+    ],
+    "invariants": [
+      { "id": "N1", "rule": "Candidate count is 3.", "asbuilt": "wood, glass, steel", "confidence": "medium — one comic only" },
+      { "id": "N2", "rule": "Every claim is correct-but-incomplete, never wrong." },
+      { "id": "N3", "rule": "Every falsification is physical and immediate — no character is argued out of a position." },
+      { "id": "N4", "rule": "Failure modes must vary: demonstration, counterfactual, somatic. Third-party demonstration is a fourth available mode." },
+      { "id": "N5", "rule": "Each falsification is followed by the child restating the property with a 'but'." },
+      { "id": "N6", "rule": "The adult performs the tests and names the principle once, at the end. The adult never pre-teaches." },
+      { "id": "N7", "rule": "The animal causes the scene change that enables the final discovery." },
+      { "id": "N8", "rule": "One rejected material is rehabilitated in a new role." },
+      { "id": "N9", "rule": "The solution is withheld. The comic ends on the child's intent." },
+      { "id": "N10", "rule": "The answer is planted in the artwork as set dressing before it is needed, and not remarked upon." },
+      { "id": "N11", "rule": "All science is dialogue. Zero narration boxes.", "asbuilt": "0 narration boxes in 21 lettering units" },
+      { "id": "N12", "rule": "A distractor material is visible but never tested.", "asbuilt": "the store shelf is labelled STEEL / GLASS / WOOD / PLASTIC — plastic is on the shelf, is never picked up, and is absent from the worksheet table" },
+      { "id": "N13", "rule": "Layout escalates with the story: clean grid on page 1, grid on page 2 tier 1-2, collage in the final act." }
+    ]
+  },
+
+  "lettering_budget": {
+    "_source": "counted from the shipped comic's text layer",
+    "total_lettering_units": 21,
+    "by_page": { "page_1": 6, "page_2": 15, "page_3": "worksheet copy, not comic lettering" },
+    "by_type": { "speech_balloons": 20, "sfx": 1, "narration_boxes": 0, "whisper_balloons": 0, "thought_balloons": 0 },
+    "in_art_signage": ["GENERAL STORE", "STEEL", "GLASS", "WOOD", "PLASTIC", "JEWELLERY CORNER", "PUSH"],
+    "words_per_bubble": { "min": 2, "max": 11, "longest": "Tara.. We need to get you a new mug before school tomorrow..." },
+    "bubbles_per_panel": { "min": 0, "max": 2, "typical": 1 },
+    "silent_panels": { "count": 1, "which": ["P17 — tools on the workbench"], "function": "a beat of pure looking, immediately before the synthesis" },
+    "sfx_density": "1 per 3 pages. Very sparse. The design system's five-level SFX system is almost entirely unexercised — see ASSUMPTIONS.md §A18.",
+    "speaker_distribution": { "tara": 10, "suvarna_tai": 7, "kiko": 3, "kabir": 0 },
+    "targets_for_generation": {
+      "lettering_units_per_comic_page": [5, 8],
+      "words_per_bubble_max": 14,
+      "bubbles_per_panel_max": 2,
+      "silent_panels_min": 1,
+      "narration_boxes": 0,
+      "validator": "LT016 warns above 14 words per bubble"
+    }
+  },
+
+  "worksheet_template": {
+    "banner": { "text_pattern": "LET'S THINK LIKE {PROTAGONIST} !", "asbuilt": "LET'S THINK LIKE TARA !", "case": "upper", "token": "--w-banner" },
+    "exercises": [
+      {
+        "n": 1,
+        "id": "recall_table",
+        "heading_pattern": "EXERCISE 1: WHAT DID {PROTAGONIST} SEE?",
+        "asbuilt_heading": "EXERCISE 1: WHAT DID TARA SEE?",
+        "instruction_pattern": "Fill in the table using what {CAST} discovered!",
+        "asbuilt_instruction": "Fill in the table using what Tara, Kiko and Maa discovered!",
+        "instruction_case": "sentence",
+        "type": "table",
+        "columns": ["MATERIAL", "PROPERTY", "USE"],
+        "rows_prefilled": ["WOOD", "GLASS", "STEEL"],
+        "cells_blank": ["PROPERTY", "USE"],
+        "cognitive_level": "recall — every answer was spoken aloud in the comic",
+        "design_rule": "Column 1 is pre-filled with exactly the candidates the comic tested, in the order it tested them. The distractor (PLASTIC) is excluded."
+      },
+      {
+        "n": 2,
+        "id": "design_task",
+        "heading_pattern": "EXERCISE 2: DESIGN {PROTAGONIST}'s {ARTEFACT}!",
+        "asbuilt_heading": "EXERCISE 2: DESIGN TARA's TONG!",
+        "framing_asbuilt": ["Tara's tong needs TWO parts:", "1. Front grip —bends to hold the hot roti directly", "2. Handle — so Tara's hand does not burn"],
+        "framing_rule": "State the artefact as N functional parts, each with its requirement stated as a behaviour ('bends', 'does not burn'), never as a material name. The requirement is the question.",
+        "questions": [
+          { "q": "Q1", "asbuilt": "What material should Tara use for the FRONT GRIP? Why?", "targets": "map requirement -> property -> material (steel, malleable)", "cognitive_level": "apply" },
+          { "q": "Q2", "asbuilt": "What material does Tara need for the HANDLE? Why?", "targets": "map requirement -> property -> material (wood, insulating)", "cognitive_level": "apply" },
+          { "q": "Q3", "asbuilt": "Could you use the SAME material for both parts? Why / why not?", "targets": "force the composite insight the comic withheld", "cognitive_level": "evaluate", "note": "This is the load-bearing question. Q1 and Q2 can be answered by recall; only Q3 requires understanding that no single material satisfies both requirements." }
+        ],
+        "answer_prompt": "My answer:",
+        "answer_rule": "a ruled line after each question",
+        "bonus": { "prompt_pattern": "BONUS: Draw your {ARTEFACT} below!", "asbuilt": "BONUS: Draw your tong below!", "type": "empty_draw_box", "note": "Character art holding the finished artefact bleeds into this corner — the answer is visible in illustration while the written questions stay open." }
+      }
+    ],
+    "invariants": [
+      { "id": "W1", "rule": "Exercise 1 is pure recall of what was said on the page; Exercise 2 is the transfer task." },
+      { "id": "W2", "rule": "The last question of Exercise 2 must be the one the comic refused to answer." },
+      { "id": "W3", "rule": "Requirements are stated as behaviours, never as material names." },
+      { "id": "W4", "rule": "The distractor material appears in the comic art but not in the worksheet table." },
+      { "id": "W5", "rule": "The artefact is drawn in the worksheet art but never in the comic." },
+      { "id": "W6", "rule": "Page 1 carries the Name / Grade / Roll no. / Date box — the whole 3-page unit is a submittable sheet." }
+    ],
+    "answer_key": {
+      "status": "absent from the delivered comic",
+      "note": "No answer key or teacher's guide exists in any source PDF. If generated comics need one, the pipeline must produce it as a fourth artefact and the client must confirm the format.",
+      "derivable_asbuilt": {
+        "WOOD": { "property": "keeps heat away; absorbs water; breaks", "use": "handle" },
+        "GLASS": { "property": "does not leak or deform; breaks if dropped", "use": "container, not a tool" },
+        "STEEL": { "property": "gets hot; can be hammered and bent", "use": "front grip" },
+        "Q3": "No — one part must not conduct heat to the hand and the other must bend to grip. No single tested material does both."
+      }
+    }
+  },
+
+  "reusable_skeleton": {
+    "_purpose": "the parameterised form of the above, for Phase 2",
+    "inputs": {
+      "topic": "the scientific concept",
+      "artefact": "the two-or-more-part object the protagonist wants to build",
+      "candidates": "3 materials/options, each with one true-but-incomplete property",
+      "candidate_failures": "one physical failure per candidate, with varied failure modes",
+      "rehabilitated_candidate": "which failed candidate returns in a new role",
+      "derailment_hook": "what Kiko wants that moves the scene",
+      "discovery_location": "where the derailment leads",
+      "principle": "the single abstraction the elder names, in plain words",
+      "distractor": "a fourth option visible in the art and never tested",
+      "planted_clue": "where the composite answer appears as set dressing before it is needed"
+    },
+    "page_budget": { "comic_pages": 2, "worksheet_pages": 1, "panels": [5, 13], "lettering_units": [18, 24] },
+    "confidence": "This skeleton generalises from a single delivered comic. Treat the beat sequence as high-confidence (it is internally consistent and pedagogically coherent) and the exact counts as low-confidence until more delivered comics exist."
+  }
+}

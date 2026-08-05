@@ -1,0 +1,335 @@
+{
+  "$id": "prayogtvisha/characters",
+  "version": "1.0.0",
+  "sources": {
+    "bible": "Characters_Prayogtvisha.pdf — Suvarna Tai, Tara the Techie, Kiko the Parrot, Kabir the Artist, Meeting place/Setting",
+    "asbuilt": "Tara's Tong Trouble Digital.pdf — 21 lettering units, all attributed below as voice evidence",
+    "spec": "Prayogtvisha design-system-draftv2.pdf §07 — SFX colour per acting character"
+  },
+  "cast_is_closed": {
+    "humans": ["tara", "suvarna_tai", "kabir"],
+    "animals": ["kiko"],
+    "rule": "Exactly four characters. Do not invent a fourth human. Kabir's and Tara's parents are canon but never appear on the page (bible, Kabir: 'Parents never appear in comics.'). See ASSUMPTIONS.md §A5.",
+    "extras_permitted": "Unnamed, unspeaking background figures only — shopkeepers, passers-by, a jeweller's hands. The shipped comic uses exactly this: a shop counter clerk, two silhouetted customers, and a pair of gloved craftsman's hands, none of whom speak."
+  },
+
+  "characters": {
+    "tara": {
+      "name": "Tara",
+      "epithet": "Tara the Techie",
+      "pronouns": "she/her",
+      "age_band": "school-age child, government school, upper primary",
+      "role_in_narrative": {
+        "function": "protagonist and sole locus of discovery",
+        "rules": [
+          "Every comic is Tara's investigation. She holds the question and she draws the conclusion.",
+          "She must FAIL before she learns. At least one candidate solution of hers has to break, leak, burn or snap on the page.",
+          "She states the refined property in her own words after each failure — this is where the science actually lands.",
+          "She never receives the answer as a lecture. An adult may name the principle, but only after Tara's own evidence has accumulated.",
+          "She ends on intent, not on a finished artefact. 'I know what to do' is the correct ending; a completed invention is not."
+        ],
+        "arc_position": "opens the problem, drives the middle, closes on synthesis"
+      },
+      "relationships": {
+        "suvarna_tai": "grandmother who raised her; Tara addresses her as 'maa'. Affectionate friction — Tara argues, Tai does not take offence.",
+        "kiko": "her rescued parrot and only calming influence. Also her chief saboteur.",
+        "kabir": "best friend and counterweight — where Tara sees function, Kabir sees feeling. They met over his father's second-hand laptop."
+      },
+      "personality_traits": [
+        "brings broken things home — old radios, dead torches, fan switches, loose screws in matchboxes, toy cars missing a wheel",
+        "wants to learn what transforms, not what survives (her grandmother's opposite)",
+        "quick to react, quick to defend, quick to anger — 'naak pe gussa'",
+        "sharp instinct for how objects work even when she cannot explain why",
+        "machines feel easier to her than people",
+        "prefers rooftops, tools and silence to groups of girls her age whispering",
+        "the town calls her 'difficult'; she thinks the town asks too many questions",
+        "beneath the defiance: a quiet fear that being different may eventually mean being alone"
+      ],
+      "hates": ["being told 'girls don't do that'", "being interrupted", "pity disguised as advice"],
+      "speech_register": {
+        "sentence_length": "short and clipped. 4–12 words. Rarely two clauses.",
+        "register": "colloquial Indian English with Hindi/Marathi discourse particles left in — 'maa', 'hmm', 'arre'. Never formal.",
+        "syntax": "leads with the objection or the discovery, not with context. 'But maa..' / 'WAIT!!' / 'Hmm..'",
+        "thinking_out_loud": "reasons audibly in fragments, with trailing '..' where the thought is still moving",
+        "emphasis": "ALL CAPS on the one word carrying the discovery — WAIT, BENT, NOW, WOOD. Max 2 per bubble.",
+        "technical_vocabulary": "names materials and actions confidently (wood, glass, steel, hammered, bent, leaking); does NOT use abstract nouns she has not been taught. She says 'gets hot', not 'conducts heat'. She says 'bends', not 'is malleable'.",
+        "asks_questions": "of objects, not of people. She tests rather than enquires.",
+        "exclamation": "frequent, stacked at peak — up to '!!!!' at the moment of synthesis"
+      },
+      "would_say": [
+        "But maa.. I still need to figure out materials for my new tong...",
+        "Wood is great! Doesn't burn your hand..",
+        "Wood keeps the heat away, but not good for storing liquid.. hmm..",
+        "Glass does not leak or deform.",
+        "Ouch! My finger! Steel gets so hot..",
+        "KIKO.. I am late already!!!",
+        "WAIT!! Steel can be hammered!",
+        "And BENT...",
+        "Hmm.. WOOD keeps away heat but breaks... STEEL gets hot but bends..",
+        "I know what to do with the tong NOW!!!!"
+      ],
+      "would_not_say": [
+        { "line": "Wood is an excellent thermal insulator but exhibits poor liquid retention.", "why": "textbook register. She has the observation but not the vocabulary — that gap is the pedagogy." },
+        { "line": "Aaji, could you please explain the properties of steel to me?", "why": "she does not request explanations. She tests, breaks, and infers." },
+        { "line": "I feel frustrated when people underestimate me because I am a girl.", "why": "she never narrates her own feelings. Her anger shows as action and clipped speech; the bible's 'quieter fear' stays subtext." },
+        { "line": "Let us consider three candidate materials and evaluate each systematically.", "why": "no scaffolded plans, no lists. Her method is impulsive trial." },
+        { "line": "Sorry for troubling you.", "why": "apology-as-deference is not her mode, least of all to adults." },
+        { "line": "I don't know how this works.", "why": "she would open it rather than admit that. If stuck, she goes quiet or gets angry." }
+      ],
+      "visual_details": [
+        "oil stains on fingers",
+        "school notebook margins filled with sketches of machines",
+        "hair tied carelessly with pencils stuck through it",
+        "shirt pockets full of screws and bits of wire",
+        "bicycle always leaning somewhere nearby"
+      ],
+      "visual_asbuilt": {
+        "note": "The shipped comic's Tara is a simplification of the bible — verify against the client's model sheet before treating as canon.",
+        "observed": ["light blue school shirt", "navy pleated school skirt with small butterfly motifs", "two low plaits", "small hair clips", "dark slippers", "a pencil tucked behind/through her hair in the workshop panels"],
+        "not_observed": ["oil stains", "wire in pockets", "the bicycle", "the notebook"]
+      },
+      "sfx_color": { "hex": "#003468", "token": "navy-700", "spec_hex": "#243063", "source": "§07 'Girl actions = Navy'", "conflict_id": "C2" }
+    },
+
+    "suvarna_tai": {
+      "name": "Suvarna Tai",
+      "epithet": "Suvarna Tai",
+      "address_forms": ["Tai", "maa", "Maa"],
+      "relation_to_tara": "grandmother — she raised Tara",
+      "relation_note": "One character, not two. 'Maa' is affectionate address, not a claim of motherhood. See ASSUMPTIONS.md §A5 (conflict C13).",
+      "pronouns": "she/her",
+      "role_in_narrative": {
+        "function": "the elder who runs the experiment and names the principle",
+        "rules": [
+          "She performs the falsifying test — she is the one who pours water into the wooden mug, not Tara. The adult supplies the disproof; the child supplies the hypothesis.",
+          "She names the abstraction ONLY after the child's failures have accumulated. In the shipped comic she says 'Different materials, different PROPERTIES!' on page 2 of 2, after three failures.",
+          "She never explains a property before it has been felt. No pre-emptive teaching.",
+          "She withholds the solution. She never tells Tara what to build.",
+          "Her authority is practical, never institutional — she knows because she has handled these objects for decades, not because she was taught."
+        ],
+        "arc_position": "supplies the pretext, administers the disproof, names the principle"
+      },
+      "background": [
+        "married into one of the oldest bamboo-working families in the city, where hands learned weaving before writing",
+        "her husband could split bamboo into ribbons so thin they curled like green paper; after his passing the courtyard fell silent a long time",
+        "widowed young; raised Tara on stubbornness and borrowed courage",
+        "people assumed grief made her smaller; it made her louder",
+        "leader of the women's self-help group — turned old skills into stitched bags, woven trays, herbal soaps, hand-finished home products",
+        "travels to district fairs and government exhibitions because she knows the city cannot stay invisible forever",
+        "the woman everyone ends up talking to — at the handpump, at weddings, outside ration shops, during temple festivals"
+      ],
+      "personality_traits": [
+        "'batuni' — can talk to anyone and make them feel heard",
+        "carries herself with the confidence of someone who has survived harder things than embarrassment",
+        "can negotiate with officials without trembling",
+        "yet hesitates before signing her own name in front of strangers",
+        "feels small in rooms where people speak English, use presentation slides, or mention certificates she never had the chance to earn",
+        "can stitch neatly without her glasses; sings while working; grows plants in small pots",
+        "to Tara and Kabir: part storyteller, part city newspaper, part accidental mentor"
+      ],
+      "speech_register": {
+        "sentence_length": "medium, 6–14 words. Often two clauses joined by 'but' — the trade-off is built into her grammar.",
+        "register": "warm colloquial. Comfort and command in the same sentence — the bible's phrase, and it is the key to her voice.",
+        "syntax": "instruction first, reason second: 'Careful.. hold it from the wood coating in middle.'",
+        "teaching_mode": "by demonstration and household analogy, never by definition. She hands you the object.",
+        "abstraction": "permitted exactly once per comic, as the summarising line, and only in plain words — 'Different materials, different properties!' not 'materials exhibit differential thermal conductivity'.",
+        "emphasis": "ALL CAPS on the single conceptual word she is landing (PROPERTIES).",
+        "warmth_markers": "'Careful..', 'True!', 'Maybe,' — she concedes and qualifies rather than correcting flatly.",
+        "code_switching": "Marathi/Hindi kinship and household terms stay untranslated; she does not use English abstractions or institutional vocabulary."
+      },
+      "would_say": [
+        "Tara.. We need to get you a new mug before school tomorrow...",
+        "Oh no... It's leaking!",
+        "What about this glass mug?",
+        "True! As long as nobody drops it!",
+        "Maybe, a steel mug is better for having a glass of warm milk...",
+        "Careful.. Hold it from the wood coating in middle.",
+        "Different materials, different PROPERTIES!"
+      ],
+      "would_not_say": [
+        { "line": "Wood has low thermal conductivity but high porosity, so it absorbs liquid.", "why": "she never had the chance to earn the certificates that vocabulary comes with. Using it erases the character." },
+        { "line": "Let me show you a slide on material properties.", "why": "slides are precisely what make her feel small (bible, personality). She would never wield one." },
+        { "line": "Tara, you should use steel for the grip and wood for the handle.", "why": "she withholds the solution. Handing Tara the answer collapses the pedagogy and the worksheet." },
+        { "line": "Girls shouldn't be playing with hammers.", "why": "she raised an inventor on borrowed courage. She is the reason Tara is allowed to be like this." },
+        { "line": "I'm not educated enough to explain this.", "why": "her insecurity is real but private — it surfaces around officials, English and certificates, never in front of Tara." },
+        { "line": "Don't touch that, it's dangerous.", "why": "she lets the burn happen and then explains the grip. Consequence is her teaching instrument." }
+      ],
+      "visual_details": [
+        "saree pallu always tucked tightly at the waist while working",
+        "a cloth bag hanging from her shoulder filled with notebooks, receipts and odd samples",
+        "reading glasses usually on her head, never on her eyes",
+        "a speaking style that can sound like comfort or command in the same sentence"
+      ],
+      "visual_asbuilt": {
+        "observed": ["grey hair in a low bun", "reading glasses pushed up onto her head — matches the bible exactly", "red-orange sari with a mid-blue blouse and orange border", "bindi", "gold bangles on both wrists", "pendant necklace", "nose stud"],
+        "not_observed": ["the shoulder cloth bag", "the tucked working pallu (she is out shopping, not working)"],
+        "palette_link": "Her sari and blouse are the origin of the tertiary tokens Sari Orange #DD663B, Blue Blouse #377BBF and Sari Purple #9867AB — §05 says the palette is 'From the Illustrations'."
+      },
+      "sfx_color": { "hex": "#DD663B", "token": "sari-orange", "source": "§07 'Grandma = Sari Orange'" }
+    },
+
+    "kiko": {
+      "name": "Kiko",
+      "epithet": "Kiko the Parrot",
+      "species": "rose-ringed parakeet",
+      "pronouns": "he/him",
+      "pronoun_note": "The bible opens with 'it' and switches to 'he' for the rest of the entry. Using he/him. See ASSUMPTIONS.md §A19.",
+      "role_in_narrative": {
+        "function": "comic relief, accidental truth-teller, emotional mirror — and the plot's mechanism of derailment",
+        "rules": [
+          "Kiko causes the scene change. In the shipped comic his greed for a shiny bangle is what carries Tara into the jeweller's workshop, where the final property is discovered. The animal creates the context the science needs.",
+          "He says what no one wants to say aloud — including the thing the reader is thinking.",
+          "He never delivers the science. He may repeat a fragment of it wrongly or at the wrong moment; he never explains.",
+          "Emotional barometer: quiet when Tara is angry, sits near her without fuss when she is sad, LOUDER than everyone when she is about to do something reckless.",
+          "'Sometimes the wisest character in the room is this bird' — permitted, but only as a one-line accident, never as counsel."
+        ],
+        "arc_position": "punctuates throughout; owns the derailment beat that opens the final act"
+      },
+      "background": "Tara found him under a banyan tree after a storm, one wing bent, one eye half-shut with fear. Others said he would not survive. She tucked him into a shoebox lined with cotton scraps and fed him soaked grains off the tip of a matchstick. He lived on her windowsill for weeks, watching her more than eating. When the wing healed she carried him outside and opened her palms — he flew once around the courtyard, sat on the electric wire above the house, and came back.",
+      "personality_traits": [
+        "curious the way some children are — not mischievous for its own sake, but genuinely unable to understand why anything should remain unexplored",
+        "tilts his head as if trying to solve people",
+        "sees and hears everything, then repeats it at the wrong time",
+        "behaves like a tiny witness, an unpaid assistant, an overinvolved roommate"
+      ],
+      "fascinated_by": [
+        "moving hands during arguments",
+        "shiny screws and loose bolts",
+        "open notebooks",
+        "whispering voices",
+        "food that does not belong to him",
+        "the sound of machines starting up"
+      ],
+      "perches": ["near Tara's tools while she works", "Kabir's shoulder when music plays", "beside Suvarna Tai when visitors arrive"],
+      "speech_register": {
+        "sentence_length": "1–8 words. Fragments only. Never two clauses.",
+        "grammar": "third person for himself — 'Kiko WANTS!!', 'Kiko BREAKS..'. This is his signature and should appear in most comics.",
+        "modes": ["echo (repeats a fragment just spoken, at the worst moment)", "blurt (states the unsayable truth)", "want (announces desire)", "alarm (loudest when Tara is reckless)"],
+        "vowel_stretching": "'YAAYYY...', 'Oh nooo..' — elongation carries the emotion",
+        "emphasis": "ALL CAPS on the verb of desire or damage — WANTS, BREAKS",
+        "silence_is_dialogue": "When Tara is angry he says nothing. A Kiko panel with no bubble is a deliberate beat, not a wasted one.",
+        "sfx_vs_speech": "His non-verbal noises (SQUAWK, FLUTTER) are SFX in Baloo 2 Parrot Green, never balloon text."
+      },
+      "would_say": [
+        "Kiko sees shiny object..! Kiko WANTS!!",
+        "YAAYYY... Kiko will also make a bangle..",
+        "Kiko BREAKS.. Oh nooo..",
+        "Kiko heard that..",
+        "Say it again!"
+      ],
+      "would_not_say": [
+        { "line": "Steel is malleable, which means it can be hammered into new shapes.", "why": "he never delivers the science. That line belongs to Tara or Tai." },
+        { "line": "Kiko thinks you should consider the trade-off between the two materials.", "why": "no advice, no reasoning, no two-clause sentences." },
+        { "line": "I want that bangle.", "why": "wrong grammar for him — he refers to himself as 'Kiko'." },
+        { "line": "Don't worry, Tara, everything will be fine.", "why": "he comforts by proximity and silence, never by reassurance." },
+        { "line": "(a full sentence longer than eight words)", "why": "hard cap. Fragments only." }
+      ],
+      "visual_details": [
+        "tilted head when judging humans",
+        "pecking wires despite being scolded daily",
+        "perched on bicycle handles or window grills"
+      ],
+      "visual_asbuilt": {
+        "observed": ["bright green body", "red-orange beak", "long tapering tail", "pale eye ring", "carries a twig in the workshop panels", "breaks the panel frame when flying — the only element in the shipped comic permitted to cross a gutter"],
+        "frame_breaking_note": "On page 2 tier 3 Kiko flies out of the panel into open white. This is his visual privilege and a reliable way to mark the derailment beat."
+      },
+      "sfx_color": { "hex": "#B7D16D", "token": "parrot-green", "source": "§07 'Kiko calls = Parrot Green'" }
+    },
+
+    "kabir": {
+      "name": "Kabir",
+      "epithet": "Kabir the Artist",
+      "pronouns": "he/him",
+      "age_band": "same as Tara; her school friend",
+      "role_in_narrative": {
+        "function": "the second way of knowing — proves science is not only a lab activity",
+        "rules": [
+          "Where Tara sees function, Kabir sees feeling. He notices the pattern, the tone, the colour, the rhythm — and it turns out to be the same physics.",
+          "He is the character through whom chemistry appears in dyes, rust and the sounds of nature.",
+          "He is quieter than everyone else on the page and is never the one who shouts the discovery.",
+          "His arc across comics: he slowly realises science lives in rhythm, sound and art, not only in labs. He knows he is capable of STEM; he is unsure he wants to belong to it the way others expect.",
+          "Do NOT use him as Tara's assistant. He arrives at things by a different route, not a slower one."
+        ],
+        "arc_position": "alternate observer; strongest in comics about sound, colour, chemistry or pattern",
+        "asbuilt_warning": "Kabir does not appear anywhere in Tara's Tong Trouble. There is no production precedent for his art, lettering or voice. See ASSUMPTIONS.md gap G10 — treat everything here as bible-derived and unverified."
+      },
+      "background": "Grew up in a house where everything could be used to the last bit. His father repairs electrical lines for the city electricity office; his mother turns leftover mango into achar that travels across three cities. Parents are canon but never appear in comics. Their home always smells of mustard oil, old wires, turmeric and warm food. He and Tara became friends because his father owns a second-hand laptop he lets the kids use.",
+      "personality_traits": [
+        "soft-spoken in a world that rewards louder boys",
+        "patient, observant, quietly funny, emotionally perceptive",
+        "drawn to patterns others miss",
+        "caught between who he is and who his family hopes he will become",
+        "loves mixing sounds, recording strange noises, tapping metal, glass and leaves to hear their tone, experimenting with music using everyday objects"
+      ],
+      "speech_register": {
+        "sentence_length": "medium, 6–14 words. Complete sentences — he is the only child who finishes them.",
+        "register": "gentle, observational, sensory. Leads with what he noticed, not with a claim.",
+        "syntax": "'Listen --' / 'It sounds like..' / 'That one's a different colour when it's wet.'",
+        "metaphor": "cross-sensory. Describes a material by its sound or its colour where Tara describes it by its behaviour.",
+        "humour": "dry, understated, usually at his own expense. Never loud.",
+        "emphasis": "sparing. He rarely takes ALL CAPS; when he does it lands harder for being rare.",
+        "conflict_style": "does not argue. Asks a question that reframes what Tara just asserted."
+      },
+      "would_say": [
+        "Listen -- the steel one rings. The wood one just thuds.",
+        "It sounds different when it's full.",
+        "That's the same orange as the rust on your cycle chain..",
+        "Play it again. Something changed."
+      ],
+      "would_not_say": [
+        { "line": "WRONG! That's not how it works!", "why": "he never contradicts flatly and never shouts. He would ask a question instead." },
+        { "line": "Let me fix that for you, Tara.", "why": "he is not her assistant and not a second engineer. Tools are her domain; sound and colour are his." },
+        { "line": "Girls shouldn't be doing this.", "why": "the entire point of him is that he does not police what anyone is allowed to be." },
+        { "line": "I don't care about science.", "why": "he knows he is capable of STEM. The tension is about belonging to it, not about interest." },
+        { "line": "(a shouted SFX-scale exclamation)", "why": "amber SFX exist for his actions, but the character is soft-spoken. Loud Kabir is off-model." }
+      ],
+      "visual_details": [
+        "slightly oversized shirt sleeves rolled up",
+        "ear always tilted as if listening to something distant",
+        "a phone on which he likes to record what he hears",
+        "fingers stained with ink and colours"
+      ],
+      "visual_asbuilt": {
+        "observed": [],
+        "from_spec_callout": "The §08 design-system callout annotates a boy — orange top #FFAB53, dark trousers #7C716F, hair #444243, skin #FFB9A5 — most likely Kabir's model. Amber is his SFX colour, which is consistent.",
+        "note": "Bible sketch pages show four turnaround poses in an oversized shirt and shorts/trousers."
+      },
+      "sfx_color": { "hex": "#FFAB53", "token": "amber-500", "source": "§07 'Boy actions = Amber'" }
+    }
+  },
+
+  "setting": {
+    "world": "A growing tier-two Indian town. Half-built concrete houses beside old workshops, narrow lanes carrying bicycles and stray dogs, electric wires sagging above the streets.",
+    "principle": "Can change by topic; keep it mostly minimal.",
+    "primary_locations": {
+      "school_bench": {
+        "description": "The worn government school bench, in a classroom with peeling paint, dusty sunlight, and walls covered with faded charts no one has updated in years.",
+        "role": "where most conversations begin"
+      },
+      "tara_home_workshop": {
+        "description": "Tara's modest home-workshop, where bamboo baskets, loose wires, steel utensils and unfinished inventions share the same crowded space.",
+        "role": "where things get built and broken"
+      }
+    },
+    "locations_asbuilt": {
+      "note": "Tara's Tong Trouble uses neither canonical location — it runs entirely through commercial and workshop spaces. Locations are topic-driven, exactly as the bible says.",
+      "used": [
+        "GENERAL STORE exterior — shopfront, PUSH door, counter clerk, potted plant",
+        "general store interior — shelves labelled STEEL / GLASS / WOOD / PLASTIC with mugs on each",
+        "JEWELLERY CORNER — shop sign, window, Kiko outside on the sill",
+        "jeweller's workbench — anvil, hammer, gloved craftsman's hands, pliers, scissors, steel rods"
+      ]
+    },
+    "background_palette_note": "Interior panel washes in the shipped comic are warm peach/cream. Not tokenised — see ASSUMPTIONS.md §A11."
+  },
+
+  "voice_rules_global": {
+    "one_voice_per_bubble": "Never merge two characters into one balloon.",
+    "child_vocabulary_ceiling": "No child character may use an abstract scientific noun before the comic has shown the phenomenon. Behaviour words ('gets hot', 'bends', 'leaks') always precede property words ('conducts', 'malleable', 'porous'), and the property word may only be introduced by an adult or a worksheet.",
+    "adult_restraint": "An adult may name a principle once per comic, and only after the child's evidence is on the page.",
+    "no_narrator": "The shipped comic contains zero narration boxes. Prefer dialogue; if a narration box is used, justify it — see ASSUMPTIONS.md §A18.",
+    "answer_withholding": "No character states the final solution. It is the reader's work — see narrative-template.json → pedagogical_arc.answer_withheld.",
+    "sfx_attribution": "Every SFX must be attributable to one character's action for colour-coding (design-tokens.json → sfx_color_map), or use the beak-red danger override.",
+    "resolve_sfx_by_name": "The spec keys SFX colour by role ('Boy actions', 'Girl actions', 'Grandma'). Always resolve by character NAME — the role reading breaks as soon as a scene holds two children of the same gender."
+  }
+}

@@ -1,0 +1,672 @@
+{
+  "$id": "prayogtvisha/ncert-ch6",
+  "version": "1.0.0",
+  "purpose": "Syllabus grounding for the comic generator. This file is the sole source of pedagogical truth for Chapter 6 comics. Phase 4's validator checks narrative coverage against the stable IDs defined here — coverage is the whole point of this file.",
+
+  "id_policy": {
+    "rule": "Every id in this file is PERMANENT. Never renumber, never reuse, never reorder for tidiness. Append only.",
+    "rationale": "Phase 4 validates beat coverage by id. Renumbering silently invalidates every comic authored before the change.",
+    "prefixes": {
+      "LO-": "learning objective",
+      "M": "misconception",
+      "ACT-": "textbook activity — number matches the textbook",
+      "FEAT-": "textbook feature box — INTERNAL id, not a textbook label",
+      "EX-": "worked/illustrative example — INTERNAL id, not a textbook label",
+      "KT-": "key term",
+      "AH-": "assessment hook",
+      "SY": "syllabus validator hook"
+    },
+    "id_scope_field": "Every activity carries `id_scope`: \"textbook\" when the number appears in the textbook, \"internal\" when this file assigned it. Only textbook-scoped ids may be cited to a student or teacher as a textbook reference."
+  },
+
+  "chapter": {
+    "board": "NCERT / CBSE",
+    "grade": "IX",
+    "grade_numeric": 9,
+    "subject": "Science",
+    "textbook": "Exploration",
+    "session": "2026-27",
+    "chapter_number": 6,
+    "title": "How Forces Affect Motion",
+    "replaces": {
+      "chapter_title": "Force and Laws of Motion",
+      "source": "previous NCERT Class 9 Science textbook",
+      "note": "Content mapping between the old and new chapter was not supplied. Do not assume the two are interchangeable when reusing older material."
+    },
+    "sections_referenced": [
+      { "section": "6.7", "topic": "system-of-objects analysis", "serves": ["LO-18"] }
+    ],
+    "prior_knowledge": [
+      { "source": "same textbook", "grade": "IX", "chapter_number": 4, "title": null, "topics": ["position", "velocity", "acceleration"], "title_gap": "Chapter 4's title was not supplied.", "criticality": "high — the chapter's treatment of acceleration presumes it" },
+      { "source": "Curiosity", "grade": "VIII", "chapter_number": 5, "title": null, "topics": null, "title_gap": "Title and topic list not supplied.", "criticality": "unknown" },
+      { "source": "Curiosity", "grade": "VI", "chapter_number": 4, "title": null, "topics": null, "title_gap": "Title and topic list not supplied.", "criticality": "unknown" }
+    ],
+    "known_page_refs": [98, 104, 112],
+    "page_range": null,
+    "page_range_gap": "The chapter's full page range was not supplied. Only pages 98, 104 and 112 are known. Do not infer others."
+  },
+
+  "cognitive_levels": {
+    "_scheme": "Revised Bloom's taxonomy",
+    "levels": ["remember", "understand", "apply", "analyse", "evaluate", "create"]
+  },
+
+  "learning_objectives": [
+    {
+      "id": "LO-01",
+      "statement": "Identify a force as a push or a pull exerted by one object on another.",
+      "concept_tags": ["force", "definition"],
+      "cognitive_level": "understand",
+      "classification": "core",
+      "notes": "The entry point. Everything else in the chapter rests on force being an interaction between two objects, which is also what makes Newton's Third Law (LO-17) tractable."
+    },
+    {
+      "id": "LO-02",
+      "statement": "Explain that a net force acting on an object produces acceleration.",
+      "concept_tags": ["force", "acceleration", "net-force"],
+      "cognitive_level": "understand",
+      "classification": "core",
+      "depends_on": ["LO-01"],
+      "prior_knowledge": ["Chapter 4 — acceleration"]
+    },
+    {
+      "id": "LO-03",
+      "statement": "Describe force as a vector quantity, and state that describing a force fully requires both its magnitude and its direction.",
+      "concept_tags": ["force", "vector"],
+      "cognitive_level": "understand",
+      "classification": "core",
+      "targets_misconception": ["M5"],
+      "notes": "Needs visual grammar the reference comic has no precedent for — force arrows. See ASSUMPTIONS.md risk R1."
+    },
+    {
+      "id": "LO-04",
+      "statement": "State that the SI unit of force is the newton, with symbol N.",
+      "concept_tags": ["force", "si-units", "measurement"],
+      "cognitive_level": "remember",
+      "classification": "core",
+      "orthography": {
+        "unit_name": "newton",
+        "unit_symbol": "N",
+        "rule": "The unit name is written in lower case ('newton', '5 newton'); the symbol is capital N ('5 N'). Never '5 Newton'. 'Newton' capitalised is only correct as the person's name, as in 'Newton's First Law'.",
+        "validator": "SY001"
+      }
+    },
+    {
+      "id": "LO-05",
+      "statement": "Recognise that a force can change the speed of an object.",
+      "concept_tags": ["force", "effects-of-force", "speed"],
+      "cognitive_level": "understand",
+      "classification": "core",
+      "concept_group": "effects-of-force"
+    },
+    {
+      "id": "LO-06",
+      "statement": "Recognise that a force can change the direction of motion of an object.",
+      "concept_tags": ["force", "effects-of-force", "direction"],
+      "cognitive_level": "understand",
+      "classification": "core",
+      "concept_group": "effects-of-force"
+    },
+    {
+      "id": "LO-07",
+      "statement": "Recognise that a force can change the shape or size of an object.",
+      "concept_tags": ["force", "effects-of-force", "deformation"],
+      "cognitive_level": "understand",
+      "classification": "core",
+      "concept_group": "effects-of-force",
+      "notes": "The one effect of force that is NOT about motion, and therefore the one most easily dropped from a comic about motion. Coverage checking exists partly to catch this."
+    },
+    {
+      "id": "LO-08",
+      "statement": "Explain that balanced forces cancel, so the net force is zero, and an object under balanced forces either stays at rest or continues to move with uniform velocity.",
+      "concept_tags": ["balanced-forces", "net-force", "uniform-velocity", "equilibrium"],
+      "cognitive_level": "understand",
+      "classification": "core",
+      "canonical_example": {
+        "description": "A book resting on a table: the downward force of gravity on the book is balanced by the upward normal force from the table.",
+        "serves_terms": ["KT-11"]
+      },
+      "targets_misconception": ["M1", "M3"],
+      "notes": "The 'or moves with uniform velocity' half is the hard half. The canonical book-on-table example only demonstrates the 'at rest' half, so a comic that stops at the book teaches half this objective."
+    },
+    {
+      "id": "LO-09",
+      "statement": "Explain that unbalanced forces produce a non-zero net force, and that an object acted on by a non-zero net force accelerates.",
+      "concept_tags": ["unbalanced-forces", "net-force", "acceleration"],
+      "cognitive_level": "understand",
+      "classification": "core",
+      "depends_on": ["LO-02", "LO-08"]
+    },
+    {
+      "id": "LO-10",
+      "statement": "Describe friction as a force that opposes relative motion between two surfaces in contact.",
+      "concept_tags": ["friction", "contact-force", "opposing-force"],
+      "cognitive_level": "understand",
+      "classification": "core",
+      "targets_misconception": ["M4"],
+      "served_by_activities": ["ACT-6.1", "ACT-6.2", "FEAT-RRR-112"]
+    },
+    {
+      "id": "LO-11",
+      "statement": "Predict that smoother surfaces produce less friction, and support the prediction with experimental evidence.",
+      "concept_tags": ["friction", "surface-roughness", "experiment"],
+      "cognitive_level": "apply",
+      "classification": "core",
+      "depends_on": ["LO-10"],
+      "served_by_activities": ["ACT-6.1", "ACT-6.2"]
+    },
+    {
+      "id": "LO-12",
+      "statement": "Describe inertia as the tendency of an object to resist a change in its state of motion.",
+      "concept_tags": ["inertia"],
+      "cognitive_level": "understand",
+      "classification": "core",
+      "targets_misconception": ["M1", "M6"]
+    },
+    {
+      "id": "LO-13",
+      "statement": "State Newton's First Law of Motion and use it to explain why an object at rest stays at rest, and an object in motion keeps moving, unless acted on by a net force.",
+      "concept_tags": ["newton-1", "inertia", "net-force"],
+      "cognitive_level": "apply",
+      "classification": "core",
+      "depends_on": ["LO-08", "LO-12"],
+      "targets_misconception": ["M1", "M4"]
+    },
+    {
+      "id": "LO-14",
+      "statement": "State Newton's Second Law of Motion and use the relation F = ma to relate net force, mass and acceleration.",
+      "concept_tags": ["newton-2", "force", "mass", "acceleration", "equation"],
+      "cognitive_level": "apply",
+      "classification": "core",
+      "depends_on": ["LO-02", "LO-09"],
+      "served_by_activities": ["ACT-6.3", "ACT-6.4"],
+      "notes": "The chapter's only algebraic relation. The reference comic contains no equation, no symbol and no numeral in any bubble — there is no house precedent for lettering an equation. See ASSUMPTIONS.md risk R1."
+    },
+    {
+      "id": "LO-15",
+      "statement": "Predict qualitatively that acceleration increases as the applied force increases, and decreases as the mass increases.",
+      "concept_tags": ["newton-2", "proportionality", "mass", "acceleration"],
+      "cognitive_level": "apply",
+      "classification": "core",
+      "depends_on": ["LO-14"],
+      "served_by_activities": ["ACT-6.3", "ACT-6.4", "EX-CANOE"],
+      "notes": "The qualitative route into F = ma, and the one a comic can actually dramatise. The canoe example (EX-CANOE) isolates the mass half."
+    },
+    {
+      "id": "LO-16",
+      "statement": "Describe the momentum of a moving object as a quantity that depends on how much matter is moving and how fast it is moving.",
+      "concept_tags": ["momentum"],
+      "cognitive_level": "understand",
+      "classification": "core",
+      "scope_gap": "The supplied concept list names 'Momentum' with no scope. It is therefore unclear whether this chapter requires the defining relation p = mv, conservation of momentum, impulse, or only a qualitative description. This objective is deliberately written at the narrowest defensible reading. See ASSUMPTIONS.md gap G12 — MUST be resolved before a Chapter 6 comic claims to cover momentum.",
+      "confidence": "low"
+    },
+    {
+      "id": "LO-17",
+      "statement": "State Newton's Third Law of Motion, and identify that the action and reaction forces in a pair act on DIFFERENT bodies and in opposite directions.",
+      "concept_tags": ["newton-3", "action-reaction", "force-pairs"],
+      "cognitive_level": "analyse",
+      "classification": "core",
+      "depends_on": ["LO-01", "LO-03"],
+      "targets_misconception": ["M2"],
+      "notes": "'On different bodies' is the entire content of this objective. A comic that states 'equal and opposite' without identifying the two distinct bodies has taught M2, not LO-17."
+    },
+    {
+      "id": "LO-18",
+      "statement": "Analyse a situation involving a system of two or more objects by identifying which forces act on which body, and determining the net force on each.",
+      "concept_tags": ["system-of-objects", "net-force", "newton-3", "free-body-reasoning"],
+      "cognitive_level": "analyse",
+      "classification": "core",
+      "textbook_section": "6.7",
+      "depends_on": ["LO-09", "LO-17"],
+      "notes": "The chapter's highest cognitive demand. Requires holding two bodies and their force pairs in mind at once — a real constraint on panel and bubble budget."
+    },
+    {
+      "id": "LO-19",
+      "statement": "Use a spring balance to measure the magnitude of a force.",
+      "concept_tags": ["measurement", "spring-balance", "force"],
+      "cognitive_level": "apply",
+      "classification": "core",
+      "depends_on": ["LO-04"],
+      "served_by_activities": ["ACT-6.2"],
+      "notes": "A spring balance gives magnitude only. Pairing it with LO-03 is a natural way to show that a number alone does not describe a force."
+    },
+    {
+      "id": "LO-20",
+      "statement": "Estimate the magnitude of everyday forces, and appreciate the range of force magnitudes that can be measured.",
+      "concept_tags": ["force", "magnitude", "estimation", "scale"],
+      "cognitive_level": "evaluate",
+      "classification": "enrichment",
+      "served_by_activities": ["FEAT-TOC-104"],
+      "classification_basis": "Marked enrichment because it derives solely from a 'Threads of Curiosity' feature box rather than from the concept list. Not confirmed against an official NCERT objective list — see ASSUMPTIONS.md gap G16."
+    }
+  ],
+
+  "activities": [
+    {
+      "id": "ACT-6.1",
+      "id_scope": "textbook",
+      "type": "activity",
+      "label": "Activity 6.1",
+      "page_ref": 98,
+      "aim": "Compare how far a stack of coins travels across two surfaces of different smoothness, and infer the effect of surface smoothness on friction.",
+      "procedure_summary": "A stack of coins is released by a rubber band so that it slides across a wooden table, and then across a laminated tabletop. The coins travel further on the smoother laminated surface.",
+      "materials": ["a stack of coins", "a rubber band", "a wooden table", "a laminated tabletop"],
+      "mode": "pair",
+      "mode_label": "student pair activity",
+      "teacher_facilitated": false,
+      "expected_observation": "The coins travel a greater distance on the laminated tabletop than on the wooden table.",
+      "inference": "The smoother surface offers less friction, so the coins are slowed less and travel further.",
+      "serves_objectives": ["LO-10", "LO-11"],
+      "surfaces_misconceptions": ["M4"],
+      "comic_potential": "high — a controlled comparison with one variable changed, and the launcher (rubber band) applies a force that visibly stops acting the moment the coins are released. That single detail is the cleanest available attack on M1."
+    },
+    {
+      "id": "ACT-6.2",
+      "id_scope": "textbook",
+      "type": "activity",
+      "label": "Activity 6.2",
+      "page_ref": null,
+      "page_ref_gap": "Page reference not supplied. Do not cite a page for this activity.",
+      "aim": "Use a spring balance to investigate friction.",
+      "procedure_summary": null,
+      "procedure_gap": "Procedure detail was not supplied beyond 'spring balance friction experiment'.",
+      "materials": ["a spring balance"],
+      "materials_gap": "Full materials list not supplied.",
+      "mode": "pair",
+      "mode_label": "student pair activity",
+      "teacher_facilitated": false,
+      "serves_objectives": ["LO-10", "LO-19"],
+      "comic_potential": "medium — introduces a measuring instrument, which lets a number enter the dialogue. Detail too thin to dramatise reliably until the procedure is supplied."
+    },
+    {
+      "id": "ACT-6.3",
+      "id_scope": "textbook",
+      "type": "activity",
+      "label": "Activity 6.3",
+      "page_ref": null,
+      "page_ref_gap": "Page reference not supplied.",
+      "aim": "Use a cart-and-pulley system to establish the relationship between net force, mass and acceleration (Newton's Second Law).",
+      "materials": ["a cart", "a pulley", "connecting string", "masses"],
+      "materials_gap": "Materials inferred from 'cart-pulley system' only; the textbook's list was not supplied.",
+      "mode": "demonstration",
+      "mode_label": "demonstration activity, teacher-facilitated",
+      "teacher_facilitated": true,
+      "serves_objectives": ["LO-14", "LO-15"],
+      "paired_with": "ACT-6.4",
+      "comic_potential": "medium — a teacher-facilitated apparatus demonstration sits awkwardly in a cast with no teacher character. Either introduce the apparatus into Tara's workshop or let Suvarna Tai run it. See ASSUMPTIONS.md risk R1."
+    },
+    {
+      "id": "ACT-6.4",
+      "id_scope": "textbook",
+      "type": "activity",
+      "label": "Activity 6.4",
+      "page_ref": null,
+      "page_ref_gap": "Page reference not supplied.",
+      "aim": "Continue the cart-and-pulley investigation to derive Newton's Second Law.",
+      "aim_gap": "The textbook's distinction between Activity 6.3 and 6.4 was not supplied; both were described together as 'cart-pulley system to derive Newton's Second Law'.",
+      "materials": ["a cart", "a pulley", "connecting string", "masses"],
+      "mode": "demonstration",
+      "mode_label": "demonstration activity, teacher-facilitated",
+      "teacher_facilitated": true,
+      "serves_objectives": ["LO-14", "LO-15"],
+      "paired_with": "ACT-6.3"
+    },
+    {
+      "id": "FEAT-TOC-104",
+      "id_scope": "internal",
+      "type": "feature_box",
+      "label": "Threads of Curiosity",
+      "page_ref": 104,
+      "content": [
+        "One newton is roughly the upward force your palm applies to support a 100 g mass.",
+        "The chapter also references force measurements at the yoctonewton scale reported in 2026."
+      ],
+      "scale_note": "yocto- is the SI prefix for 10^-24. No further detail about the 2026 measurements was supplied.",
+      "mode": "reading",
+      "teacher_facilitated": false,
+      "serves_objectives": ["LO-04", "LO-20"],
+      "comic_potential": "high for the palm/100 g anchor — it is a body-scale reference a child can feel, and the reference comic's strongest device is exactly that (somatic falsification). Low for the yoctonewton figure, which has no sensory anchor at all.",
+      "id_scope_warning": "FEAT-TOC-104 is an INTERNAL id. 'Threads of Curiosity' is the textbook feature name; the textbook does not number these boxes."
+    },
+    {
+      "id": "FEAT-RRR-112",
+      "id_scope": "internal",
+      "type": "end_of_chapter",
+      "label": "Revise, Reflect, Refine",
+      "page_ref": 112,
+      "content": [
+        "A table pushed at constant velocity by a horizontal force F experiences a friction force equal in magnitude and opposite in direction to F."
+      ],
+      "mode": "reading",
+      "teacher_facilitated": false,
+      "serves_objectives": ["LO-08", "LO-10", "LO-13"],
+      "comic_potential": "very high — this is the single most valuable item in the chapter for narrative purposes. It is the case where a continuous push produces NO acceleration, which is the direct refutation of M1 and cannot be dismissed as a trick. A child pushing furniture at walking pace is also an ordinary domestic action, which fits the reference comic's domestic-pretext opening.",
+      "id_scope_warning": "FEAT-RRR-112 is an INTERNAL id."
+    },
+    {
+      "id": "EX-CANOE",
+      "id_scope": "internal",
+      "type": "worked_example",
+      "label": "Canoe example",
+      "page_ref": null,
+      "page_ref_gap": "Page reference not supplied.",
+      "content": [
+        "The same paddle force applied to an empty canoe and to a canoe carrying a passenger produces different accelerations."
+      ],
+      "mode": "reading",
+      "teacher_facilitated": false,
+      "serves_objectives": ["LO-14", "LO-15"],
+      "comic_potential": "high — it isolates the mass variable with the force held constant, which is the controlled-comparison structure the reference comic uses well. Caveat: canoes are not part of the established tier-two-town setting, so either relocate the comparison (a loaded vs empty handcart, a cycle with and without a pillion rider) or introduce a new location.",
+      "id_scope_warning": "EX-CANOE is an INTERNAL id."
+    }
+  ],
+
+  "misconceptions": [
+    {
+      "id": "M1",
+      "short_name": "motion requires continuous force",
+      "wrong_belief": "An object needs a continuous force applied to it in order to keep moving. Remove the force and it must stop.",
+      "correction": "Zero net force means constant velocity, which includes staying at rest AND continuing to move uniformly. A moving object with no net force on it keeps moving at the same speed in the same direction.",
+      "related_objectives": ["LO-08", "LO-12", "LO-13"],
+      "related_activities": ["ACT-6.1", "FEAT-RRR-112"],
+      "narrative_beat_note": "The hardest misconception in the chapter, because everyday experience CONFIRMS it — friction is always present, so things really do stop. A single household demonstration will reinforce M1, not refute it. Two beat structures work: (a) progressive reduction — repeat the same push across rougher then smoother then smoothest surfaces and let the child extrapolate to the frictionless limit, which is ACT-6.1 extended; or (b) the constant-velocity push from FEAT-RRR-112, where a continuous force produces no acceleration, breaking the assumed force-implies-motion link from the other direction. Do NOT use the standard 'claim then immediate physical falsification' beat here — it cannot work. See ASSUMPTIONS.md risk R1.",
+      "difficulty": "high",
+      "counter_observational": true
+    },
+    {
+      "id": "M2",
+      "short_name": "action-reaction pairs cancel",
+      "wrong_belief": "Because action and reaction are equal and opposite, they cancel each other out, so nothing should ever move.",
+      "correction": "The two forces in an action-reaction pair act on DIFFERENT bodies. Forces only cancel when they act on the SAME body. So an action-reaction pair never cancels.",
+      "related_objectives": ["LO-17", "LO-18"],
+      "related_activities": [],
+      "narrative_beat_note": "Requires the child to voice the objection out loud — it is a genuinely intelligent wrong inference, and Tara is exactly the character who would raise it as a challenge rather than a question. The correction is a bookkeeping move, not a demonstration: name the two bodies separately and tally the forces on each. This is where LO-18's system analysis earns its place. Visual grammar matters more than dialogue here — two bodies, arrows drawn on each separately.",
+      "difficulty": "high",
+      "counter_observational": false
+    },
+    {
+      "id": "M3",
+      "short_name": "acceleration without net force",
+      "wrong_belief": "An object can accelerate at a constant rate with no net force acting on it.",
+      "correction": "Any acceleration requires a non-zero net force. Zero net force means zero acceleration, and therefore constant velocity.",
+      "related_objectives": ["LO-02", "LO-08", "LO-09"],
+      "related_activities": [],
+      "narrative_beat_note": "Cleanest as a short contradiction beat rather than a full arc — the child asserts it, and the tally of forces refuses to add up. Pairs naturally with M1 in the same comic, since the two are opposite errors about the same zero-net-force case: M1 says zero force means stopped, M3 says zero force allows speeding up. Presenting them together is efficient and makes the constant-velocity middle ground visible.",
+      "difficulty": "medium",
+      "counter_observational": false
+    },
+    {
+      "id": "M4",
+      "short_name": "the push ran out",
+      "wrong_belief": "A rolling ball stops because the push given to it gradually ran out or was used up.",
+      "correction": "The push stops acting the moment contact ends. The ball slows because friction between the ball and the ground acts against its motion.",
+      "related_objectives": ["LO-10", "LO-13"],
+      "related_activities": ["ACT-6.1"],
+      "narrative_beat_note": "The most comic-friendly misconception in the chapter, and the one to open with. ACT-6.1 is built for it: the rubber band demonstrably stops touching the coins at release, so 'the push ran out' has to explain why the SAME push carries the coins further on a laminated top than on wood. It cannot, and the child can see that in one panel pair. This is a legitimate use of the reference comic's claim-then-falsification beat, unlike M1.",
+      "difficulty": "low",
+      "counter_observational": false
+    },
+    {
+      "id": "M5",
+      "short_name": "mass/weight confusion and force as a scalar",
+      "wrong_belief": "Mass and weight are the same thing; and a force is fully described by a single number.",
+      "correction": "Mass is the quantity of matter in an object; weight is the force with which it is pulled. A force is a vector, so it needs both a magnitude and a direction to be described fully.",
+      "related_objectives": ["LO-03", "LO-04", "LO-19"],
+      "related_activities": ["ACT-6.2", "FEAT-TOC-104"],
+      "narrative_beat_note": "Two errors bundled in one id, as supplied. The spring balance (LO-19) is the hinge for both: it reads a magnitude and nothing else, so the child can be given a number and still be unable to answer 'which way?'. A missing-direction beat is easy to stage — an instruction given as a number alone that produces the wrong result. Note that weight is NOT in the supplied concept list, so how far to take mass-versus-weight is unresolved; see ASSUMPTIONS.md gap G14.",
+      "difficulty": "medium",
+      "counter_observational": false,
+      "scope_warning": "Contains two distinct errors. If Phase 4 coverage needs them checked separately, split into M5a and M5b as NEW ids — do not redefine M5."
+    },
+    {
+      "id": "M6",
+      "short_name": "inertia of motion misattributed",
+      "wrong_belief": "Luggage on a bus roof is tied down because of impulse.",
+      "correction": "It is tied because of inertia of motion. When the bus slows or stops, the luggage tends to keep moving forward at its original velocity, so it must be restrained.",
+      "related_objectives": ["LO-12", "LO-13"],
+      "related_activities": [],
+      "narrative_beat_note": "Directly available in the established setting — a tier-two town with buses, handcarts and cycles. The beat needs the child to be a PASSENGER rather than an observer, so that inertia is felt rather than watched, which matches the reference comic's strongest device (somatic evidence — the burned finger). A braking bus, a sliding sack, a lurch forward. Kiko on a moving handlebar is the same physics at a smaller scale and a ready-made comic beat.",
+      "difficulty": "medium",
+      "counter_observational": false
+    }
+  ],
+
+  "key_terms": [
+    { "id": "KT-01", "term": "force", "definition": "A push or a pull that one object exerts on another.", "serves_objectives": ["LO-01"] },
+    { "id": "KT-02", "term": "net force", "definition": "The single force that results from combining all the forces acting on one object, taking their directions into account.", "serves_objectives": ["LO-02", "LO-08", "LO-09"] },
+    { "id": "KT-03", "term": "balanced forces", "definition": "Forces acting on an object that cancel one another, so the net force is zero.", "serves_objectives": ["LO-08"] },
+    { "id": "KT-04", "term": "unbalanced forces", "definition": "Forces acting on an object that do not cancel, so there is a non-zero net force and the object accelerates.", "serves_objectives": ["LO-09"] },
+    { "id": "KT-05", "term": "newton (N)", "definition": "The SI unit of force. One newton is roughly the upward force your palm applies to support a 100 g mass.", "serves_objectives": ["LO-04", "LO-20"], "source": "FEAT-TOC-104", "orthography": "unit name lower case, symbol capital N" },
+    { "id": "KT-06", "term": "vector quantity", "definition": "A quantity that needs both a magnitude and a direction to be described fully. Force is a vector quantity.", "serves_objectives": ["LO-03"] },
+    { "id": "KT-07", "term": "friction", "definition": "A force that opposes relative motion between two surfaces that are in contact.", "serves_objectives": ["LO-10", "LO-11"] },
+    { "id": "KT-08", "term": "inertia", "definition": "The tendency of an object to resist a change in its state of motion.", "serves_objectives": ["LO-12"] },
+    { "id": "KT-09", "term": "uniform velocity", "definition": "Motion in which both the speed and the direction of motion stay the same.", "serves_objectives": ["LO-08"], "prior_knowledge": "Chapter 4" },
+    { "id": "KT-10", "term": "acceleration", "definition": "The rate at which the velocity of an object changes.", "serves_objectives": ["LO-02", "LO-14", "LO-15"], "prior_knowledge": "Chapter 4", "note": "Assumed known from Chapter 4, not taught here." },
+    { "id": "KT-11", "term": "normal force", "definition": "The upward force a surface exerts on an object resting on it.", "serves_objectives": ["LO-08"], "source": "canonical book-on-table example" },
+    { "id": "KT-12", "term": "mass", "definition": "The quantity of matter in an object. The greater the mass, the smaller the acceleration produced by a given force.", "serves_objectives": ["LO-15"], "targets_misconception": ["M5"] },
+    { "id": "KT-13", "term": "momentum", "definition": "A quantity belonging to a moving object that depends on how much matter is moving and how fast it is moving.", "serves_objectives": ["LO-16"], "scope_gap": "Deliberately qualitative. The supplied concept list does not say whether p = mv is required. See ASSUMPTIONS.md gap G12.", "confidence": "low" },
+    { "id": "KT-14", "term": "action-reaction pair", "definition": "Two forces that arise together when two objects interact. They are equal in magnitude, opposite in direction, and act on two different bodies.", "serves_objectives": ["LO-17"], "targets_misconception": ["M2"] },
+    { "id": "KT-15", "term": "spring balance", "definition": "An instrument used to measure the magnitude of a force.", "serves_objectives": ["LO-19"] },
+    { "id": "KT-16", "term": "system of objects", "definition": "Two or more objects considered together, so that the forces acting on each one can be identified separately.", "serves_objectives": ["LO-18"], "source": "section 6.7" },
+    { "id": "KT-17", "term": "weight", "definition": "The force with which an object is pulled downwards.", "serves_objectives": [], "targets_misconception": ["M5"], "scope_gap": "Weight is NOT in the supplied concept list but is required to correct M5. Included at the minimum scope needed for that correction only. See ASSUMPTIONS.md gap G14.", "confidence": "low" }
+  ],
+
+  "vocabulary_ceiling": {
+    "rule": "A child character may not use a term from key_terms before the comic has shown the phenomenon it names. Behaviour words precede property words, and the property word may only be introduced by an adult, a measuring instrument, or the worksheet.",
+    "source": "characters.json -> voice_rules_global.child_vocabulary_ceiling",
+    "behaviour_before_term": [
+      { "behaviour_phrase": "it keeps going", "term": "inertia", "term_id": "KT-08" },
+      { "behaviour_phrase": "it slows down on the rough one", "term": "friction", "term_id": "KT-07" },
+      { "behaviour_phrase": "they pull the same, so nothing moves", "term": "balanced forces", "term_id": "KT-03" },
+      { "behaviour_phrase": "the heavy one is harder to get going", "term": "mass", "term_id": "KT-12" },
+      { "behaviour_phrase": "which way, though?", "term": "vector quantity", "term_id": "KT-06" },
+      { "behaviour_phrase": "the pointer says five", "term": "newton", "term_id": "KT-05" }
+    ],
+    "forbidden_in_child_dialogue": ["net force", "vector quantity", "normal force", "momentum", "action-reaction pair", "system of objects", "uniform velocity"],
+    "forbidden_note": "These may appear in adult dialogue at the principle-naming beat, in the worksheet, or in a narration box if one is ever adopted — never in a child's mouth before that beat.",
+    "forbidden_outright": {
+      "terms": ["inertial frame", "impulse", "coefficient of friction", "free-body diagram", "equilibrium", "resultant vector", "Newton's laws in differential form"],
+      "reason": "Above Class IX vocabulary, or not in the supplied chapter scope. 'Impulse' appears in M6 only as the WRONG answer and must never be presented as the correct mechanism."
+    }
+  },
+
+  "assessment_hooks": [
+    {
+      "id": "AH-01",
+      "type": "recall_table",
+      "worksheet_slot": "exercise_1",
+      "prompt_pattern": "Fill in the table using what {CAST} discovered!",
+      "columns": ["SURFACE", "HOW FAR THE COINS WENT", "HOW MUCH FRICTION"],
+      "rows_prefilled": ["WOODEN TABLE", "LAMINATED TOP"],
+      "serves_objectives": ["LO-10", "LO-11"],
+      "targets_misconceptions": ["M4"],
+      "cognitive_level": "remember",
+      "source_activity": "ACT-6.1",
+      "note": "Mirrors the reference worksheet's MATERIAL/PROPERTY/USE table exactly — pre-filled column 1, blank columns 2 and 3, in the order the comic tested them."
+    },
+    {
+      "id": "AH-02",
+      "type": "recall_table",
+      "worksheet_slot": "exercise_1",
+      "prompt_pattern": "Fill in the table using what {CAST} discovered!",
+      "columns": ["SITUATION", "FORCES ACTING", "NET FORCE", "WHAT THE OBJECT DOES"],
+      "rows_prefilled": ["BOOK ON A TABLE", "TABLE PUSHED AT STEADY SPEED", "CART PULLED HARDER"],
+      "serves_objectives": ["LO-08", "LO-09", "LO-13"],
+      "targets_misconceptions": ["M1", "M3"],
+      "cognitive_level": "understand",
+      "source_activity": "FEAT-RRR-112",
+      "note": "Row 2 is the load-bearing row: a continuous push with zero net force and no acceleration. Rows 1 and 3 are the easy anchors either side of it."
+    },
+    {
+      "id": "AH-03",
+      "type": "apply_question",
+      "worksheet_slot": "exercise_2",
+      "prompt_pattern": "The same push is given to a {LIGHT_OBJECT} and to a {HEAVY_OBJECT}. Which speeds up more? Why?",
+      "serves_objectives": ["LO-14", "LO-15"],
+      "cognitive_level": "apply",
+      "source_activity": "EX-CANOE",
+      "expected_answer": "The lighter one. For the same force, a smaller mass gives a larger acceleration."
+    },
+    {
+      "id": "AH-04",
+      "type": "misconception_probe",
+      "worksheet_slot": "exercise_2",
+      "prompt_pattern": "A ball rolls across the ground and slowly stops. Someone says the push ran out. Do you agree? Why / why not?",
+      "serves_objectives": ["LO-10", "LO-13"],
+      "targets_misconceptions": ["M4"],
+      "cognitive_level": "evaluate",
+      "expected_answer": "No. The push stopped acting the moment the hand let go. The ball slows because friction between the ball and the ground acts against its motion."
+    },
+    {
+      "id": "AH-05",
+      "type": "misconception_probe",
+      "worksheet_slot": "exercise_2",
+      "prompt_pattern": "If every action has an equal and opposite reaction, why does anything move at all?",
+      "serves_objectives": ["LO-17", "LO-18"],
+      "targets_misconceptions": ["M2"],
+      "cognitive_level": "analyse",
+      "expected_answer": "The two forces act on two different bodies, so they are never added together. Forces only cancel when they act on the same body.",
+      "note": "The chapter's best single question. It cannot be answered by recall — the student has to name the two bodies."
+    },
+    {
+      "id": "AH-06",
+      "type": "misconception_probe",
+      "worksheet_slot": "exercise_2",
+      "prompt_pattern": "Does a moving object need a force on it all the time to keep moving? Why / why not?",
+      "serves_objectives": ["LO-08", "LO-12", "LO-13"],
+      "targets_misconceptions": ["M1"],
+      "cognitive_level": "evaluate",
+      "expected_answer": "No. With zero net force an object keeps moving at the same speed in the same direction. On Earth things stop because friction acts on them, not because the force ran out."
+    },
+    {
+      "id": "AH-07",
+      "type": "misconception_probe",
+      "worksheet_slot": "exercise_2",
+      "prompt_pattern": "Can an object keep speeding up with no net force acting on it? Why / why not?",
+      "serves_objectives": ["LO-02", "LO-09"],
+      "targets_misconceptions": ["M3"],
+      "cognitive_level": "evaluate",
+      "expected_answer": "No. Speeding up is acceleration, and acceleration always needs a non-zero net force. Zero net force means constant velocity."
+    },
+    {
+      "id": "AH-08",
+      "type": "apply_question",
+      "worksheet_slot": "exercise_2",
+      "prompt_pattern": "The spring balance reads {MAGNITUDE} N. Is that enough to describe the force fully? What else do you need to know?",
+      "serves_objectives": ["LO-03", "LO-04", "LO-19"],
+      "targets_misconceptions": ["M5"],
+      "cognitive_level": "apply",
+      "expected_answer": "No. Force is a vector, so the direction is needed as well as the magnitude. A spring balance gives only the magnitude."
+    },
+    {
+      "id": "AH-09",
+      "type": "apply_question",
+      "worksheet_slot": "exercise_2",
+      "prompt_pattern": "Why must luggage on a bus roof be tied down?",
+      "serves_objectives": ["LO-12", "LO-13"],
+      "targets_misconceptions": ["M6"],
+      "cognitive_level": "apply",
+      "expected_answer": "Because of inertia of motion. When the bus slows down the luggage tends to keep moving forward at its original velocity, so it must be restrained."
+    },
+    {
+      "id": "AH-10",
+      "type": "analyse_task",
+      "worksheet_slot": "exercise_2",
+      "prompt_pattern": "For each body in the picture, list the forces acting ON it. Then say what the net force on each body is.",
+      "serves_objectives": ["LO-18", "LO-17"],
+      "targets_misconceptions": ["M2"],
+      "cognitive_level": "analyse",
+      "source_section": "6.7",
+      "note": "Needs a supplied illustration of a two-body system. This is the assessment hook most dependent on art that does not yet exist."
+    },
+    {
+      "id": "AH-11",
+      "type": "draw_task",
+      "worksheet_slot": "bonus",
+      "prompt_pattern": "BONUS: Draw the forces on the {OBJECT}. Use one arrow for each force, and make the arrow point the way the force acts.",
+      "serves_objectives": ["LO-03", "LO-08"],
+      "cognitive_level": "apply",
+      "expected_answer": "For a book on a table: one arrow down for the pull of gravity, one arrow up for the normal force from the table, both the same length.",
+      "note": "Occupies the reference worksheet's empty draw box. Arrow length encoding magnitude is the minimum visual grammar this chapter needs and the reference comic has no precedent for it — see ASSUMPTIONS.md risk R1."
+    },
+    {
+      "id": "AH-12",
+      "type": "sort_task",
+      "worksheet_slot": "exercise_1",
+      "prompt_pattern": "For each picture, tick what the force did: changed the speed, changed the direction, or changed the shape.",
+      "serves_objectives": ["LO-05", "LO-06", "LO-07"],
+      "cognitive_level": "understand",
+      "note": "The only hook that covers LO-07 (change of shape). Without it a motion comic will almost certainly miss that objective."
+    },
+    {
+      "id": "AH-13",
+      "type": "estimation_question",
+      "worksheet_slot": "exercise_2",
+      "prompt_pattern": "Hold a {100G_OBJECT} on your palm. About how much force is your palm applying? Write it with its unit.",
+      "serves_objectives": ["LO-04", "LO-20"],
+      "cognitive_level": "apply",
+      "source_activity": "FEAT-TOC-104",
+      "expected_answer": "About 1 N.",
+      "note": "Also a live check on LO-04 orthography — the answer must be written '1 N' or '1 newton', never '1 Newton'. Validator SY001."
+    },
+    {
+      "id": "AH-14",
+      "type": "apply_question",
+      "worksheet_slot": "exercise_2",
+      "prompt_pattern": "A table is pushed across the floor at a steady speed by a force F. What is the friction force on the table? Give its size and its direction.",
+      "serves_objectives": ["LO-08", "LO-10"],
+      "targets_misconceptions": ["M1"],
+      "cognitive_level": "apply",
+      "source_activity": "FEAT-RRR-112",
+      "expected_answer": "Equal in size to F and opposite in direction, because the table is not accelerating, so the net force on it is zero."
+    },
+    {
+      "id": "AH-15",
+      "type": "sort_task",
+      "worksheet_slot": "exercise_1",
+      "prompt_pattern": "For each picture, write whether the force shown is a push or a pull, and name the two objects involved.",
+      "serves_objectives": ["LO-01"],
+      "cognitive_level": "understand",
+      "expected_answer": "Answers depend on the pictures supplied. Each must name TWO objects — a force is exerted by one object on another.",
+      "note": "The entry-point hook. Requiring both objects to be named here is what makes LO-17 (action-reaction acting on different bodies) and LO-18 (system analysis) tractable later — the two-object habit is established at the start rather than introduced at the hardest moment."
+    }
+  ],
+
+  "coverage_contract": {
+    "consumed_by": "Phase 4 validator",
+    "rules": [
+      { "id": "SY002", "rule": "Every learning objective with classification 'core' must be cited in at least one narrative beat's `serves_objectives`.", "severity": "error", "scope": "per comic series", "note": "Not per comic — one comic cannot carry 19 objectives. Enforce across the set of comics generated for this chapter." },
+      { "id": "SY003", "rule": "Every misconception id M1..M6 must be targeted by at least one narrative beat, and by at least one assessment hook.", "severity": "error", "scope": "per comic series" },
+      { "id": "SY004", "rule": "No child character's dialogue may contain a term from vocabulary_ceiling.forbidden_in_child_dialogue before the beat that introduces it.", "severity": "error", "scope": "per comic" },
+      { "id": "SY005", "rule": "No dialogue, caption or worksheet copy may contain a term from vocabulary_ceiling.forbidden_outright.", "severity": "error", "scope": "per comic" },
+      { "id": "SY001", "rule": "Unit orthography. Reject /\\d\\s*Newtons?\\b/ and /\\bnewtons?\\b/ used as the symbol. Allow 'Newton's' as a possessive of the person's name.", "severity": "error", "scope": "per comic", "pattern_allow": "Newton's (First|Second|Third) Law" },
+      { "id": "SY006", "rule": "Any beat serving LO-03 must state or depict a direction, not a magnitude alone.", "severity": "error", "scope": "per comic" },
+      { "id": "SY007", "rule": "Any beat serving LO-17 must name both bodies the paired forces act on.", "severity": "error", "scope": "per comic", "note": "Guards the failure mode where 'equal and opposite' is stated without identifying two distinct bodies, which teaches M2." },
+      { "id": "SY008", "rule": "A beat targeting M1 must not use failure_mode 'demonstration' alone.", "severity": "warning", "scope": "per comic", "note": "M1 is counter-observational — a single household demonstration reinforces it. Requires 'controlled_comparison', 'extrapolation' or the constant-velocity case." },
+      { "id": "SY009", "rule": "No comic may claim coverage of LO-16 (momentum) until gap G12 is resolved.", "severity": "error", "scope": "per comic" },
+      { "id": "SY010", "rule": "Only activities with id_scope 'textbook' may be cited to a student or teacher as a textbook activity reference.", "severity": "error", "scope": "per comic" },
+      { "id": "SY011", "rule": "No page number may be cited for any activity whose page_ref is null.", "severity": "error", "scope": "per comic" }
+    ],
+    "id_inventory": {
+      "learning_objectives": 20,
+      "core_objectives": 19,
+      "enrichment_objectives": 1,
+      "misconceptions": 6,
+      "activities": 7,
+      "activities_textbook_scoped": 4,
+      "activities_internal_scoped": 3,
+      "key_terms": 17,
+      "assessment_hooks": 15
+    },
+    "known_coverage_holes": [
+      { "id": "LO-16", "hole": "no assessment hook", "deliberate": true, "reason": "Momentum scope is undefined (gap G12). Writing a hook would require choosing between p = mv, conservation and a qualitative treatment. Validator SY009 blocks any LO-16 coverage claim until the scope is confirmed, at which point a hook must be added." }
+    ]
+  },
+
+  "notes": {
+    "reference_comic_relationship": "Tara's Tong Trouble supplies STRUCTURE AND STYLE ONLY — panel geometry, lettering, narrative arc shape, worksheet format. It supplies NO pedagogical content to this chapter. It teaches materials and their properties at roughly Class 5-6 level; this chapter is Class IX. Do not back-map. See CLAUDE.md and ASSUMPTIONS.md risk R1.",
+    "objectives_are_authored": "The 20 learning objectives were authored from the supplied concept list, not transcribed from an official NCERT objective list. Wording, granularity, cognitive levels and the core/enrichment split are all editorial decisions. See ASSUMPTIONS.md gap G16.",
+    "assumption_log": "../ASSUMPTIONS.md — risk R1 and gaps G12 through G17."
+  }
+}
