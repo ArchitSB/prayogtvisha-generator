@@ -6,14 +6,23 @@ A reproducible pipeline that generates NCERT-aligned educational comics for **Pr
 
 ## Status
 
-**Phases 1–2 complete — reference extraction and syllabus grounding. No generation code exists yet, and none should be written until Phase 3 is opened.**
+**Phases 1–3 complete. Issue 1 (*TARA'S CART TROUBLE*) has a full beat sheet, panel script and worksheet, passing all 34 executable validators with 0 errors.**
 
 | Phase | Scope | State |
 |---|---|---|
 | 1 | Extract every machine-checkable constraint from the three reference PDFs into JSON | done |
 | 2 | Syllabus grounding — Class IX Ch 6 objectives, activities, misconceptions, assessment hooks | done |
-| 3 | Narrative authoring — beats mapped onto objective and misconception IDs | not started, **2 blocking decisions** (risk `R1`) |
-| 4 | Coverage validator — checks beats against the `LO-`/`M` IDs | not started |
+| 3 | Beat sheet, panel script and worksheet for issue 1, mapped onto objective and misconception IDs | done |
+| 4 | Productionise the validator; art generation | not started |
+
+Run the self-check at any time:
+
+```bash
+python3 pipeline/validate.py          # human-readable
+python3 pipeline/validate.py --json   # machine-readable
+```
+
+Exit 0 = no errors. Last run: **0 errors, 2 advisory warnings** (both `LT021` confusables, reviewed and correct).
 
 ## Repository map
 
@@ -27,8 +36,13 @@ pipeline/characters.json                 voice, traits, visual details, narrativ
 pipeline/narrative-template.json         page layout, panel geometry, arc shape, worksheet format
 pipeline/ncert-ch6.json                  learning objectives, activities, misconceptions, key terms,
                                          assessment hooks, coverage contract, SY validators
-pipeline/prompts/                         (empty — Phase 3)
-output/panels/                            (empty — Phase 3)
+pipeline/beat-sheet.json                 issue 1 — target_objectives, 18 beats mapped to LO/M ids,
+                                         the three Phase 3 decisions, arc mapping, budgets
+pipeline/panel-script.json               issue 1 — per-panel composition, dialogue, SFX, narration,
+                                         the page 3 worksheet, asset manifest
+pipeline/validate.py                     self-check harness: runs the LT + SY + ST rule sets
+pipeline/prompts/                         (empty — Phase 4)
+output/panels/                            (empty — Phase 4)
 references/                               (empty — the PDFs currently live at the repo root)
 ```
 
@@ -163,6 +177,29 @@ objective IDs + misconception IDs  (selected from ncert-ch6.json)
    3-page A4 PDF + answer key
 ```
 
+### The three Phase 3 decisions
+
+These govern all future issues, not just issue 1. Full write-ups in `ASSUMPTIONS.md` §A20–§A22.
+
+1. **Cast stays at its depicted age.** What ages up for Class IX is the **reasoning register, not the drawing**. Tara must reason mechanistically, never merely observe — *"it moved"* is upper-primary, *"it moved because my push finally beat the friction"* is Class IX. Test: every Tara line that reports an observation must also name the mechanism or the comparison that makes it evidence. This is the **highest-value open client question** in the repo (§A20) — reversible now, expensive after art production.
+2. **Registers split rather than budgets inflated.** Dialogue ceiling 20 words (`LT016`). Formal principle statements go in **narration boxes** — `--t-narration`, 35 words (`LT018`), rectangular with a navy or amber border (`LT019`), one per panel (`LT020`), three per comic. Adults speak the plain-words version; narration carries the examinable one. Page count stays at 3; content is constrained to fit the pages. This deliberately breaks template invariant `N11` — see §A21.
+3. **A chapter is a series, not an issue.** Each issue declares 5–7 `target_objectives` and its `target_misconceptions` in the beat sheet, and coverage is checked against **that subset** (`SY012`, which also fails if any chapter objective is neither targeted nor explicitly deferred).
+
+### Issue roadmap — Chapter 6
+
+Issue 1 is authored. Issues 2–6 are **proposed**, and exist so that every chapter objective is either targeted or explicitly deferred to a named issue. Reviewing this roadmap commits the series shape.
+
+| # | Working title | Objectives | Misconceptions | Vehicle | Blocked by |
+|---|---|---|---|---|---|
+| **1** | **TARA'S CART TROUBLE** *(authored)* | LO-01, LO-08, LO-09, LO-10, LO-12, LO-13, LO-15 | M1, M6 | Handcart to the district fair. `FEAT-RRR-112`, `EX-CANOE`, `ACT-6.1` | — |
+| 2 | friction, surfaces and measuring force | LO-04, LO-11, LO-19, LO-20 | M4, M5 | `ACT-6.1` coin launcher and `ACT-6.2` spring balance — both student pair activities, so the comic can set up what the class then does | `G14` (weight scope), `G15` (ACT-6.2 procedure) |
+| 3 | Newton's Third Law and systems | LO-17, LO-18 | M2 | Two-body bookkeeping. Hooks AH-05, AH-10 | force-arrow grammar (`R1` consequence 3) |
+| 4 | the three effects of force | LO-05, LO-06, LO-07 | — | Tai's bamboo and stitching work — bending bamboo is change of shape, which a motion comic cannot carry. Hook AH-12 | — |
+| 5 | F = ma, quantitatively | LO-02, LO-03, LO-14 | M3 | Numerals, units and one equation on the page. Hooks AH-08, AH-13 | no lettering precedent for an equation; arrow grammar |
+| 6 | momentum | LO-16 | — | undecided | **`G12` — scope undefined; `SY009` blocks the claim** |
+
+All 20 objectives and all 6 misconceptions are accounted for. `SY012` enforces it.
+
 ### Coverage is the contract
 
 `ncert-ch6.json` exists so that Phase 4 can check *coverage by ID*. Consequences:
@@ -222,10 +259,11 @@ Useful calls: `page.get_text("dict")` for spans with font/size/colour, `page.get
 
 Blocking or near-blocking, in rough priority order. All are written up in `ASSUMPTIONS.md`.
 
-**Blocking Phase 3 — both from risk `R1`:**
+**Highest value — ask before art production starts:**
 
-1. **Does the cast age up for Class IX?** Tara is drawn as an upper-primary child; the target reader is in Class IX. Age the cast up (new model sheets, invalidating ASBUILT as art reference), keep the cast and accept the audience gap, or introduce older characters.
-2. **Is the bubble word budget raised for Class IX, and to what?** ASBUILT's longest bubble is 11 words; `LT016` warns above 14. Newton's Third Law cannot be stated with its load-bearing "on different bodies" clause inside that budget. This number propagates into panel count, tier structure and page budget.
+1. **Does the cast age up for Class IX?** Decided *no* in Phase 3 for sound engineering reasons (the bible's sheets are the only art reference; re-aging makes consistent generation unbuildable), but this is a market judgement, not a technical one. It is reversible now and expensive later, and it silently governs the art budget for every issue. See §A20.
+2. **Review the issue roadmap above.** It commits the series shape and is the cheapest thing in the repo to change today.
+3. **Confirm the register split** — 20-word dialogue, 35-word narration boxes. Both numbers are chosen, not derived, and narration boxes change the look of the page. See §A21.
 
 **Blocking specific comics:**
 

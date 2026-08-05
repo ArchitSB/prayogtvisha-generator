@@ -32,9 +32,11 @@ Not source discrepancies. Structural risks that force an authoring decision.
   3. **The visual grammar does not exist yet.** Class IX force work needs labelled arrows whose direction and length carry meaning. ASBUILT contains no diagram, no arrow, no label — all its evidence is depicted physical action. This is new art design, not a restyling.
   4. **The bubble budget is probably too tight.** ASBUILT's longest bubble is 11 words and validator `LT016` warns above 14. Newton's Third Law cannot be stated with its load-bearing clause ("act on different bodies") inside that budget. Either raise the Class IX limit or split statements across bubbles and panels — but note that raising it changes lettering density, which changes panel geometry.
 - **Confidence:** high *(the mismatch is measured, not inferred)*
-- **Needs client confirmation:** **yes — two decisions, both blocking Phase 3**
-  1. **Does the cast age up for Class IX?** Tara is drawn as an upper-primary child. A Class IX reader following a protagonist several years younger is an audience mismatch, and it is not something the pipeline can decide. Options: age the cast up (new model sheets, invalidating ASBUILT's art as reference), keep the cast and accept the gap, or introduce older cousins/seniors.
-  2. **Is the bubble word budget raised for Class IX, and to what?** This one number propagates into panel count, tier structure and page budget.
+- **Needs client confirmation:** **partially — both blocking decisions were taken in Phase 3, and one remains the top open question**
+  1. **Cast age** — decided: cast stays at its depicted age; the *reasoning register* ages up instead. See **§A20**, which is the single highest-value open client question in this document.
+  2. **Bubble word budget** — decided: dialogue ceiling 20 words, formal statements moved to narration boxes at 35 words. See **§A21**.
+  3. **Consequences 1 and 2** (M1 not demonstrable, M2 needs bookkeeping) are now honoured in `beat-sheet.json`: the M1 beat uses `failure_mode: constant_velocity_case`, and the Third Law is deferred rather than shipped half-stated. See **§A26**.
+  4. **Consequence 3** (no arrow grammar) is partially mitigated: labelled force arrows are introduced in the worksheet bonus box, where the student draws them, rather than on a comic page. Still unresolved for issues 3 and 5.
 
 ---
 
@@ -230,6 +232,94 @@ Not conflicts. Errors in the delivered comic that the pipeline must not reproduc
 | `G3` | Blue Blouse `#377BBF` and Sari Purple `#9867AB` have no character owner in the SFX map. |
 | `G10` | Kabir does not appear in the shipped comic at all. No precedent for how he is drawn, lettered or written in production. |
 | `G11` | Brand name is spelled "Prayogtvisha" (logo, filenames) and "Prayog Tvisha" (SPEC cover). Pick one. |
+
+## A20 · Cast stays at its depicted age; the reasoning register ages up — **highest-value open client question**
+
+- **Source A says:** BIBLE and ASBUILT depict Tara as an upper-primary child — plaits, school shirt and skirt, upper-primary proportions across four turnaround poses. It is the only art reference that exists.
+- **Source B says:** SYLLABUS targets Class IX. The reader is 14–15. A protagonist drawn three or four years younger than the audience is a mismatch that the art, not the writing, will be judged on.
+- **Resolution:** **Keep the cast at its depicted age. Do not age them up.** Three reasons: the bible's character sheets are the only art reference available, and re-aging invalidates all of them, which makes character-consistent image generation unbuildable in this pass; Indian educational comics routinely run characters younger than the reader; and the decision is cheaply reversible later, whereas regenerated art is sunk cost. What ages up is the **reasoning register, not the drawing** — Tara must reason mechanistically rather than merely observe. "It moved" is upper-primary; "it moved because my push finally beat the friction" is Class IX. The authoring rule and four worked before/after examples are in `beat-sheet.json → decision_1_cast_age`, and every Tara line in `panel-script.json` was written against it.
+- **Confidence:** medium *(the engineering argument is strong; the audience-fit argument is unresolved and not ours to settle)*
+- **Needs client confirmation:** **YES — this is the single highest-value open question in this document.** It is the one decision here that is a market judgement rather than a technical one, it is reversible now and expensive later, and it silently governs the art budget for every future issue. Ask before art production starts, not after.
+
+## A21 · Dialogue budget raised to 20 words; formal statements moved to narration boxes — `C8`, `C9`
+
+- **Source A says:** ASBUILT's longest bubble is 11 words, and the Phase 1 validator `LT016` warned above 14. ASBUILT contains **zero** narration boxes — all 21 lettering units are speech (§A18).
+- **Source B says:** SYLLABUS statements carry load-bearing clauses that cannot survive being compressed into a child's bubble. "Unless a net force acts on it" and "the action and reaction forces act on different bodies" are not optional decoration; dropping them teaches the misconception.
+- **Resolution:** Do **not** inflate the dialogue budget to fit formal physics. Split the registers instead:
+  - **Dialogue** — ceiling raised 14 → **20 words** (`LT016`, now `error` not `warning`). Carries observation, comparison and mechanism in the character's own voice.
+  - **Narration boxes** — the existing `--t-narration` register (Mukta Regular 400, 20pt_ref / 12.4pt A4, rectangular box, navy or amber border), budget **35 words** (`LT018`), container enforced (`LT019`), max one per panel (`LT020`) and three per comic.
+  - **Adult dialogue** — the plain-words version of the principle, which is what a child actually remembers.
+  - Page count stays at 3. Content is constrained to fit the pages, not the reverse.
+- **Consequence:** this **deliberately breaks template invariant `N11` ("all science is dialogue")**. That invariant held because Class 5–6 material fits in a child's mouth. It does not survive Class IX. Recorded in `beat-sheet.json → decision_2_narration` and against `N11` in `arc_mapping.invariants_honoured`.
+- **Side effect:** §A18 said the narration and whisper registers had no house precedent. Narration now does — three boxes in issue 1. Whisper still does not.
+- **Confidence:** medium *(judgement call; the register split is sound, the exact numbers are not derivable)*
+- **Needs client confirmation:** **yes** — 20 and 35 are chosen, not derived, and narration boxes change the look of the page.
+
+## A22 · A chapter maps to a comic series, not one issue — coverage is scoped per issue
+
+- **Source A says:** `ncert-ch6.json` carries 20 learning objectives and 6 misconceptions, and `SY002`/`SY003` as written in Phase 2 required every core objective to be covered.
+- **Source B says:** ASBUILT's format is 3 pages, 18 panels, ~21 lettering units. Twenty objectives cannot fit that, and attempting it would produce coverage that is nominal rather than real.
+- **Resolution:** A chapter maps to a comic **series**. Each issue declares `target_objectives` (5–7) and `target_misconceptions` in its beat sheet, and Phase 4 checks coverage against **that declared subset**, not the chapter. Added `SY012` to enforce the subset discipline, and re-scoped `SY002`/`SY003` to `per issue`. `SY012` also fails if any chapter objective is neither targeted nor explicitly deferred, so the roadmap cannot silently lose one. Issue 1 declares LO-01, LO-08, LO-09, LO-10, LO-12, LO-13, LO-15 and M1, M6; the remaining 13 objectives and 4 misconceptions are assigned to proposed issues 2–6 in CLAUDE.md.
+- **Confidence:** high
+- **Needs client confirmation:** no *(operator-directed)* — but the **issue roadmap itself** needs review, since it commits the series shape.
+
+### A22a · Phase 1 defect: a generation target that contradicted its own measurement
+
+- **Source A says:** `narrative-template.json → lettering_budget.by_page` measured ASBUILT at 6 units on page 1 and **15** on page 2.
+- **Source B says:** the same file's `targets_for_generation.lettering_units_per_comic_page` declared **[5, 8]** — a range that does not contain its own measurement.
+- **Resolution:** My error in Phase 1, caught by running the Phase 3 structural check. Corrected to **[6, 20]**, with `lettering_units_per_panel_max: 2` added, since unit count scales with panel count and page 2 has more than twice page 1's panels. Issue 1 measures 9 units on page 1 and 19 on page 2, both inside the corrected range.
+- **Confidence:** high
+- **Needs client confirmation:** no
+
+## A23 · The design system's own SFX specimen violates the design system's own SFX rule — `LT005`
+
+- **Source A says:** SPEC §07 — "**No period after SFX.**"
+- **Source B says:** SPEC §03 and §04 give the ambient SFX specimen as "**...tick... ...drip... ...rustle...**" and the token `--t-sfx-ambient` samples the same string. Every one of those ends in a period.
+- **Resolution:** The rule's intent is "no *terminating full stop*", not "no ellipsis" — trailing breath-dots are structural to the ambient register, exactly as they are for whisper balloons ("ending in breath marks ( ... )", §07). Narrowed `LT005` from `\.$` to `(?<!\.)\.$`. Found by running the rule against issue 1's ambient SFX `...creak...`, which the original pattern rejected.
+- **Confidence:** high
+- **Needs client confirmation:** no
+
+## A24 · `LT015` cannot catch the defect it was written for — `LT021` added
+
+- **Source A says:** Phase 1 created `LT015` (spellcheck) specifically to catch ASBUILT's shipped "**STEAL** gets hot but bends.." typo (§A17).
+- **Source B says:** Running it proved it cannot. "Steal" is correctly spelled, so no dictionary flags it. A spellcheck is structurally incapable of catching a valid word used for another valid word.
+- **Resolution:** Added `LT021`, a domain-confusable check (steal/steel, brake/break, weight/wait, loose/lose, than/then, there/their, its/it's) at `warning` severity, which is the rule class that actually catches that defect. `LT015` retained for genuine misspellings, with its limitation recorded on the rule. Two separate notes: the macOS system dictionary is a bare lemma list with no contractions and no inflected forms, so a naive implementation reports every "pushes", "moved" and "it's" as an error — 25 false positives on first run. The harness now splits contractions and strips suffixes. A production implementation needs a real inflection-aware dictionary, not this.
+- **Confidence:** high
+- **Needs client confirmation:** no
+
+## A25 · Rounding defect in the Phase 1 type scale — `LT010`
+
+- **Source A says:** `design-tokens.json → canvas.rounding` — "Round scaled sizes to 1dp. **Never round below a register minimum.**"
+- **Source B says:** the same file set `--t-sfx-ambient` and `--t-speech` `pt_a4_spec` to **13.6**, while 22pt_ref × 0.62 = **13.64** and the speech/SFX register minimum is 22pt_ref. Both rounded *below* the minimum, breaking the file's own rule.
+- **Resolution:** My error in Phase 1, caught by `LT010` on issue 1's `...creak...`. Corrected to **13.7** with a `rounding_note` on both tokens, and `minimum_pt_a4` corrected to 13.7 on the speech and SFX registers. Small in magnitude and real in kind — it is exactly the class of defect a validator exists to catch, and it was only found because the ambient register was used in production for the first time.
+- **Confidence:** high
+- **Needs client confirmation:** no
+
+## A26 · Newton's Third Law deferred out of issue 1 — `M2`
+
+- **Source A says:** The Phase 3 brief offered a Third Law beat — Tara pushes off the cart handle and feels herself pushed back — and permitted it *only if* the beat sheet could carry M2's two-body bookkeeping honestly.
+- **Source B says:** It cannot, in this issue. The proposed beat establishes that the force **pair** exists; it does not refute M2. M2 is "they cancel, so nothing should move", and refuting it needs the separate step of tallying forces per body — the push forward acts on the cart, the push back acts on Tara, so when you ask what moves the cart you count only the forces on the cart. Feeling the push back does not deliver that step.
+- **Resolution:** **Deferred to proposed issue 3**, with LO-17, LO-18 and M2 together, where hooks AH-05 and AH-10 already live. Four reasons, in `beat-sheet.json → third_law_deferral`. The decisive one: stating "equal and opposite" without the non-cancellation tally is precisely the failure `SY007` exists to catch, so shipping the beat without the tally would teach M2 rather than LO-17. Issue 1 leaves no residue — beat B3 phrases friction as "the ground **holds it back**", deliberately never "pushes back", so no half-statement of the Third Law is seeded.
+- **Confidence:** high
+- **Needs client confirmation:** no *(the brief explicitly invited the deferral)*
+
+## A27 · SFX density raised well above the measured reference
+
+- **Source A says:** ASBUILT contains exactly **one** SFX in three pages ("SWOOSH"), and it is not colour-coded to any character. Four of the design system's five SFX intensity levels are unexercised (§A18).
+- **Source B says:** Issue 1 uses **five** SFX across two comic pages, at four of the five levels, each colour-coded to its acting character per §07.
+- **Resolution:** Deliberate deviation, recorded in `beat-sheet.json → budgets.deviations_from_reference`. Five across two pages is ordinary comic density and it puts the design system's SFX register into production for the first time. `sfx_density` in `narrative-template.json` was recorded as a measured observation, not an invariant, so nothing is violated — but the reference gives no house precedent for how dense is too dense.
+- **Confidence:** medium
+- **Needs client confirmation:** **yes** — a letterer's call, and cheap to change.
+
+## A28 · Assessment hooks adapted and one added
+
+- **Source A says:** `ncert-ch6.json` declared `AH-02` with columns SITUATION / FORCES ACTING / NET FORCE / WHAT THE OBJECT DOES.
+- **Source B says:** The Phase 3 brief specified the worksheet table as SITUATION / FORCES ACTING / **BALANCED OR UNBALANCED** / WHAT HAPPENS.
+- **Resolution:** The hook is a pattern; the issue instance specialises it. Recorded as `hook_variant_note` on the worksheet rather than editing `AH-02`, since the hook is reused by later issues. Separately, `AH-16` was **added** — the "could ONE change fix both problems?" trade-off question, which is the structural mirror of the reference worksheet's "Could you use the SAME material for both parts?" and had no existing hook. Written generalised so later issues can reuse it. Inventory updated to 16 hooks.
+- **Confidence:** high
+- **Needs client confirmation:** no
+
+---
 
 ## Phase 2 gaps — syllabus
 

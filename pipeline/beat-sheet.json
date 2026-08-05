@@ -1,0 +1,352 @@
+{
+  "$id": "prayogtvisha/beat-sheet/cart-trouble",
+  "version": "1.0.0",
+  "issue": {
+    "issue_number": 1,
+    "title": "TARA'S CART TROUBLE",
+    "title_case": "upper",
+    "title_lines": ["TARA'S", "CART", "TROUBLE"],
+    "title_token": "--t-masthead",
+    "title_rationale": "Keeps the TARA'S ___ TROUBLE masthead formula the reference comic established, which is worth more as a series brand than a one-off improvement. Three words, three lines, 18 characters — same shape as TARA'S TONG TROUBLE at the same 45pt.",
+    "title_alternatives_considered": [
+      { "title": "THE CART THAT WOULDN'T MOVE", "pro": "telegraphs the central turn (a continuous push that changes nothing)", "con": "breaks the series formula, and 26 characters will not set on three lines at 45pt" },
+      { "title": "TARA'S PUSHING PROBLEM", "pro": "keeps alliteration and names the physics", "con": "'problem' reads as the child being the problem" },
+      { "title": "ONE MORE PUSH", "pro": "short, and ironic once the reader knows the answer", "con": "no character name, no series anchor" }
+    ],
+    "premise": "Tara has built a handcart from discarded wood so Suvarna Tai can get the self-help group's stitched bags and woven trays to the district fair. The cart works. What Tara has wrong is why it works.",
+    "premise_source": "BIBLE — Suvarna Tai 'travels to district fairs and government exhibitions'; Tara 'turn[s] discarded wood into shelves, boxes, toys, or strange prototypes'.",
+    "setting": ["Tai's courtyard, early morning", "the lane out of the mohalla (unpaved)", "the tarred road to the bus stand"],
+    "setting_note": "Neither canonical location (school bench, home workshop) is used. Locations are topic-driven, consistent with BIBLE and with the reference comic, which used neither either.",
+    "page_count": 3,
+    "page_roles": ["comic_opening", "comic_continuation", "worksheet"],
+    "syllabus_source": "pipeline/ncert-ch6.json"
+  },
+
+  "scope_decision": {
+    "_decision": "DECISION 3 — a chapter maps to a comic SERIES, not a single issue. 20 objectives cannot fit 3 pages.",
+    "rule": "Phase 4 checks coverage against `target_objectives` and `target_misconceptions` declared here, NOT against the full chapter. SY002 and SY003 are re-scoped accordingly.",
+    "target_objectives": [
+      { "id": "LO-01", "why_this_issue": "Every beat is one object pushing or pulling another. The cart makes the object pair unavoidable — Tara pushes the cart, the ground holds the cart, Tara pulls the cart back." },
+      { "id": "LO-08", "why_this_issue": "The central turn. Two beats sit on it: the cart that will not start, and the cart that rolls at steady speed while still being pushed.", "load_bearing": true },
+      { "id": "LO-09", "why_this_issue": "The pivot out of the first failure — push harder and the cart starts." },
+      { "id": "LO-10", "why_this_issue": "Friction is the antagonist of the whole issue. Named once, in narration, after it has been felt three times." },
+      { "id": "LO-12", "why_this_issue": "The trays that slide forward when Tara brakes. Somatic and visible in one panel." },
+      { "id": "LO-13", "why_this_issue": "Required to state the M1 refutation as a law rather than an anecdote. Tai names it in plain words; narration states it formally." },
+      { "id": "LO-15", "why_this_issue": "Loaded cart versus empty cart under the same push. Kabir's beat — he is the one who spots that the cart did not change, only its load did." }
+    ],
+    "target_misconceptions": [
+      { "id": "M1", "why_this_issue": "The issue is built around it. Tara voices it out loud in beat B6 and it is refuted in B7-B8.", "load_bearing": true },
+      { "id": "M6", "why_this_issue": "The braking beat is inertia of motion felt by the cargo, which is exactly M6's luggage-on-a-bus-roof case relocated into the story's own vehicle." }
+    ],
+    "deferred_objectives": [
+      { "id": "LO-02", "defer_to_issue": 5, "reason": "Entailed by LO-09 here but never isolated. Claiming it would be coverage inflation." },
+      { "id": "LO-03", "defer_to_issue": 5, "reason": "Vector treatment needs the labelled-arrow grammar that does not exist yet (risk R1). The worksheet bonus box introduces arrows at low cost; the objective waits for an issue that can carry them properly." },
+      { "id": "LO-04", "defer_to_issue": 2, "reason": "No numeral or unit appears anywhere in this issue. Introducing the newton needs a measuring instrument, which is ACT-6.2's job." },
+      { "id": "LO-05", "defer_to_issue": 4 },
+      { "id": "LO-06", "defer_to_issue": 4 },
+      { "id": "LO-07", "defer_to_issue": 4, "reason": "Change of shape or size has no place in a comic about getting a cart moving. Tai's bamboo and stitching work is the natural vehicle." },
+      { "id": "LO-11", "defer_to_issue": 2, "reason": "Beat B11 (unpaved lane versus tarred road) REINFORCES this objective but does not discharge it. LO-11's verb is 'predict and support with experimental evidence', which belongs to the student doing ACT-6.1, not to a character demonstrating it. Recorded as `reinforces` on B11, deliberately not claimed." },
+      { "id": "LO-14", "defer_to_issue": 5, "reason": "F = ma as an equation needs algebra on the page. The reference comic contains no equation, no symbol and no numeral in any bubble, so there is no lettering precedent. This issue carries the mass dependence qualitatively (LO-15) and stops there." },
+      { "id": "LO-16", "defer_to_issue": 6, "reason": "Blocked by gap G12 — momentum scope undefined. Validator SY009 forbids the claim." },
+      { "id": "LO-17", "defer_to_issue": 3, "reason": "See third_law_deferral below." },
+      { "id": "LO-18", "defer_to_issue": 3 },
+      { "id": "LO-19", "defer_to_issue": 2 },
+      { "id": "LO-20", "defer_to_issue": 2 }
+    ],
+    "deferred_misconceptions": [
+      { "id": "M2", "defer_to_issue": 3, "reason": "See third_law_deferral." },
+      { "id": "M3", "defer_to_issue": 5, "reason": "Narration box NB1 implicitly refutes M3 ('zero net force means no change in motion'), but no character ever voices M3, so there is no beat that surfaces it. Not claimed." },
+      { "id": "M4", "defer_to_issue": 2, "reason": "Incidentally reinforced by NB1 and by B11, but the clean refutation is ACT-6.1's released-coin launcher, where the push demonstrably stops touching the object. Not claimed here." },
+      { "id": "M5", "defer_to_issue": 2, "reason": "Needs the spring balance to give a magnitude with no direction." }
+    ],
+    "third_law_deferral": {
+      "decision": "DEFERRED to issue 3.",
+      "invitation": "The brief permitted inclusion only if the beat sheet could carry M2's two-body bookkeeping honestly. It cannot, in this issue.",
+      "reasons": [
+        "The proposed beat — Tara pushes off the cart handle and feels herself pushed back — establishes that the force PAIR exists. It does not refute M2. M2 is 'they cancel, so nothing should move'. Refuting it requires the separate step of tallying forces per body: the push forward acts on the CART, the push back acts on TARA, so when you ask what moves the cart you count only the forces on the cart. Feeling the push back does not deliver that.",
+        "Stating 'equal and opposite' without the non-cancellation tally is precisely the failure mode validator SY007 exists to catch. Shipping the beat without the tally would teach M2 rather than LO-17.",
+        "This issue already carries M1, which is counter-observational and was directed to be the central turn, plus M6. Adding the chapter's hardest misconception as a third-act coda leaves it roughly three panels in an eighteen-panel comic.",
+        "The tally needs labelled force arrows on two separate bodies — new visual grammar with no precedent in the reference art (risk R1, consequence 3). Introducing it in the final tier of the first issue is the worst available place for it."
+      ],
+      "consequence": "Issue 3 is proposed as a dedicated Third Law and system-of-objects issue carrying LO-17, LO-18 and M2, where assessment hooks AH-05 and AH-10 both already live. See CLAUDE.md issue roadmap.",
+      "residue_in_this_issue": "None. No beat states or implies the Third Law. Beat B3 deliberately phrases friction as 'the ground holds it back', never as 'the ground pushes back', to avoid seeding M2 with a half-statement."
+    }
+  },
+
+  "arc_mapping": {
+    "_source": "narrative-template.json -> pedagogical_arc.beats — the arc SHAPE is reused, the content is fresh from the syllabus",
+    "mapping": [
+      { "template_beat": "domestic_pretext", "this_issue": ["B1"] },
+      { "template_beat": "candidate_1_claimed", "this_issue": ["B2"], "adaptation": "The 'candidate' is not a material but a belief: that pushing is what makes a cart move." },
+      { "template_beat": "falsification_1", "this_issue": ["B3"], "failure_mode": "demonstration" },
+      { "template_beat": "property_refined", "this_issue": ["B4"] },
+      { "template_beat": "candidate_2_claimed", "this_issue": ["B5"], "adaptation": "Page 1 ends on the cart moving, which sets the unresolved question the page turn answers: does it need to be pushed to keep going?" },
+      { "template_beat": "falsification_2", "this_issue": ["B6", "B7", "B8"], "failure_mode": "constant_velocity_case", "load_bearing": true },
+      { "template_beat": "candidate_3_claimed", "this_issue": ["B9"] },
+      { "template_beat": "falsification_3_somatic", "this_issue": ["B9", "B10"], "failure_mode": "controlled_comparison" },
+      { "template_beat": "derailment", "this_issue": ["B12", "B13"] },
+      { "template_beat": "property_4_discovered_by_observation", "this_issue": ["B14", "B15"], "failure_mode": "somatic" },
+      { "template_beat": "principle_named", "this_issue": ["B16"] },
+      { "template_beat": "synthesis_withheld", "this_issue": ["B17", "B18"] },
+      { "template_beat": "transfer_to_reader", "this_issue": ["worksheet"] }
+    ],
+    "invariants_honoured": {
+      "N2_claims_correct_but_incomplete": "Tara's belief that a push keeps a cart going is not wrong about pushes. It is wrong about what a push does.",
+      "N3_falsification_physical": "B3 the cart will not budge; B9 the empty cart leaps; B14 the trays slide.",
+      "N4_failure_modes_vary": ["demonstration (B3)", "constant_velocity_case (B7-B8)", "controlled_comparison (B9-B10)", "somatic (B14)"],
+      "N5_child_restates_with_but": ["B4", "B8", "B18"],
+      "N6_adult_names_principle_once": "Tai, B16, plain words only. She describes in B3 and constrains in B1, but abstracts exactly once.",
+      "N7_animal_causes_scene_change": "Kiko dives at something shiny on the road (B12), Tara brakes to avoid him (B13-B14), and the braking is what reveals inertia. The comic relief causes the final discovery.",
+      "N8_rejected_thing_rehabilitated": "Friction, the antagonist that would not let the cart start, is what lets the cart be stopped at all — and what the trays lack. Restated in the worksheet's Q3 trade-off.",
+      "N9_solution_withheld": "The comic never shows what Tara adds to the cart. B18 ends on intent.",
+      "N10_answer_planted_as_set_dressing": "A coil of rope sits beside the cart wheel from B1 onward and is never remarked upon. B17 is a silent panel of Tara looking at it.",
+      "N11_all_science_is_dialogue": "PARTIALLY BROKEN BY DESIGN — see decision_2_narration below.",
+      "N12_distractor_present_untested": "A cycle rickshaw with inflated tyres passes in B11 and is never discussed. It is the smoother-wheel answer to the worksheet's Q1, visible and unremarked.",
+      "N13_layout_escalates": "Page 1 clean 3-tier grid; page 2 tiers 1-2 grid; page 2 tier 3 collage with Kiko breaking the frame at B12."
+    }
+  },
+
+  "decision_1_cast_age": {
+    "decision": "Cast stays at its depicted age. No re-aging.",
+    "what_ages_up": "The reasoning register, not the drawing.",
+    "authoring_rule": "Tara must reason MECHANISTICALLY, not merely observe. 'It moved' is upper-primary. 'It moved because my push finally beat the friction' is Class IX.",
+    "applied_in_this_issue": [
+      { "beat": "B4", "upper_primary_version": "It won't move!", "class_ix_version": "Two pushes, opposite ways, same size.. so the cart just sits there.." },
+      { "beat": "B8", "upper_primary_version": "It's going fast!", "class_ix_version": "Same push.. steady speed.. it should be getting faster!" },
+      { "beat": "B15", "upper_primary_version": "The trays fell!", "class_ix_version": "The cart stopped. The trays didn't." },
+      { "beat": "B18", "upper_primary_version": "Now I know what to build!", "class_ix_version": "So a push doesn't keep it going -- a push CHANGES what it's doing." }
+    ],
+    "test": "Every Tara line that reports an observation must also name the mechanism or the comparison that makes it evidence. An observation with no mechanism is off-register for Class IX.",
+    "open_question": "Logged as the single highest-value open client question — see ASSUMPTIONS.md risk R1 and §A20."
+  },
+
+  "decision_2_narration": {
+    "decision": "Formal principle statements go in narration boxes, not dialogue. Dialogue ceiling raised to 20 words; narration budget 35 words.",
+    "consequence_for_N11": "The reference comic's 'all science is dialogue' invariant (N11) is deliberately broken. It held because Class 5-6 material can be carried entirely in a child's voice. Class IX statements have load-bearing clauses — 'unless a net force acts on it', 'this resistance to change is called inertia' — that cannot survive being put in Tara's mouth without either going off-register or losing the clause.",
+    "division_of_labour": {
+      "dialogue": "observation, comparison, mechanism in the character's own words. Never the formal statement.",
+      "narration": "the formal statement, once per principle, in precise language including every load-bearing clause.",
+      "adult_dialogue": "the plain-words version of the principle, which is what a child would actually remember."
+    },
+    "narration_boxes_used": 3,
+    "narration_register": "--t-narration, Mukta Regular 400, 12.4pt A4, rectangular box, navy border #003468. First production use of the register — see ASSUMPTIONS.md §A18.",
+    "restraint_rule": "Three narration boxes across two comic pages is the ceiling for this format. A fourth means the story is not carrying its own weight."
+  },
+
+  "beats": [
+    {
+      "id": "B1", "page": 1, "panels": ["P1"], "tier": 1,
+      "function": "Domestic pretext. The errand is Tai's, the cart is Tara's, and the clock belongs to neither.",
+      "serves_objectives": ["LO-01"],
+      "targets_misconceptions": [],
+      "characters": ["suvarna_tai", "tara", "kabir", "kiko"],
+      "beat_note": "Establishes the object pair that every later beat depends on: Tara and the cart are two things, and one can act on the other. Plants the rope (N10) and the time pressure that makes Tara impatient enough to shove rather than think."
+    },
+    {
+      "id": "B2", "page": 1, "panels": ["P2"], "tier": 2,
+      "function": "The loaded cart will not move, although Tara is pushing hard. The claim under test is that pushing is what makes a cart go.",
+      "serves_objectives": ["LO-08", "LO-10"],
+      "targets_misconceptions": [],
+      "characters": ["tara", "kiko"],
+      "failure_mode": "demonstration",
+      "beat_note": "The first evidence that a push is not the same thing as motion. Tara's own effort is the falsifier."
+    },
+    {
+      "id": "B3", "page": 1, "panels": ["P3"], "tier": 2,
+      "function": "Tai supplies the real-world constraint: the ground is holding the cart back exactly as hard as Tara pushes.",
+      "serves_objectives": ["LO-08", "LO-10"],
+      "targets_misconceptions": [],
+      "characters": ["suvarna_tai", "tara"],
+      "agent": "suvarna_tai",
+      "beat_note": "Described, not abstracted — she is talking about THIS cart, not about forces in general. The word 'friction' is not used. Phrasing is deliberately 'holds it back', never 'pushes back', so that no half-statement of the Third Law is seeded (see third_law_deferral.residue_in_this_issue)."
+    },
+    {
+      "id": "B4", "page": 1, "panels": ["P4"], "tier": 3,
+      "function": "Tara restates it as a balance rather than a verdict. The mandatory refinement beat.",
+      "serves_objectives": ["LO-08"],
+      "targets_misconceptions": [],
+      "characters": ["tara"],
+      "beat_note": "Template invariant N5. Class IX register: she names the structure of the situation (two opposed pushes of equal size), not just the outcome."
+    },
+    {
+      "id": "B5", "page": 1, "panels": ["P5"], "tier": 3,
+      "function": "Tara shoves much harder and the cart starts. Unbalanced force, acceleration.",
+      "serves_objectives": ["LO-09"],
+      "targets_misconceptions": [],
+      "characters": ["tara", "kiko"],
+      "beat_note": "Page 1 ends here, on the cart moving and the question unasked: now that it is going, does it need the push? The page turn is the suspense device, exactly as in the reference."
+    },
+    {
+      "id": "B6", "page": 2, "panels": ["P6"], "tier": 1,
+      "function": "Tara voices M1 out loud: it needs a push all the time or it will stop.",
+      "serves_objectives": [],
+      "targets_misconceptions": ["M1"],
+      "characters": ["tara", "kabir"],
+      "beat_note": "The misconception must be SAID by a character before it can be refuted. Tara is the right speaker — it is the intelligent wrong inference from everything she has just felt.",
+      "load_bearing": true
+    },
+    {
+      "id": "B7", "page": 2, "panels": ["P7"], "tier": 1,
+      "function": "Kabir spots the pattern: the push has not changed, and the cart is not speeding up.",
+      "serves_objectives": ["LO-08", "LO-13"],
+      "targets_misconceptions": ["M1"],
+      "characters": ["kabir", "tara"],
+      "agent": "kabir",
+      "failure_mode": "constant_velocity_case",
+      "syllabus_source": "FEAT-RRR-112",
+      "beat_note": "Kabir's canonical function — he notices what others miss, and he arrives by observation rather than by tinkering. This is the M1 hinge and it is his beat, not Tara's.",
+      "load_bearing": true
+    },
+    {
+      "id": "B8", "page": 2, "panels": ["P8"], "tier": 1,
+      "function": "CENTRAL TURN. A continuous force is producing no acceleration. Narration states the refutation formally.",
+      "serves_objectives": ["LO-08", "LO-13"],
+      "targets_misconceptions": ["M1"],
+      "characters": ["tara"],
+      "failure_mode": "constant_velocity_case",
+      "syllabus_source": "FEAT-RRR-112",
+      "narration_box": "NB1",
+      "beat_note": "M1 is counter-observational, so it cannot be attacked by demonstration — a household demonstration confirms it. This beat attacks it from the other direction instead: a push that never stops, and a cart that never speeds up. The word 'friction' is introduced here, in narration, after being felt in B2, B3 and B5. Guarded by SY008.",
+      "load_bearing": true
+    },
+    {
+      "id": "B9", "page": 2, "panels": ["P9"], "tier": 2,
+      "function": "Half the load is delivered. Tara gives the lighter cart the same shove and it leaps away.",
+      "serves_objectives": ["LO-15"],
+      "targets_misconceptions": [],
+      "characters": ["tara", "kiko"],
+      "failure_mode": "controlled_comparison",
+      "syllabus_source": "EX-CANOE",
+      "beat_note": "The chapter's canoe comparison relocated into the story's own vehicle, which is the relocation the syllabus file recommended — canoes are not part of a tier-two town. One variable changed, force held constant."
+    },
+    {
+      "id": "B10", "page": 2, "panels": ["P10"], "tier": 2,
+      "function": "Kabir names the comparison: the cart did not change, only what it carried.",
+      "serves_objectives": ["LO-15"],
+      "targets_misconceptions": [],
+      "characters": ["kabir", "tara", "suvarna_tai"],
+      "agent": "kabir",
+      "syllabus_source": "EX-CANOE",
+      "narration_box": "NB2",
+      "beat_note": "Kabir isolates the variable, which is the pattern-spotting his character exists for. Narration supplies the formal mass dependence. The equation F = ma is NOT stated — LO-14 is deferred, and NB2 stays qualitative on purpose."
+    },
+    {
+      "id": "B11", "page": 2, "panels": ["P11"], "tier": 2,
+      "function": "The cart crosses from the unpaved lane onto the tarred road and gets easier.",
+      "serves_objectives": ["LO-10"],
+      "reinforces": ["LO-11"],
+      "reinforces_note": "Deliberately NOT claimed as LO-11 coverage. LO-11 requires the student to predict and support with experimental evidence, which is ACT-6.1's job, not a character's.",
+      "targets_misconceptions": [],
+      "characters": ["tara", "kiko"],
+      "syllabus_source": "ACT-6.1",
+      "beat_note": "Echoes ACT-6.1's rough-versus-smooth comparison without re-staging it, so the classroom activity still has something left to teach. A cycle rickshaw with inflated tyres passes in this panel and is never mentioned — the distractor (N12) and the answer to worksheet Q1."
+    },
+    {
+      "id": "B12", "page": 2, "panels": ["P12"], "tier": 3,
+      "function": "Derailment. Kiko dives at something shiny in the road.",
+      "serves_objectives": [],
+      "targets_misconceptions": [],
+      "characters": ["kiko"],
+      "beat_note": "Kiko breaks the panel frame here — his visual privilege, and the marker that the grid is about to collapse into collage. His appetite for shiny objects is canon (BIBLE) and was the same device the reference comic used to change scene.",
+      "layout_signal": "grid breaks"
+    },
+    {
+      "id": "B13", "page": 2, "panels": ["P13"], "tier": 3,
+      "function": "Tara sees him and hauls back on the handle.",
+      "serves_objectives": [],
+      "targets_misconceptions": [],
+      "characters": ["tara"],
+      "beat_note": "Small open inset, mirroring the reference's furious-Tara inset in the same slot."
+    },
+    {
+      "id": "B14", "page": 2, "panels": ["P14"], "tier": 3,
+      "function": "The cart stops. The trays do not — they slide forward off the cart bed.",
+      "serves_objectives": ["LO-12"],
+      "targets_misconceptions": ["M6"],
+      "characters": ["tara", "kiko"],
+      "failure_mode": "somatic",
+      "beat_note": "M6's luggage-on-a-bus-roof case relocated into the story's own vehicle, and felt rather than watched — Tara is holding the handle when it happens. The syllabus file called for exactly this: the child as passenger, not observer."
+    },
+    {
+      "id": "B15", "page": 2, "panels": ["P15"], "tier": 3,
+      "function": "Kiko blurts the phenomenon without understanding it. Tara states it precisely.",
+      "serves_objectives": ["LO-12"],
+      "targets_misconceptions": ["M6"],
+      "characters": ["kiko", "tara", "suvarna_tai"],
+      "beat_note": "Kiko's accidental-truth-teller function: 'The bags kept going!' is the whole of inertia, said by the character least able to explain it. Tara's line is the Class IX version of the same observation — two subjects, two different states of motion."
+    },
+    {
+      "id": "B16", "page": 2, "panels": ["P16"], "tier": 3,
+      "function": "Tai names the principle. Once, in plain words. Narration states Newton's First Law formally.",
+      "serves_objectives": ["LO-12", "LO-13"],
+      "targets_misconceptions": ["M1", "M6"],
+      "characters": ["suvarna_tai", "tara"],
+      "agent": "suvarna_tai",
+      "narration_box": "NB3",
+      "beat_note": "Template invariant N6 — the adult's single abstraction, after all evidence is on the page. Her version is practical and memorable; NB3 carries the precision, including the load-bearing 'unless a net force acts on it' clause and the term 'inertia'. This is the division of labour decision_2_narration exists for."
+    },
+    {
+      "id": "B17", "page": 2, "panels": ["P17"], "tier": 3,
+      "function": "Silent panel. Tara's hand on the coil of rope beside the cart wheel.",
+      "serves_objectives": [],
+      "targets_misconceptions": [],
+      "characters": ["tara"],
+      "silent": true,
+      "beat_note": "The reference comic's one silent panel sits in this exact slot and does the same work — a beat of pure looking immediately before the synthesis. The rope has been in frame since B1 and is still not remarked upon (N10). She is considering it, not using it."
+    },
+    {
+      "id": "B18", "page": 2, "panels": ["P18"], "tier": 3,
+      "function": "Tara synthesises the trade-off in her own words, then declares intent. The comic stops.",
+      "serves_objectives": ["LO-08", "LO-09", "LO-15"],
+      "targets_misconceptions": ["M1"],
+      "characters": ["tara"],
+      "beat_note": "Drawn from behind, over the shoulder, so the reader stands where Tara stands — same staging as the reference's closing panel. N9: the artefact is never shown. What she would add to the cart is the worksheet's work.",
+      "withholds": "The cart is never modified on the page. Worksheet Exercise 2 asks the reader to do it."
+    }
+  ],
+
+  "budgets": {
+    "declared": {
+      "pages": 3,
+      "comic_pages": 2,
+      "panels": 18,
+      "panels_page_1": 5,
+      "panels_page_2": 13,
+      "dialogue_bubbles": 20,
+      "narration_boxes": 3,
+      "sfx": 5,
+      "silent_panels": 1,
+      "lettering_units_total": 28
+    },
+    "limits_applied": {
+      "dialogue_words_max": 20,
+      "dialogue_words_max_source": "DECISION 2 — raised from the reference-derived 14. Validator LT016.",
+      "narration_words_max": 35,
+      "narration_words_max_source": "DECISION 2. Validator LT018.",
+      "allcaps_words_per_bubble_max": 2,
+      "bubbles_per_panel_max": 2,
+      "consecutive_exclamations_max": 3
+    },
+    "deviations_from_reference": [
+      { "field": "narration_boxes", "reference": 0, "this_issue": 3, "reason": "DECISION 2. Breaks template invariant N11 by design — see decision_2_narration." },
+      { "field": "sfx", "reference": 1, "this_issue": 5, "reason": "The reference exercises almost none of the design system's five-level SFX register (ASSUMPTIONS.md §A18). Five across two pages is ordinary comic density and puts four of the five levels into production. Logged as a deliberate deviation, not an oversight." },
+      { "field": "dialogue_words_max", "reference": 11, "this_issue": 20, "reason": "DECISION 2." }
+    ]
+  },
+
+  "coverage_self_check": {
+    "objectives_declared": 7,
+    "objectives_served_by_beats": ["LO-01", "LO-08", "LO-09", "LO-10", "LO-12", "LO-13", "LO-15"],
+    "objectives_unserved": [],
+    "objectives_served_by_worksheet": ["LO-01", "LO-08", "LO-09", "LO-10", "LO-12", "LO-13", "LO-15"],
+    "misconceptions_declared": 2,
+    "misconceptions_targeted_by_beats": ["M1", "M6"],
+    "misconceptions_untargeted": [],
+    "m1_failure_mode": "constant_velocity_case",
+    "m1_sy008_compliant": true,
+    "assessment_hooks_used": ["AH-01", "AH-02", "AH-03", "AH-06", "AH-09", "AH-11", "AH-14", "AH-15", "AH-16"],
+    "syllabus_items_used": ["FEAT-RRR-112", "EX-CANOE", "ACT-6.1"],
+    "syllabus_items_cited_to_reader": [],
+    "syllabus_items_cited_to_reader_note": "No textbook activity number or page reference appears in any comic or worksheet copy. SY010 and SY011 are satisfied trivially."
+  }
+}

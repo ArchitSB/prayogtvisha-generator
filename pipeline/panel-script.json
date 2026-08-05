@@ -1,0 +1,944 @@
+{
+  "$id": "prayogtvisha/panel-script/cart-trouble",
+  "version": "1.0.0",
+  "issue": "TARA'S CART TROUBLE",
+  "beat_sheet": "pipeline/beat-sheet.json",
+  "geometry_source": "narrative-template.json -> page_layouts (measured from the reference comic; panel IDs P1-P18 map slot-for-slot)",
+  "token_source": "pipeline/design-tokens.json",
+  "lettering_defaults": {
+    "dialogue": {
+      "token": "--t-speech",
+      "font": "Mukta",
+      "weight": 400,
+      "pt_a4": 14.0,
+      "color": "#231F20",
+      "case": "sentence",
+      "balloon": {
+        "shape": "rounded",
+        "fill": "#FFFFFF",
+        "stroke": "#000000",
+        "tail_required": true
+      }
+    },
+    "emphasis": {
+      "token": "--t-emphasis",
+      "mechanism": "allcaps_word",
+      "pt_a4": 14.0,
+      "note": "same point size as dialogue; case change only"
+    },
+    "narration": {
+      "token": "--t-narration",
+      "font": "Mukta",
+      "weight": 400,
+      "pt_a4": 12.4,
+      "color": "#231F20",
+      "container": "rectangular box",
+      "border_color": "#003468",
+      "in_balloon": false
+    },
+    "sfx": {
+      "font": "Baloo 2",
+      "in_balloon": false,
+      "no_trailing_period": true
+    },
+    "title": {
+      "token": "--t-masthead",
+      "font": "Rozha One",
+      "weight": 400,
+      "pt_a4": 45.0,
+      "color": "#003468",
+      "case": "upper"
+    }
+  },
+  "page_1": {
+    "role": "comic_opening",
+    "tiers": 3,
+    "masthead_column": {
+      "bbox_pt": [
+        12.4,
+        10.5,
+        206.5,
+        367.9
+      ],
+      "logo": {
+        "bbox_pt": [
+          35.7,
+          33.0,
+          103.2,
+          93.8
+        ]
+      },
+      "title_block": {
+        "text": "TARA'S CART TROUBLE",
+        "lines": [
+          "TARA'S",
+          "CART",
+          "TROUBLE"
+        ],
+        "token": "--t-masthead",
+        "pt_a4": 45.0,
+        "color": "#003468",
+        "case": "upper",
+        "align": "left"
+      },
+      "student_info_box": {
+        "bbox_pt": [
+          27.6,
+          255.3,
+          203.4,
+          359.5
+        ],
+        "stroke": "4.5pt solid #000000",
+        "radius_pt": 0,
+        "fields": [
+          "Name:",
+          "Grade:",
+          "Roll no:",
+          "Date:"
+        ],
+        "field_pt_a4": 15.0
+      }
+    },
+    "panels": [
+      {
+        "panel": "P1",
+        "beat": "B1",
+        "tier": 1,
+        "bbox_pt": [
+          206.5,
+          10.5,
+          583.1,
+          368.4
+        ],
+        "size_note": "largest panel in the issue — establishing shot",
+        "composition": "Tai's courtyard at early light. The handcart stands centre-right, loaded with a stack of woven trays and canvas-strapped bundles of stitched bags. Suvarna Tai is at frame right, cloth bag on her shoulder, reading glasses pushed up on her head, one hand raised toward the lane. Tara stands at the cart handle at frame left, one hand flat on the load, chin up, proud. Kabir sits on the low courtyard wall behind her, phone in hand, ear tilted. Kiko is perched on the cart handle. A coil of jute rope lies on the ground beside the near wheel — in frame, unlit, unremarked.",
+        "characters_present": [
+          "suvarna_tai",
+          "tara",
+          "kabir",
+          "kiko"
+        ],
+        "planted_clue": "the coil of rope beside the wheel (invariant N10)",
+        "dialogue": [
+          {
+            "speaker": "suvarna_tai",
+            "text": "The district fair opens at nine, Tara.. all of it has to reach the bus stand.",
+            "words": 16
+          },
+          {
+            "speaker": "tara",
+            "text": "That's why I built the cart, maa. Watch.",
+            "words": 8
+          }
+        ],
+        "sfx": [],
+        "narration": []
+      },
+      {
+        "panel": "P2",
+        "beat": "B2",
+        "tier": 2,
+        "bbox_pt": [
+          12.4,
+          367.9,
+          298.3,
+          600.5
+        ],
+        "composition": "Low angle from behind the cart. Tara has both palms flat on the tailboard, back arched, one heel dug into the dirt, shoulder into it. The cart has not moved — the near wheel is still bedded in the same rut, and there are no motion lines anywhere in the panel. Kiko is on the handle above, head tilted, watching her strain.",
+        "composition_note": "The absence of motion lines is the whole point of the panel. Do not add speed marks.",
+        "characters_present": [
+          "tara",
+          "kiko"
+        ],
+        "dialogue": [
+          {
+            "speaker": "tara",
+            "text": "It's.. not.. moving!",
+            "words": 3
+          }
+        ],
+        "sfx": [
+          {
+            "text": "...creak...",
+            "level": "ambient",
+            "token": "--t-sfx-ambient",
+            "weight": 400,
+            "pt_a4": 13.7,
+            "actor": "tara",
+            "color": "#003468",
+            "color_key": "navy-700 — Tara's push is what loads the cart frame",
+            "in_balloon": false
+          }
+        ],
+        "narration": []
+      },
+      {
+        "panel": "P3",
+        "beat": "B3",
+        "tier": 2,
+        "bbox_pt": [
+          297.8,
+          367.9,
+          582.9,
+          600.5
+        ],
+        "composition": "Tai has crouched beside the near wheel, sari pallu gathered over one arm, and is pointing at the line where the iron rim meets the packed dirt. Tara is bent over beside her, following the finger. The rut, the grit and a small ridge of soil piled against the front of the wheel are all visible.",
+        "characters_present": [
+          "suvarna_tai",
+          "tara"
+        ],
+        "dialogue": [
+          {
+            "speaker": "suvarna_tai",
+            "text": "The ground holds it back exactly as hard as you push. Neither of you wins.",
+            "words": 15
+          },
+          {
+            "speaker": "tara",
+            "text": "So my push is doing nothing?",
+            "words": 6
+          }
+        ],
+        "dialogue_note": "Phrased as 'holds it back', never 'pushes back'. See beat-sheet.json -> third_law_deferral.residue_in_this_issue.",
+        "sfx": [],
+        "narration": []
+      },
+      {
+        "panel": "P4",
+        "beat": "B4",
+        "tier": 3,
+        "bbox_pt": [
+          12.4,
+          599.8,
+          207.5,
+          831.6
+        ],
+        "size_note": "narrowest panel on the page — a single reaction beat, same slot as the reference's refinement panel",
+        "composition": "Tight on Tara. Straightened up, one hand on her hip, the other turning an imaginary something over in the air. Eyes narrowed, not sulking — working. A pencil is stuck through her hair.",
+        "characters_present": [
+          "tara"
+        ],
+        "dialogue": [
+          {
+            "speaker": "tara",
+            "text": "Hmm.. two pushes, opposite ways, same size.. so the cart just sits there..",
+            "words": 13
+          }
+        ],
+        "sfx": [],
+        "narration": []
+      },
+      {
+        "panel": "P5",
+        "beat": "B5",
+        "tier": 3,
+        "bbox_pt": [
+          206.5,
+          599.8,
+          583.1,
+          831.6
+        ],
+        "composition": "Wide. Tara has thrown her whole weight into the tailboard, both feet off-line behind her, and the cart has broken free — the near wheel is out of its rut, the trays have tipped back against the rail, and the first motion lines of the issue appear behind the wheels. Kiko is flapping up off the handle, indignant. Tai steps clear at frame right.",
+        "characters_present": [
+          "tara",
+          "kiko",
+          "suvarna_tai"
+        ],
+        "dialogue": [
+          {
+            "speaker": "tara",
+            "text": "Then I only need to beat it -- HARDER!",
+            "words": 8,
+            "allcaps_words": [
+              "HARDER"
+            ]
+          }
+        ],
+        "sfx": [
+          {
+            "text": "RUMBLE",
+            "level": "large",
+            "token": "--t-sfx-lg",
+            "weight": 700,
+            "pt_a4": 30.4,
+            "actor": "tara",
+            "color": "#003468",
+            "color_key": "navy-700 — the wheels break loose under Tara's push",
+            "in_balloon": false
+          }
+        ],
+        "narration": [],
+        "page_turn_note": "Page 1 ends with the cart moving and the question unasked. The reader turns the page to find out whether it needs the push."
+      }
+    ]
+  },
+  "page_2": {
+    "role": "comic_continuation",
+    "tiers": 3,
+    "tier_3_layout": "collage — Kiko breaks the frame at P12 and the grid does not recover",
+    "panels": [
+      {
+        "panel": "P6",
+        "beat": "B6",
+        "tier": 1,
+        "bbox_pt": [
+          12.4,
+          10.5,
+          184.2,
+          200.3
+        ],
+        "composition": "The lane out of the mohalla, unpaved. Cart rolling at a walking pace, Tara behind it with both hands on the tailboard, still pushing, face set with effort. Kabir walks alongside at frame right, half a step ahead, looking back at her hands rather than at the cart.",
+        "characters_present": [
+          "tara",
+          "kabir"
+        ],
+        "dialogue": [
+          {
+            "speaker": "tara",
+            "text": "It's going! I have to keep pushing or it'll stop!",
+            "words": 10
+          }
+        ],
+        "dialogue_note": "M1 stated in the child's own voice. This is the wrong belief being put on the page so it can be refuted.",
+        "sfx": [],
+        "narration": []
+      },
+      {
+        "panel": "P7",
+        "beat": "B7",
+        "tier": 1,
+        "bbox_pt": [
+          184.2,
+          4.4,
+          354.7,
+          200.3
+        ],
+        "composition": "Kabir in the near foreground, ear tilted in his signature listening attitude, eyes on the wheels. Behind him the cart and Tara continue at exactly the pace of the previous panel — same motion lines, same number, same length. Kiko rides the load.",
+        "composition_note": "The motion lines must be IDENTICAL to P6's. The whole beat is that nothing changed.",
+        "characters_present": [
+          "kabir",
+          "tara",
+          "kiko"
+        ],
+        "dialogue": [
+          {
+            "speaker": "kabir",
+            "text": "You're pushing just as hard as before, though. But it isn't speeding up at all.",
+            "words": 15
+          }
+        ],
+        "sfx": [],
+        "narration": []
+      },
+      {
+        "panel": "P8",
+        "beat": "B8",
+        "tier": 1,
+        "bbox_pt": [
+          354.7,
+          10.5,
+          582.8,
+          200.3
+        ],
+        "size_note": "widest panel in tier 1 — carries the central turn and a narration box",
+        "composition": "Tara looking down at her own hands on the tailboard, the cart rolling on beneath them. Her expression is the one from P4 — working, not upset. The lane runs away behind her.",
+        "characters_present": [
+          "tara"
+        ],
+        "dialogue": [
+          {
+            "speaker": "tara",
+            "text": "Same push.. steady speed.. it should be getting faster!",
+            "words": 9
+          }
+        ],
+        "sfx": [],
+        "narration": [
+          {
+            "id": "NB1",
+            "text": "At steady speed, Tara's push forward and the friction from the ground are balanced. The net force is zero. Zero net force does not mean stopped -- it means no change in motion.",
+            "words": 32,
+            "token": "--t-narration",
+            "pt_a4": 12.4,
+            "border_color": "#003468",
+            "placement": "lower left of panel, rectangular box, clear of the figure",
+            "in_balloon": false
+          }
+        ],
+        "central_turn": true,
+        "beat_note": "The M1 refutation. 'Friction' appears here for the first time in the issue, in narration, after being felt in P2, P3 and P5."
+      },
+      {
+        "panel": "P9",
+        "beat": "B9",
+        "tier": 2,
+        "bbox_pt": [
+          12.4,
+          199.9,
+          184.2,
+          443.0
+        ],
+        "composition": "Outside a fair stall. Half the load is gone — a stack of trays now sits on the stall counter at frame left, and the cart bed behind Tara is bare boards. She has just given the tailboard the same one-handed shove as before and the cart has shot away from her, already a body-length off, tilting. Kiko clings to the rail with both feet and every feather out.",
+        "characters_present": [
+          "tara",
+          "kiko"
+        ],
+        "dialogue": [
+          {
+            "speaker": "tara",
+            "text": "Whoa! Same push, empty cart -- and it jumped!",
+            "words": 8
+          }
+        ],
+        "sfx": [
+          {
+            "text": "WHOOSH",
+            "level": "large",
+            "token": "--t-sfx-lg",
+            "weight": 700,
+            "pt_a4": 30.4,
+            "actor": "tara",
+            "color": "#003468",
+            "color_key": "navy-700 — Tara's shove is the acting force",
+            "in_balloon": false
+          }
+        ],
+        "narration": []
+      },
+      {
+        "panel": "P10",
+        "beat": "B10",
+        "tier": 2,
+        "bbox_pt": [
+          183.2,
+          199.9,
+          435.3,
+          443.0
+        ],
+        "size_note": "widest panel on the page — two speakers, a third figure, and a narration box",
+        "composition": "Kabir centre, one hand toward the loaded trays on the stall counter and the other toward the empty cart, holding the comparison in the air between them. Tara at frame left, following his hands. Tai at frame right, counting bundles, half attending. The two objects being compared must both be clearly in frame on either side of him.",
+        "characters_present": [
+          "kabir",
+          "tara",
+          "suvarna_tai"
+        ],
+        "dialogue": [
+          {
+            "speaker": "kabir",
+            "text": "Loaded, that push barely moved it. Empty, the same push threw it. Only the load changed.",
+            "words": 16
+          }
+        ],
+        "sfx": [],
+        "narration": [
+          {
+            "id": "NB2",
+            "text": "The same force gives a smaller acceleration to a bigger mass. The heavier the loaded cart, the more slowly the same push gets it moving.",
+            "words": 25,
+            "token": "--t-narration",
+            "pt_a4": 12.4,
+            "border_color": "#003468",
+            "placement": "upper right, rectangular box",
+            "in_balloon": false
+          }
+        ],
+        "beat_note": "NB2 stays qualitative. F = ma is NOT written — LO-14 is deferred to issue 5, which will have the lettering precedent for an equation."
+      },
+      {
+        "panel": "P11",
+        "beat": "B11",
+        "tier": 2,
+        "bbox_pt": [
+          434.3,
+          199.9,
+          582.9,
+          443.0
+        ],
+        "size_note": "narrowest panel in tier 2",
+        "composition": "The cart crossing the lip where the dirt lane meets the tarred road — the join runs diagonally through the panel, grit and ruts on one side, smooth black tar on the other. Tara is pushing one-handed now, almost strolling. A cycle rickshaw with fat inflated tyres passes in the background, unremarked by anyone.",
+        "characters_present": [
+          "tara",
+          "kiko"
+        ],
+        "distractor": "the rickshaw's inflated tyres — the answer to worksheet Q1, in frame and never discussed (invariant N12)",
+        "dialogue": [
+          {
+            "speaker": "tara",
+            "text": "On the mud I had to shove. On the tar it almost rolls itself.",
+            "words": 14
+          }
+        ],
+        "sfx": [],
+        "narration": []
+      },
+      {
+        "panel": "P12",
+        "beat": "B12",
+        "tier": 3,
+        "approx_bbox_pt": [
+          9.6,
+          437.4,
+          300.0,
+          560.0
+        ],
+        "framed": false,
+        "composition": "Kiko in flight, wings full out, breaking clear of any frame into open white and crossing what would have been the gutter. He is diving toward a glint on the tar below — a flattened bottle cap. Head cocked mid-dive.",
+        "characters_present": [
+          "kiko"
+        ],
+        "layout_signal": "frame break — the grid collapses into collage from here",
+        "dialogue": [
+          {
+            "speaker": "kiko",
+            "text": "Shiny! Kiko WANTS!",
+            "words": 3,
+            "allcaps_words": [
+              "WANTS"
+            ]
+          }
+        ],
+        "sfx": [
+          {
+            "text": "FLUTTER",
+            "level": "action",
+            "token": "--t-sfx-sm",
+            "weight": 500,
+            "pt_a4": 18.6,
+            "actor": "kiko",
+            "color": "#B7D16D",
+            "color_key": "parrot-green — Kiko's own action",
+            "in_balloon": false
+          }
+        ],
+        "narration": []
+      },
+      {
+        "panel": "P13",
+        "beat": "B13",
+        "tier": 3,
+        "approx_bbox_pt": [
+          292.0,
+          437.4,
+          373.0,
+          561.2
+        ],
+        "framed": false,
+        "composition": "Small open inset. Tara's head and shoulders only, eyes wide, mouth open — caught mid-shout. Same slot as the reference's furious-Tara inset.",
+        "characters_present": [
+          "tara"
+        ],
+        "dialogue": [
+          {
+            "speaker": "tara",
+            "text": "KIKO -- get off the road!",
+            "words": 5,
+            "allcaps_words": [
+              "KIKO"
+            ]
+          }
+        ],
+        "sfx": [],
+        "narration": []
+      },
+      {
+        "panel": "P14",
+        "beat": "B14",
+        "tier": 3,
+        "bbox_pt": [
+          12.3,
+          442.0,
+          283.2,
+          825.4
+        ],
+        "framed": true,
+        "frame": "4.5pt solid #000000",
+        "composition": "Tara has thrown herself backwards on the handle, both heels skidding on the tar, the cart pitching down at the front as it stops dead. The stack of trays is still travelling — the whole stack has slid forward off its position and is riding up against the front rail, the topmost tray already tipping over it. Kiko is out of frame above. This is the panel the page is built around visually.",
+        "composition_note": "Cart decelerating, cargo not. The two motions must read as separate: the cart's motion lines stop at the wheels, the trays' motion lines continue forward past them.",
+        "characters_present": [
+          "tara"
+        ],
+        "dialogue": [],
+        "sfx": [
+          {
+            "text": "SKIDDD",
+            "level": "large",
+            "token": "--t-sfx-lg",
+            "weight": 700,
+            "pt_a4": 30.4,
+            "actor": "tara",
+            "color": "#003468",
+            "color_key": "navy-700 — Tara's braking is the acting force",
+            "in_balloon": false
+          }
+        ],
+        "narration": []
+      },
+      {
+        "panel": "P15",
+        "beat": "B15",
+        "tier": 3,
+        "bbox_pt": [
+          194.5,
+          549.9,
+          358.0,
+          811.0
+        ],
+        "framed": true,
+        "frame": "4.5pt solid #000000",
+        "composition": "Aftermath at the front of the cart. Trays and one canvas bundle piled hard against the front rail, one stitched bag on the tar. Tai has a steadying hand on the top tray, glasses still on her head. Kiko has landed on the rail with the bottle cap in his beak, entirely unrepentant.",
+        "characters_present": [
+          "kiko",
+          "tara",
+          "suvarna_tai"
+        ],
+        "dialogue": [
+          {
+            "speaker": "kiko",
+            "text": "The bags kept going! Kiko also kept going!",
+            "words": 8
+          },
+          {
+            "speaker": "tara",
+            "text": "The cart stopped. The trays didn't.",
+            "words": 6
+          }
+        ],
+        "dialogue_note": "Kiko blurts the whole of inertia without understanding it — his accidental-truth-teller function. Tara's line is the Class IX restatement: two subjects, two different states of motion.",
+        "sfx": [],
+        "narration": []
+      },
+      {
+        "panel": "P16",
+        "beat": "B16",
+        "tier": 3,
+        "bbox_pt": [
+          371.8,
+          447.8,
+          577.2,
+          628.0
+        ],
+        "framed": true,
+        "frame": "4.5pt solid #000000 — shares one outer frame with P17 as a vertical stack",
+        "composition": "Tai down on one knee restacking the trays, looking up at Tara over the top of the stack. Reading glasses still on her head, never on her eyes. Warm, not scolding. This is the principle-naming panel and she should own the frame.",
+        "characters_present": [
+          "suvarna_tai",
+          "tara"
+        ],
+        "dialogue": [
+          {
+            "speaker": "suvarna_tai",
+            "text": "Nothing changes what it is doing on its own, beta. Something has to make it change.",
+            "words": 16
+          }
+        ],
+        "sfx": [],
+        "narration": [
+          {
+            "id": "NB3",
+            "text": "Every object keeps doing what it is already doing -- staying still, or moving at the same speed in the same direction -- unless a net force acts on it. This resistance to change is called inertia.",
+            "words": 35,
+            "token": "--t-narration",
+            "pt_a4": 12.4,
+            "border_color": "#003468",
+            "placement": "foot of panel, full width, rectangular box",
+            "in_balloon": false
+          }
+        ],
+        "beat_note": "Tai supplies the version a child remembers; NB3 supplies the version that is examinable, including the 'unless a net force acts on it' clause and the term 'inertia'. Exactly the division of labour DECISION 2 was made for. At 35 words NB3 is at the budget ceiling."
+      },
+      {
+        "panel": "P17",
+        "beat": "B17",
+        "tier": 3,
+        "bbox_pt": [
+          371.8,
+          628.0,
+          577.2,
+          810.9
+        ],
+        "framed": true,
+        "composition": "Silent. Close on the coil of jute rope on the tar beside the cart wheel, with Tara's hand resting on it — not lifting it. The wheel rim and a patch of grit are in the same frame. No faces.",
+        "characters_present": [
+          "tara"
+        ],
+        "silent": true,
+        "dialogue": [],
+        "sfx": [],
+        "narration": [],
+        "beat_note": "The reference comic's one silent panel sits in this slot and does the same work. The rope has been in frame since P1 and still nobody has mentioned it (invariant N10). She is considering it, not using it — the artefact stays unbuilt."
+      },
+      {
+        "panel": "P18",
+        "beat": "B18",
+        "tier": 3,
+        "approx_bbox_pt": [
+          446.6,
+          594.5,
+          590.0,
+          831.0
+        ],
+        "framed": false,
+        "composition": "Tara from behind, over the shoulder, three-quarter back view, hand on hip, looking at the restacked cart. The reader stands where she stands. Her largest bubble on the page, tail running off the bottom edge. Same staging as the reference's closing panel.",
+        "characters_present": [
+          "tara"
+        ],
+        "dialogue": [
+          {
+            "speaker": "tara",
+            "text": "So a push doesn't keep it going -- a push CHANGES what it's doing. And a heavier load needs more push.",
+            "words": 20,
+            "allcaps_words": [
+              "CHANGES"
+            ]
+          },
+          {
+            "speaker": "tara",
+            "text": "I know what this cart still needs NOW!!",
+            "words": 8,
+            "allcaps_words": [
+              "NOW"
+            ]
+          }
+        ],
+        "sfx": [],
+        "narration": [],
+        "withholds": "What she would add is never shown or named. Worksheet Exercise 2 asks the reader."
+      }
+    ]
+  },
+  "page_3_worksheet": {
+    "role": "worksheet",
+    "structure_source": "narrative-template.json -> page_layouts.page_3 and worksheet_template",
+    "banner": {
+      "text": "LET'S THINK LIKE TARA !",
+      "token": "--w-banner",
+      "pt_a4": 45.0,
+      "color": "#003468",
+      "case": "upper"
+    },
+    "logo": {
+      "bbox_pt": [
+        25.6,
+        29.2,
+        93.1,
+        90.0
+      ]
+    },
+    "exercise_1": {
+      "heading": "EXERCISE 1: WHAT DID TARA SEE?",
+      "heading_token": "--w-ex-heading",
+      "heading_pt_a4": 20.0,
+      "heading_color": "#003468",
+      "heading_case": "upper",
+      "instruction": "Fill in the table using what Tara, Kabir and Maa discovered! In the second column, write which thing pushes or pulls which.",
+      "instruction_token": "--w-body",
+      "instruction_pt_a4": 18.0,
+      "instruction_case": "sentence",
+      "assessment_hooks": [
+        "AH-02",
+        "AH-15",
+        "AH-01"
+      ],
+      "hook_variant_note": "AH-02 with its third column restated as BALANCED OR UNBALANCED instead of NET FORCE, per the Phase 3 brief. The instruction's second sentence carries AH-15 (name the object pair) so that LO-01 is assessed rather than assumed.",
+      "table": {
+        "columns": [
+          "SITUATION",
+          "FORCES ACTING",
+          "BALANCED OR UNBALANCED",
+          "WHAT HAPPENS"
+        ],
+        "column_chip": {
+          "fill": "#003468",
+          "label_token": "--w-chip-label",
+          "label_pt_a4": 18.0,
+          "label_color": "#FEFEFE",
+          "label_case": "upper"
+        },
+        "column_rule_color": "#9CC3E6",
+        "rows_prefilled": [
+          "LOADED CART, TARA PUSHING, NOT MOVING",
+          "TARA PUSHES HARDER, CART STARTS MOVING",
+          "CART ROLLING AT STEADY SPEED, TARA STILL PUSHING",
+          "TARA STOPS SUDDENLY, TRAYS SLIDE FORWARD"
+        ],
+        "row_label_token": "--w-row-label",
+        "row_label_pt_a4": 18.0,
+        "row_label_color": "#8AC0EF",
+        "cells_blank": [
+          "FORCES ACTING",
+          "BALANCED OR UNBALANCED",
+          "WHAT HAPPENS"
+        ],
+        "load_bearing_row": 3,
+        "load_bearing_note": "Row 3 is the M1 assessment. A student who writes 'unbalanced' there has not got the central turn, whatever else they answer correctly.",
+        "serves_objectives": [
+          "LO-01",
+          "LO-08",
+          "LO-09",
+          "LO-10",
+          "LO-12",
+          "LO-13"
+        ],
+        "targets_misconceptions": [
+          "M1",
+          "M6"
+        ]
+      }
+    },
+    "exercise_2": {
+      "heading": "EXERCISE 2: FINISH TARA'S CART!",
+      "heading_token": "--w-ex-heading",
+      "heading_pt_a4": 20.0,
+      "heading_color": "#003468",
+      "heading_case": "upper",
+      "framing": [
+        "Tara's cart still needs TWO things:",
+        "1. Something so the loaded cart is easier to get moving",
+        "2. Something so the trays stop when the cart stops"
+      ],
+      "framing_rule_check": "Both requirements are stated as behaviours, never as material or part names (worksheet invariant W3).",
+      "questions": [
+        {
+          "q": "Q1",
+          "text": "What should Tara change so the loaded cart is easier to get moving? Why?",
+          "answer_prompt": "My answer:",
+          "assessment_hook": "AH-03",
+          "serves_objectives": [
+            "LO-10",
+            "LO-15"
+          ],
+          "cognitive_level": "apply",
+          "expected_answer": "Smoother or better wheels, so there is less friction between the cart and the road. Carrying less at a time would also work, because a smaller mass gets a bigger acceleration from the same push.",
+          "answer_note": "The rickshaw's inflated tyres in P11 are the planted answer."
+        },
+        {
+          "q": "Q2",
+          "text": "What should Tara add so the trays stop when the cart stops? Why?",
+          "answer_prompt": "My answer:",
+          "assessment_hook": "AH-09",
+          "serves_objectives": [
+            "LO-12"
+          ],
+          "targets_misconceptions": [
+            "M6"
+          ],
+          "cognitive_level": "apply",
+          "expected_answer": "Rope or straps to tie the load to the cart. The trays have inertia, so when the cart stops they keep moving forward unless something acts on them.",
+          "answer_note": "The rope has been in frame since P1 and is the subject of the silent panel P17."
+        },
+        {
+          "q": "Q3",
+          "text": "Could ONE single change fix both problems? Why / why not?",
+          "answer_prompt": "My answer:",
+          "assessment_hook": "AH-16",
+          "serves_objectives": [
+            "LO-08",
+            "LO-10",
+            "LO-12"
+          ],
+          "cognitive_level": "evaluate",
+          "load_bearing": true,
+          "expected_answer": "No. Making the cart roll more easily means less friction, which makes it harder to stop and makes the load MORE likely to slide forward. Easier starting and safer stopping need two different changes.",
+          "answer_note": "This is the question the comic refuses to answer (worksheet invariant W2), and the structural mirror of the reference's 'Could you use the SAME material for both parts?'. The trade-off is real: reducing friction actively worsens the inertia problem."
+        }
+      ],
+      "answer_rule": {
+        "style": "ruled line",
+        "note": "Draw a real rule. Do not emit runs of underscores — see narrative-template.json -> answer_rules."
+      }
+    },
+    "bonus": {
+      "prompt": "BONUS: Draw the cart rolling at a steady speed. Draw one arrow for Tara's push and one arrow for the friction. Make the two arrows the same length.",
+      "prompt_token": "--w-sub",
+      "prompt_pt_a4": 18.0,
+      "prompt_color": "#003468",
+      "assessment_hook": "AH-11",
+      "serves_objectives": [
+        "LO-08"
+      ],
+      "targets_misconceptions": [
+        "M1"
+      ],
+      "box": {
+        "bbox_pt": [
+          38.4,
+          676.5,
+          422.5,
+          817.3
+        ],
+        "border_color": "#9CC3E6"
+      },
+      "character_art": {
+        "tara": {
+          "bbox_pt": [
+            392.7,
+            619.7,
+            605.0,
+            842.5
+          ],
+          "note": "bleeds off the right and bottom edges, one hand on the finished cart handle, rope visibly lashed across the load"
+        },
+        "kiko": {
+          "bbox_pt": [
+            304.6,
+            648.8,
+            428.4,
+            725.3
+          ],
+          "note": "on the cart rail with the bottle cap, overlapping the draw box border"
+        }
+      },
+      "art_note": "The finished cart appears here in art — roped load, better wheels — while the written questions stay open. Same device as the reference, where Tara holds the completed tong on page 3 and never builds it in the comic.",
+      "grammar_note": "This box is where labelled force arrows enter the system for the first time. Introducing the visual grammar in a worksheet the student draws in is the cheapest possible place for it, and it de-risks issues 3 and 5, which need arrows on the comic page. See ASSUMPTIONS.md risk R1, consequence 3."
+    },
+    "folio": {
+      "text": "3",
+      "pt_a4": 15.0
+    }
+  },
+  "asset_manifest": {
+    "characters_required": [
+      "tara",
+      "suvarna_tai",
+      "kabir",
+      "kiko"
+    ],
+    "new_props": [
+      {
+        "prop": "handcart",
+        "description": "two-wheeled wooden handcart with a flat bed, a front rail and a single push handle, built from mismatched reclaimed planks",
+        "appears_in": "every comic panel",
+        "note": "Must be drawable from behind, from the side, empty and loaded. Its wheels must read as iron-rimmed wood in issue 1 so that 'better wheels' remains an open answer."
+      },
+      {
+        "prop": "woven trays and stitched bag bundles",
+        "description": "the self-help group's stock — stacked flat trays and canvas-strapped bundles of cloth bags",
+        "appears_in": "P1-P10, P14-P18"
+      },
+      {
+        "prop": "jute rope coil",
+        "description": "unused coil on the ground, then lashed across the load in the page 3 art only",
+        "appears_in": "P1, P17, page 3 art",
+        "note": "planted clue — never mentioned in dialogue"
+      },
+      {
+        "prop": "flattened bottle cap",
+        "description": "the glint Kiko dives for",
+        "appears_in": "P12, P15, page 3 art"
+      },
+      {
+        "prop": "cycle rickshaw with inflated tyres",
+        "description": "background traffic",
+        "appears_in": "P11",
+        "note": "distractor — never mentioned"
+      }
+    ],
+    "new_backgrounds": [
+      "Tai's courtyard",
+      "unpaved mohalla lane",
+      "dirt-to-tar road join",
+      "fair stall counter"
+    ],
+    "visual_grammar_gap": "Labelled force arrows are required on page 3 and have no precedent in the reference art. This is new design work, not restyling. Risk R1, consequence 3."
+  }
+}
