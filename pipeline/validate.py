@@ -34,6 +34,17 @@ def skip(rule, reason):
     SKIPPED[rule] = reason
 
 
+def registers(script):
+    """lettering_defaults holds one object per register. Skip any non-object so a
+    stray scalar is a finding, not a harness crash."""
+    for name, spec in script["lettering_defaults"].items():
+        if isinstance(spec, dict):
+            yield name, spec
+        else:
+            fail("ST005", "error", "lettering_defaults.%s" % name,
+                 "expected an object per register, found %s" % type(spec).__name__)
+
+
 def load(name):
     with open(P("pipeline", name), encoding="utf-8") as f:
         return json.load(f)
@@ -172,7 +183,7 @@ def lt_checks(tokens, script):
     # LT009 -- font allowlist
     ran("LT009")
     allow = set(tokens["fonts"]["forbidden"]["allowlist"])
-    for reg, spec in script["lettering_defaults"].items():
+    for reg, spec in registers(script):
         f = spec.get("font")
         if f and f not in allow:
             fail("LT009", "error", "lettering_defaults.%s" % reg, "font %r outside allowlist" % f)
@@ -183,7 +194,7 @@ def lt_checks(tokens, script):
     # LT010 -- register minimums (pt_ref minimum scaled to A4)
     ran("LT010")
     reg_of = {"dialogue": "speech", "emphasis": "speech", "narration": "narration", "title": "title"}
-    for reg, spec in script["lettering_defaults"].items():
+    for reg, spec in registers(script):
         key = reg_of.get(reg)
         if not key or "pt_a4" not in spec:
             continue
@@ -254,7 +265,7 @@ def lt_checks(tokens, script):
         if hexv and hexv.upper() not in palette:
             fail("LT014", "error", loc, "colour %s is not a palette token" % hexv)
 
-    for reg, spec in script["lettering_defaults"].items():
+    for reg, spec in registers(script):
         for f in ("color", "border_color"):
             check_color("lettering_defaults.%s.%s" % (reg, f), spec.get(f))
     for _, pid, s in iter_sfx(script):
@@ -368,6 +379,21 @@ def lt_checks(tokens, script):
             fail("LT020", "warning", panel["panel"],
                  "%d narration boxes in one panel" % len(panel["narration"]))
 
+    # LT022 -- a bubble sitting on the ceiling must be locked against reflow growth
+    ran("LT022")
+    r22 = next(r for r in tokens["validators"]["rules"] if r["id"] == "LT022")
+    for _, pid, d in iter_dialogue(script):
+        at_ceiling = nwords(d["text"]) == dmax
+        locked = d.get(r22["required_field"]) == r22["required_value"]
+        if at_ceiling and not locked:
+            fail("LT022", "error", "%s[%s]" % (pid, d["speaker"]),
+                 "%d words is exactly the ceiling; must declare %s: %r"
+                 % (dmax, r22["required_field"], r22["required_value"]))
+        if locked and not at_ceiling:
+            fail("LT022", "warning", "%s[%s]" % (pid, d["speaker"]),
+                 "declares reflow lock but is %d words, not at the %d ceiling"
+                 % (nwords(d["text"]), dmax))
+
 
 # ------------------------------------------------------------------ SY rules
 
@@ -479,6 +505,20 @@ def sy_checks(syl, script, beats):
         if re.search(r"\bActivity\s+6\.\d\b", text):
             fail("SY010", "warning", loc, "textbook activity number cited in reader-facing copy")
 
+    # SY013 -- friction-equals-applied-force claims must be scoped to the instance
+    ran("SY013")
+    r13 = next(r for r in syl["coverage_contract"]["rules"] if r["id"] == "SY013")
+    for loc, text in reader:
+        low = text.lower()
+        if not any(f in low for f in r13["friction_terms"]):
+            continue
+        if not any(e in low for e in r13["equality_terms"]):
+            continue
+        if not any(s in low for s in r13["scope_terms"]):
+            fail("SY013", "warning", loc,
+                 "friction stated equal to an applied force with no instance scope; "
+                 "unscoped this teaches that friction always equals the applied force")
+
     # SY012 -- coverage is scoped to the declared subset
     ran("SY012")
     if not target_lo:
@@ -505,7 +545,7 @@ def served_ids(beats):
 # ------------------------------------------------------- structural coherence
 
 def structural(tmpl, script, beats):
-    ran("ST001"); ran("ST002"); ran("ST003"); ran("ST004")
+    ran("ST001"); ran("ST002"); ran("ST003"); ran("ST004"); ran("ST005")
     geo = {}
     for pk in ("page_1", "page_2"):
         for tier in tmpl["page_layouts"][pk]["tiers"]:

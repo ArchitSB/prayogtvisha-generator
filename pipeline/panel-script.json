@@ -50,6 +50,10 @@
       "case": "upper"
     }
   },
+  "renderer_contract": {
+    "reflow_policy": "Dialogue strings are final copy. A renderer may line-break them but must never add, drop or reword. Any bubble at the LT016 ceiling must carry reflow: 'locked' (LT022).",
+    "note": "lettering_defaults holds one object per register. Scalars belong here, not there."
+  },
   "page_1": {
     "role": "comic_opening",
     "tiers": 3,
@@ -190,8 +194,9 @@
         "dialogue": [
           {
             "speaker": "suvarna_tai",
-            "text": "The ground holds it back exactly as hard as you push. Neither of you wins.",
-            "words": 15
+            "text": "The ground holds it back right now, exactly as hard as you push. Neither of you wins.",
+            "words": 17,
+            "precision_note": "'right now' scopes the claim to THIS instance. Without it a sharp student generalises to 'friction always equals the applied force', which would make acceleration impossible and contradicts B5 two panels later, where the same friction is beaten. Authoring rule generalised as SY013."
           },
           {
             "speaker": "tara",
@@ -199,7 +204,7 @@
             "words": 6
           }
         ],
-        "dialogue_note": "Phrased as 'holds it back', never 'pushes back'. See beat-sheet.json -> third_law_deferral.residue_in_this_issue.",
+        "dialogue_note": "Phrased as 'holds it back', never 'pushes back' (see beat-sheet third_law_deferral.residue_in_this_issue), and scoped to the instance with 'right now' (see SY013).",
         "sfx": [],
         "narration": []
       },
@@ -594,8 +599,9 @@
         "dialogue": [
           {
             "speaker": "kiko",
-            "text": "The bags kept going! Kiko also kept going!",
-            "words": 8
+            "text": "The bags kept going! Nobody told them to stop!",
+            "words": 9,
+            "precision_note": "Was 'Kiko also kept going!'. A flying bird is not demonstrating cargo inertia, so the original muddied the beat. The replacement keeps the accidental-truth-teller function -- 'nobody told them to stop' is inertia stated as a complaint. Kiko's third-person signature is still carried in this issue by P12 ('Shiny! Kiko WANTS!')."
           },
           {
             "speaker": "tara",
@@ -603,7 +609,7 @@
             "words": 6
           }
         ],
-        "dialogue_note": "Kiko blurts the whole of inertia without understanding it — his accidental-truth-teller function. Tara's line is the Class IX restatement: two subjects, two different states of motion.",
+        "dialogue_note": "Kiko blurts the whole of inertia without understanding it -- his accidental-truth-teller function. Tara's line is the Class IX restatement: two subjects, two different states of motion.",
         "sfx": [],
         "narration": []
       },
@@ -689,7 +695,10 @@
             "words": 20,
             "allcaps_words": [
               "CHANGES"
-            ]
+            ],
+            "at_ceiling": true,
+            "reflow": "locked",
+            "reflow_note": "Exactly at the 20-word dialogue ceiling (LT016). The renderer must break and letter this string as-is; it must not be reworded, padded or expanded during layout. If it will not fit the balloon, reduce leading or enlarge the balloon -- never add words. Enforced by LT022."
           },
           {
             "speaker": "tara",

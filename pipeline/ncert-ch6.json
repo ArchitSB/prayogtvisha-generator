@@ -1242,6 +1242,40 @@
         "severity": "error",
         "scope": "per issue",
         "note": "DECISION 3, Phase 3. Re-scopes SY002 and SY003: a chapter maps to a comic SERIES. Series-level completeness is checked separately against the issue roadmap in CLAUDE.md."
+      },
+      {
+        "id": "SY013",
+        "rule": "Any reader-facing statement that a friction force equals an applied force must be scoped to the instance by a qualifier (now, right now, this, here, while, when, at steady speed, not moving, at rest). An unscoped statement teaches that friction always equals the applied force.",
+        "severity": "warning",
+        "scope": "per comic",
+        "test": "friction_equality_is_scoped",
+        "friction_terms": [
+          "friction",
+          "holds it back",
+          "the ground holds"
+        ],
+        "equality_terms": [
+          "as hard as",
+          "same size",
+          "same length",
+          "equal",
+          "balanced",
+          "balances"
+        ],
+        "scope_terms": [
+          "right now",
+          "now",
+          "this",
+          "these",
+          "here",
+          "while",
+          "when",
+          "steady speed",
+          "not moving",
+          "at rest",
+          "just then"
+        ],
+        "rationale": "Friction equals the applied force ONLY when the object is at rest or at constant velocity. Stated without scope it makes acceleration impossible and contradicts the unbalanced-force beat. Heuristic, so warning severity -- a human confirms each hit. Raised in Phase 3 review of beat B3."
       }
     ],
     "id_inventory": {

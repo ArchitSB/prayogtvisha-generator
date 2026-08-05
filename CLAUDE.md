@@ -22,7 +22,7 @@ python3 pipeline/validate.py          # human-readable
 python3 pipeline/validate.py --json   # machine-readable
 ```
 
-Exit 0 = no errors. Last run: **0 errors, 2 advisory warnings** (both `LT021` confusables, reviewed and correct).
+Exit 0 = no errors, 1 = at least one error, 2 = harness fault. Last run: **37 rules, 0 errors, 2 advisory warnings** (both `LT021` confusables, reviewed and correct), 3 rules correctly skipped with reasons.
 
 ## Repository map
 
@@ -184,6 +184,14 @@ These govern all future issues, not just issue 1. Full write-ups in `ASSUMPTIONS
 1. **Cast stays at its depicted age.** What ages up for Class IX is the **reasoning register, not the drawing**. Tara must reason mechanistically, never merely observe — *"it moved"* is upper-primary, *"it moved because my push finally beat the friction"* is Class IX. Test: every Tara line that reports an observation must also name the mechanism or the comparison that makes it evidence. This is the **highest-value open client question** in the repo (§A20) — reversible now, expensive after art production.
 2. **Registers split rather than budgets inflated.** Dialogue ceiling 20 words (`LT016`). Formal principle statements go in **narration boxes** — `--t-narration`, 35 words (`LT018`), rectangular with a navy or amber border (`LT019`), one per panel (`LT020`), three per comic. Adults speak the plain-words version; narration carries the examinable one. Page count stays at 3; content is constrained to fit the pages. This deliberately breaks template invariant `N11` — see §A21.
 3. **A chapter is a series, not an issue.** Each issue declares 5–7 `target_objectives` and its `target_misconceptions` in the beat sheet, and coverage is checked against **that subset** (`SY012`, which also fails if any chapter objective is neither targeted nor explicitly deferred).
+
+### Physics-precision rules for dialogue
+
+Three authoring rules that came out of reviewing issue 1's script. They generalise.
+
+- **Scope every balanced-force claim to its instance** (`SY013`). "The ground holds it back **right now**, exactly as hard as you push" is true; drop *right now* and it teaches that friction always equals the applied force, which makes acceleration impossible. Friction equals the applied force only at rest or at constant velocity. See §A29.
+- **The comic-relief character may state a phenomenon but never carry a mechanism.** Kiko's behaviour is not evidence — a bird flying under its own power is not demonstrating cargo inertia. He gets *"Nobody told them to stop!"*, not an explanation. See §A30.
+- **Dialogue is final copy.** A renderer may line-break it and must never add, drop or reword. Any bubble at exactly the `LT016` ceiling declares `reflow: "locked"` (`LT022`); if it will not fit, change the leading or the balloon, never the words. See §A31.
 
 ### Issue roadmap — Chapter 6
 

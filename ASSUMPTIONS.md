@@ -319,6 +319,38 @@ Not conflicts. Errors in the delivered comic that the pipeline must not reproduc
 - **Confidence:** high
 - **Needs client confirmation:** no
 
+## A29 · Balanced-force claims must be scoped to the instance — `SY013`
+
+- **Source A says:** Beat B3 originally had Suvarna Tai say *"The ground holds it back exactly as hard as you push. Neither of you wins."* It is true of that panel.
+- **Source B says:** Stated without scope it licenses the generalisation *friction always equals the applied force*, which makes acceleration impossible — and the comic contradicts it two panels later at B5, where Tara beats the same friction and the cart moves. Friction equals the applied force **only** while the object is at rest or at constant velocity.
+- **Resolution:** Two words: *"The ground holds it back **right now**, exactly as hard as you push."* 17 words, inside the 20-word ceiling. Generalised as `SY013` (warning): any reader-facing claim that a friction force equals an applied force must carry an instance qualifier — *now, right now, this, here, while, when, at steady speed, not moving, at rest*. Heuristic by nature, so warning severity with a human confirming each hit. Narration box NB1 already satisfies it via *"At steady speed…"*.
+- **Confidence:** high *(the physics is not in question)*
+- **Needs client confirmation:** no
+
+## A30 · Kiko must not carry physics he does not demonstrate
+
+- **Source A says:** Beat B15 originally had Kiko say *"The bags kept going! Kiko also kept going!"*, which preserved his third-person signature (`characters.json → speech_register.grammar`).
+- **Source B says:** A bird in flight is not demonstrating cargo inertia. Kiko was airborne under his own power in B12; the trays slid because nothing acted on them. Putting the two in one bubble implies a shared mechanism that does not exist, in the panel whose whole job is inertia.
+- **Resolution:** *"The bags kept going! **Nobody told them to stop!**"* — 9 words. Keeps his accidental-truth-teller function (inertia stated as a complaint, by the character least able to explain it) and drops the false parallel. His third-person signature is still carried in this issue by B12's *"Shiny! Kiko WANTS!"*, so nothing is lost. General rule: **the comic-relief character may state a phenomenon but must never be the vehicle for a mechanism**, because his behaviour is not evidence.
+- **Confidence:** high
+- **Needs client confirmation:** no
+
+## A31 · Bubbles at the word ceiling are locked against reflow — `LT022`
+
+- **Source A says:** B18's first bubble is exactly 20 words, which is legal — the `LT016` ceiling is inclusive.
+- **Source B says:** A bubble on the ceiling has zero headroom. Any layout pass that rewords for fit silently breaches the budget, and nothing in the pipeline would notice.
+- **Resolution:** Added `reflow: "locked"` to that bubble plus a `renderer_contract.reflow_policy`: dialogue strings are final copy, a renderer may line-break them but must never add, drop or reword; if a locked string will not fit, reduce leading or enlarge the balloon, never add words. `LT022` (error) requires any bubble at exactly the ceiling to declare the lock, and warns if a lock is declared below the ceiling so the marker cannot rot.
+- **Confidence:** high
+- **Needs client confirmation:** no
+
+### A31a · Harness fault found while adding `LT022`
+
+- **Source A says:** `panel-script.json → lettering_defaults` holds one object per register.
+- **Source B says:** I put `reflow_policy` in it as a bare string, and three validator call sites doing `spec.get(...)` crashed the harness outright — exit 2, no results at all.
+- **Resolution:** Moved the scalar to a sibling `renderer_contract` key, and added a `registers()` guard so a non-object in that position is reported as `ST005` rather than taking the whole run down. **A validator that dies on unexpected input is worse than no validator** — it reports nothing instead of one finding. Both `SY013` and `LT022` were then negative-tested against a fixture with the pre-fix text to confirm they actually fire; both did, and both stay silent on the corrected text.
+- **Confidence:** high
+- **Needs client confirmation:** no
+
 ---
 
 ## Phase 2 gaps — syllabus

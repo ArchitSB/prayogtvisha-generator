@@ -1376,6 +1376,19 @@
         "severity": "warning",
         "message": "Domain confusable word. Both spellings are valid English, so LT015 spellcheck cannot catch these.",
         "rationale": "LT015 was written to catch the shipped 'STEAL gets hot but bends..' typo. Running it in Phase 3 proved it cannot: 'steal' is correctly spelled, so no dictionary flags it. A confusable-pairs check is the rule that actually catches that class. See ASSUMPTIONS.md §A24."
+      },
+      {
+        "id": "LT022",
+        "applies_to": [
+          "speech"
+        ],
+        "test": "at_ceiling_declares_lock",
+        "ceiling_from": "LT016",
+        "required_field": "reflow",
+        "required_value": "locked",
+        "severity": "error",
+        "message": "Dialogue at exactly the LT016 word ceiling must declare reflow: 'locked', so the renderer cannot grow it during layout.",
+        "rationale": "A bubble sitting on the ceiling has no headroom. Without an explicit lock a layout pass that rewords for fit will silently breach the budget. Added Phase 3 review."
       }
     ]
   },
