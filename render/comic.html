@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>TARA&#x27;S CART TROUBLE — Prayogtvisha</title>
+<style>
+/* Discrete weights, NOT the variable axis. Chrome's PDF printer embeds a
+   variable-font instance as unnamed Type3 outlines, which loses the family
+   name -- the same defect ASSUMPTIONS.md A6 records in the as-built comic.
+   Static instances embed as named fonts and satisfy LT009. */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Mukta:wght@200;300;400;500;600;700;800&family=Rozha+One&display=swap');
+
+:root {
+  /* named constant -- never inline 0.62 (design-tokens.json constants.usage) */
+  --render-scale-a4: 0.62;
+  --navy: #003468;
+  --ink: #231F20;
+  --outline: #000000;
+  --amber: #FFAB53;
+  --parrot-green: #B7D16D;
+  --sari-orange: #DD663B;
+  --beak-red: #F04E50;
+  --ws-chip: #003468;
+  --ws-chip-label: #FEFEFE;
+  --ws-rowlabel: #8AC0EF;
+  --ws-rule: #9CC3E6;
+  --frame: 4.5pt;
+  --t-masthead: 45.0pt;
+  --t-speech: 14.0pt;
+  --t-narration: 12.4pt;
+  --t-page-number: 15.0pt;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { background:#8a8a8a; }
+@page { size: A4 portrait; margin: 0; }
+
+.page {
+  position:relative; width:595.276pt; height:841.89pt;
+  background:#fff; overflow:hidden; margin:0 auto 18pt; page-break-after:always;
+}
+.page:last-of-type { page-break-after:auto; }
+
+/* ---------- panels ---------- */
+.panel { position:absolute; background:#F7E3CC; }
+.panel.framed { border:var(--frame) solid var(--outline); }
+.panel.open { background:transparent; }
+
+.art { position:absolute; inset:0;  width:100%; height:100%; object-fit:cover; z-index:1; }
+.ph {
+  position:absolute; inset:0; z-index:0; display:flex; flex-direction:column;
+  gap:4pt; padding:8pt; background:
+    repeating-linear-gradient(45deg,#F1E4D4 0 6pt,#EADCC9 6pt 12pt);
+  border:1.5pt dashed rgba(36,48,99,.35);
+}
+.panel.open .ph { border-style:dotted; background:
+    repeating-linear-gradient(45deg,#F6EFE6 0 6pt,#EFE6DA 6pt 12pt); }
+.ph-id { font-family:Mukta,sans-serif; font-weight:700; font-size:9pt;
+  color:var(--navy); letter-spacing:.06em; text-transform:uppercase; }
+.ph-txt { font-family:Mukta,sans-serif; font-weight:400; font-size:6.6pt;
+  line-height:1.32; color:#6a6a76; overflow:hidden; margin-top:auto; }
+.ph-note { font-family:Mukta,sans-serif; font-weight:600; font-size:6pt;
+  color:var(--sari-orange); margin-top:auto; }
+
+/* ---------- lettering ---------- */
+.lettering { position:absolute; inset:0; z-index:3; }
+
+.bub {
+  position:absolute; background:#fff; border:1.4pt solid #111;
+  border-radius:14pt; padding:4pt 6pt;
+  font-family:Mukta,sans-serif; font-weight:400;
+  font-size:var(--t-speech); line-height:1.16; color:var(--ink);
+  text-align:center; text-wrap:balance;
+}
+.bub.locked { line-height:1.10; letter-spacing:-.002em; }
+.bub b { font-weight:700; }
+/* tail: two stacked triangles give the outline+fill */
+.bub .tail, .bub .tail i {
+  position:absolute; width:0; height:0; border-style:solid;
+  border-color:transparent; border-width:0 5pt 9pt 5pt;
+}
+.bub .tail { border-bottom-color:#111; }
+.bub .tail i { border-bottom-color:#fff; left:-5pt; top:1.6pt;
+  border-width:0 5pt 9pt 5pt; }
+.bub[data-tail="down"] .tail   { bottom:-8.4pt; left:22%; transform:rotate(180deg); }
+.bub[data-tail="down-r"] .tail { bottom:-8.4pt; right:22%; transform:rotate(180deg); }
+.bub[data-tail="up"] .tail     { top:-8.4pt; left:26%; }
+.bub[data-tail="left"] .tail   { left:-8.4pt; top:38%; transform:rotate(90deg); }
+.bub[data-tail="right"] .tail  { right:-8.4pt; top:38%; transform:rotate(-90deg); }
+.bub[data-tail="none"] .tail   { display:none; }
+
+.narr {
+  position:absolute; z-index:5; background:#fff; border:1.6pt solid var(--navy);
+  padding:4pt 6pt; font-family:Mukta,sans-serif; font-weight:400;
+  font-size:var(--t-narration); line-height:1.24; color:var(--ink);
+}
+
+.sfx {
+  position:absolute; font-family:'Baloo 2',system-ui,sans-serif; line-height:.9;
+  letter-spacing:.01em; white-space:nowrap;
+  -webkit-text-stroke:1.1pt #fff; paint-order:stroke fill;
+}
+
+/* ---------- page 1 masthead ---------- */
+.masthead { position:absolute; }
+.logo { position:absolute; display:flex; align-items:center; justify-content:center;
+  border:1.5pt solid var(--navy); border-radius:3pt; background:var(--navy);
+  color:var(--amber); font-family:Mukta,sans-serif; font-weight:800;
+  font-size:7pt; text-align:center; line-height:1.1; letter-spacing:.04em; }
+.title { position:absolute; font-family:'Rozha One',serif; font-weight:400;
+  font-size:var(--t-masthead); line-height:.96; color:var(--navy);
+  text-transform:uppercase; }
+.infobox { position:absolute; border:var(--frame) solid #000;
+  font-family:Mukta,sans-serif; font-weight:400; color:#000;
+  padding:7pt 9pt; display:flex; flex-direction:column; justify-content:space-around; }
+.infobox div { display:flex; gap:22pt; }
+.folio { position:absolute; font-family:Mukta,sans-serif; font-weight:400;
+  font-size:var(--t-page-number); color:#000; }
+
+/* ---------- page 3 worksheet ---------- */
+.ws-banner { position:absolute; font-family:'Rozha One',serif;
+  font-size:45pt; line-height:1; color:var(--navy); text-transform:uppercase; }
+.ws-h { position:absolute; font-family:Mukta,sans-serif; font-weight:700;
+  font-size:20pt; color:var(--navy); text-transform:uppercase; }
+.ws-body { position:absolute; font-family:Mukta,sans-serif; font-weight:400;
+  font-size:18pt; line-height:1.28; color:#232323; }
+.ws-sub { position:absolute; font-family:Mukta,sans-serif; font-weight:700;
+  font-size:18pt; color:var(--navy); }
+.chip { position:absolute; background:var(--ws-chip); display:flex;
+  align-items:center; justify-content:center; text-align:center;
+  font-family:Mukta,sans-serif; font-weight:700; color:var(--ws-chip-label);
+  text-transform:uppercase; line-height:1.05; padding:0 4pt; }
+.vrule { position:absolute; background:var(--ws-rule); width:1.6pt; }
+.rowlab { position:absolute; font-family:Mukta,sans-serif; font-weight:700;
+  color:var(--ws-rowlabel); text-transform:uppercase; line-height:1.14;
+  display:flex; align-items:center; }
+.hrule { position:absolute; background:var(--ws-rule); height:1pt; }
+.arule { position:absolute; border-bottom:1.2pt solid #6b6b6b; }
+.drawbox { position:absolute; border:1.8pt solid var(--ws-rule); }
+.q { position:absolute; font-family:Mukta,sans-serif; font-weight:400;
+  font-size:15pt; line-height:1.22; color:#232323; }
+.qa { position:absolute; font-family:Mukta,sans-serif; font-weight:400;
+  font-size:15pt; color:#232323; }
+</style>
+</head><body>
+<!-- Generated by render/build.py from pipeline/panel-script.json and
+     pipeline/design-tokens.json. Do not hand-edit: run the builder.
+     renderer_contract: every dialogue, narration, SFX and worksheet string
+     below is copied verbatim from panel-script.json. -->
+<section class="page" id="page-1"><div class="logo" style="left:35.7pt;top:33.0pt;width:67.5pt;height:60.8pt;">PRAYOG<br>TVISHA</div><div class="title" style="left:35.7pt;top:109.8pt;width:178.1pt;font-size:39.5pt;">TARA&#x27;S<br>CART<br>TROUBLE</div><div class="infobox" style="left:27.6pt;top:255.3pt;width:175.8pt;height:104.19999999999999pt;font-size:15.0pt;"><div><span>Name:</span></div><div><span>Grade:</span><span>Roll no:</span></div><div><span>Date:</span></div></div><div class="panel framed" style="left:206.5pt;top:10.5pt;width:376.6pt;height:357.9pt;"><div class="ph"><div class="ph-id">P1 &middot; art pending</div><div class="ph-txt">Tai&#x27;s courtyard at early light. The handcart stands centre-right, loaded with a stack of woven trays and canvas-strapped bundles of stitched bags. Suvarna Tai is at frame right, cloth bag on her shoulder, reading glasses pushed up on her head, one hand raised toward the lane. Tara stands at the cart handle at frame left, one hand flat on the load, chin up, proud. Kabir sits on the low courtyard wall behind her, phone in hand, ear tilted. Kiko is perched on the cart handle. A coil of jute rope lies on the ground ...</div></div><img class="art" src="art/P1.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:338.192pt;">The district fair opens at nine, Tara.. all of it has to reach the bus stand.<span class="tail"><i></i></span></div><div class="bub" data-tail="down-r" style="left:159.42pt;top:54.279999999999994pt;width:202.18000000000004pt;">That&#x27;s why I built the cart, maa. Watch.<span class="tail"><i></i></span></div></div></div><div class="panel framed" style="left:12.4pt;top:367.9pt;width:285.90000000000003pt;height:232.60000000000002pt;"><div class="ph"><div class="ph-id">P2 &middot; art pending</div><div class="ph-txt">Low angle from behind the cart. Tara has both palms flat on the tailboard, back arched, one heel dug into the dirt, shoulder into it. The cart has not moved — the near wheel is still bedded in the same rut, and there are no motion lines anywhere in the panel. Kiko is on the handle above, head tilted, watching her strain.</div><div class="ph-note">The absence of motion lines is the whole point of the panel. Do not add speed marks.</div></div><img class="art" src="art/P2.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:152.29500000000004pt;">It&#x27;s.. not.. moving!<span class="tail"><i></i></span></div><div class="sfx" style="left:71.99400000000001pt;top:134.16pt;font-weight:400;font-size:13.7pt;color:#003468;transform:rotate(-4deg);">...creak...</div></div></div><div class="panel framed" style="left:297.8pt;top:367.9pt;width:285.09999999999997pt;height:232.60000000000002pt;"><div class="ph"><div class="ph-id">P3 &middot; art pending</div><div class="ph-txt">Tai has crouched beside the near wheel, sari pallu gathered over one arm, and is pointing at the line where the iron rim meets the packed dirt. Tara is bent over beside her, following the finger. The rut, the grit and a small ridge of soil piled against the front of the wheel are all visible.</div></div><img class="art" src="art/P3.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:254.01199999999997pt;">The ground holds it back right now, exactly as hard as you push. Neither of you wins.<span class="tail"><i></i></span></div><div class="bub" data-tail="down-r" style="left:118.24499999999998pt;top:70.52pt;width:151.855pt;">So my push is doing nothing?<span class="tail"><i></i></span></div></div></div><div class="panel framed" style="left:12.4pt;top:599.8pt;width:195.1pt;height:231.80000000000007pt;"><div class="ph"><div class="ph-id">P4 &middot; art pending</div><div class="ph-txt">Tight on Tara. Straightened up, one hand on her hip, the other turning an imaginary something over in the air. Eyes narrowed, not sulking — working. A pencil is stuck through her hair.</div></div><img class="art" src="art/P4.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:133.992pt;">Hmm.. two pushes, opposite ways, same size.. so the cart just sits there..<span class="tail"><i></i></span></div></div></div><div class="panel framed" style="left:206.5pt;top:599.8pt;width:376.6pt;height:231.80000000000007pt;"><div class="ph"><div class="ph-id">P5 &middot; art pending</div><div class="ph-txt">Wide. Tara has thrown her whole weight into the tailboard, both feet off-line behind her, and the cart has broken free — the near wheel is out of its rut, the trays have tipped back against the rail, and the first motion lines of the issue appear behind the wheels. Kiko is flapping up off the handle, indignant. Tai steps clear at frame right.</div></div><img class="art" src="art/P5.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:202.18000000000004pt;">Then I only need to beat it -- HARDER!<span class="tail"><i></i></span></div><div class="sfx" style="left:95.57600000000001pt;top:75.75200000000002pt;font-weight:700;font-size:30.4pt;color:#003468;transform:rotate(-9deg);">RUMBLE</div></div></div><div class="folio" style="right:14pt;bottom:6pt;">1</div></section>
+<section class="page" id="page-2"><div class="panel framed" style="left:12.4pt;top:10.5pt;width:171.79999999999998pt;height:189.8pt;"><div class="ph"><div class="ph-id">P6 &middot; art pending</div><div class="ph-txt">The lane out of the mohalla, unpaved. Cart rolling at a walking pace, Tara behind it with both hands on the tailboard, still pushing, face set with effort. Kabir walks alongside at frame right, half a step ahead, looking back at her hands rather than at the cart.</div></div><img class="art" src="art/P6.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:117.21599999999998pt;">It&#x27;s going! I have to keep pushing or it&#x27;ll stop!<span class="tail"><i></i></span></div></div></div><div class="panel framed" style="left:184.2pt;top:4.4pt;width:170.5pt;height:195.9pt;"><div class="ph"><div class="ph-id">P7 &middot; art pending</div><div class="ph-txt">Kabir in the near foreground, ear tilted in his signature listening attitude, eyes on the wheels. Behind him the cart and Tara continue at exactly the pace of the previous panel — same motion lines, same number, same length. Kiko rides the load.</div><div class="ph-note">The motion lines must be IDENTICAL to P6&#x27;s. The whole beat is that nothing changed.</div></div><img class="art" src="art/P7.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:148.58pt;">You&#x27;re pushing just as hard as before, though. But it isn&#x27;t speeding up at all.<span class="tail"><i></i></span></div></div></div><div class="panel framed" style="left:354.7pt;top:10.5pt;width:228.09999999999997pt;height:189.8pt;"><div class="ph"><div class="ph-id">P8 &middot; art pending</div><div class="ph-txt">Tara looking down at her own hands on the tailboard, the cart rolling on beneath them. Her expression is the one from P4 — working, not upset. The lane runs away behind her.</div></div><img class="art" src="art/P8.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:157.75199999999998pt;">Same push.. steady speed.. it should be getting faster!<span class="tail"><i></i></span></div><div class="narr" id="NB1" style="left:6.0pt;top:72.34400000000001pt;width:207.09999999999997pt;">At steady speed, Tara&#x27;s push forward and the friction from the ground are balanced. The net force is zero. Zero net force does not mean stopped -- it means no change in motion.</div></div></div><div class="panel framed" style="left:12.4pt;top:199.9pt;width:171.79999999999998pt;height:243.1pt;"><div class="ph"><div class="ph-id">P9 &middot; art pending</div><div class="ph-txt">Outside a fair stall. Half the load is gone — a stack of trays now sits on the stall counter at frame left, and the cart bed behind Tara is bare boards. She has just given the tailboard the same one-handed shove as before and the cart has shot away from her, already a body-length off, tilting. Kiko clings to the rail with both feet and every feather out.</div></div><img class="art" src="art/P9.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:89.53999999999999pt;">Whoa! Same push, empty cart -- and it jumped!<span class="tail"><i></i></span></div><div class="sfx" style="left:42.327999999999996pt;top:97.99999999999999pt;font-weight:700;font-size:30.4pt;color:#003468;transform:rotate(-9deg);">WHOOSH</div></div></div><div class="panel framed" style="left:183.2pt;top:199.9pt;width:252.10000000000002pt;height:243.1pt;"><div class="ph"><div class="ph-id">P10 &middot; art pending</div><div class="ph-txt">Kabir centre, one hand toward the loaded trays on the stall counter and the other toward the empty cart, holding the comparison in the air between them. Tara at frame left, following his hands. Tai at frame right, counting bundles, half attending. The two objects being compared must both be clearly in frame on either side of him.</div></div><img class="art" src="art/P10.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:223.65200000000004pt;">Loaded, that push barely moved it. Empty, the same push threw it. Only the load changed.<span class="tail"><i></i></span></div><div class="narr" id="NB2" style="left:6.0pt;top:67.52pt;width:231.10000000000002pt;">The same force gives a smaller acceleration to a bigger mass. The heavier the loaded cart, the more slowly the same push gets it moving.</div></div></div><div class="panel framed" style="left:434.3pt;top:199.9pt;width:148.59999999999997pt;height:243.1pt;"><div class="ph"><div class="ph-id">P11 &middot; art pending</div><div class="ph-txt">The cart crossing the lip where the dirt lane meets the tarred road — the join runs diagonally through the panel, grit and ruts on one side, smooth black tar on the other. Tara is pushing one-handed now, almost strolling. A cycle rickshaw with fat inflated tyres passes in the background, unremarked by anyone.</div></div><img class="art" src="art/P11.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:100.51199999999997pt;">On the mud I had to shove. On the tar it almost rolls itself.<span class="tail"><i></i></span></div></div></div><div class="panel open" style="left:9.6pt;top:437.4pt;width:290.4pt;height:122.60000000000002pt;"><div class="ph"><div class="ph-id">P12 &middot; art pending</div><div class="ph-txt">Kiko in flight, wings full out, breaking clear of any frame into open white and crossing what would have been the gutter. He is diving toward a glint on the tar below — a flattened bottle cap. Head cocked mid-dive.</div></div><img class="art" src="art/P12.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:159.72pt;">Shiny! Kiko WANTS!<span class="tail"><i></i></span></div><div class="sfx" style="left:75.50399999999999pt;top:41.68400000000001pt;font-weight:500;font-size:18.6pt;color:#B7D16D;transform:rotate(-8deg);">FLUTTER</div></div></div><div class="panel open" style="left:292.0pt;top:437.4pt;width:81.0pt;height:123.80000000000007pt;"><div class="ph"><div class="ph-id">P13 &middot; art pending</div><div class="ph-txt">Small open inset. Tara&#x27;s head and shoulders only, eyes wide, mouth open — caught mid-shout. Same slot as the reference&#x27;s furious-Tara inset.</div></div><img class="art" src="art/P13.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:84.0pt;">KIKO -- get off the road!<span class="tail"><i></i></span></div></div></div><div class="panel framed" style="left:12.3pt;top:442.0pt;width:270.9pt;height:383.4pt;"><div class="ph"><div class="ph-id">P14 &middot; art pending</div><div class="ph-txt">Tara has thrown herself backwards on the handle, both heels skidding on the tar, the cart pitching down at the front as it stops dead. The stack of trays is still travelling — the whole stack has slid forward off its position and is riding up against the front rail, the topmost tray already tipping over it. Kiko is out of frame above. This is the panel the page is built around visually.</div><div class="ph-note">Cart decelerating, cargo not. The two motions must read as separate: the cart&#x27;s motion lines stop at the wheels, the trays&#x27; motion lines continue forward past them.</div></div><img class="art" src="art/P14.png" alt="" onerror="this.remove()"><div class="lettering"><div class="sfx" style="left:68.094pt;top:127.296pt;font-weight:700;font-size:30.4pt;color:#003468;transform:rotate(-9deg);">SKIDDD</div></div></div><div class="panel framed" style="left:194.5pt;top:549.9pt;width:163.5pt;height:261.1pt;"><div class="ph"><div class="ph-id">P15 &middot; art pending</div><div class="ph-txt">Aftermath at the front of the cart. Trays and one canvas bundle piled hard against the front rail, one stitched bag on the tar. Tai has a steadying hand on the top tray, glasses still on her head. Kiko has landed on the rail with the bottle cap in his beak, entirely unrepentant.</div></div><img class="art" src="art/P15.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:111.24pt;">The bags kept going! Nobody told them to stop!<span class="tail"><i></i></span></div><div class="bub" data-tail="down-r" style="left:63.52499999999999pt;top:86.75999999999999pt;width:84.97500000000001pt;">The cart stopped. The trays didn&#x27;t.<span class="tail"><i></i></span></div></div></div><div class="panel framed" style="left:371.8pt;top:447.8pt;width:205.40000000000003pt;height:180.2pt;"><div class="ph"><div class="ph-id">P16 &middot; art pending</div><div class="ph-txt">Tai down on one knee restacking the trays, looking up at Tara over the top of the stack. Reading glasses still on her head, never on her eyes. Warm, not scolding. This is the principle-naming panel and she should own the frame.</div></div><img class="art" src="art/P16.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub" data-tail="down" style="left:6.0pt;top:4.0pt;width:180.68800000000005pt;">Nothing changes what it is doing on its own, beta. Something has to make it change.<span class="tail"><i></i></span></div><div class="narr" id="NB3" style="left:6.0pt;top:83.75999999999999pt;width:184.40000000000003pt;">Every object keeps doing what it is already doing -- staying still, or moving at the same speed in the same direction -- unless a net force acts on it. This resistance to change is called inertia.</div></div></div><div class="panel framed" style="left:371.8pt;top:628.0pt;width:205.40000000000003pt;height:182.89999999999998pt;"><div class="ph"><div class="ph-id">P17 &middot; art pending</div><div class="ph-txt">Silent. Close on the coil of jute rope on the tar beside the cart wheel, with Tara&#x27;s hand resting on it — not lifting it. The wheel rim and a patch of grit are in the same frame. No faces.</div></div><img class="art" src="art/P17.png" alt="" onerror="this.remove()"><div class="lettering"></div></div><div class="panel open" style="left:446.6pt;top:594.5pt;width:143.39999999999998pt;height:236.5pt;"><div class="ph"><div class="ph-id">P18 &middot; art pending</div><div class="ph-txt">Tara from behind, over the shoulder, three-quarter back view, hand on hip, looking at the restacked cart. The reader stands where she stands. Her largest bubble on the page, tail running off the bottom edge. Same staging as the reference&#x27;s closing panel.</div></div><img class="art" src="art/P18.png" alt="" onerror="this.remove()"><div class="lettering"><div class="bub locked" data-tail="down" data-locked="true" style="left:6.0pt;top:4.0pt;width:131.39999999999998pt;">So a push doesn&#x27;t keep it going -- a push CHANGES what it&#x27;s doing. And a heavier load needs more push.<span class="tail"><i></i></span></div><div class="bub" data-tail="down-r" style="left:53.39999999999998pt;top:114.2pt;width:84.0pt;">I know what this cart still needs NOW!!<span class="tail"><i></i></span></div></div></div><div class="logo" style="left:9.8pt;bottom:12pt;width:33.8pt;height:30pt;font-size:5pt;">PRAYOG<br>TVISHA</div><div class="folio" style="right:14pt;bottom:6pt;">2</div></section>
+<section class="page" id="page-3"><div class="logo" style="left:25.6pt;top:29.2pt;width:67.5pt;height:60.8pt;">PRAYOG<br>TVISHA</div><div class="ws-banner" style="left:107.1pt;top:39.2pt;width:450.17599999999993pt;font-size:34.0pt;white-space:nowrap;">LET&#x27;S THINK LIKE TARA !</div><div class="ws-h" style="left:38pt;top:148pt;">EXERCISE 1: WHAT DID TARA SEE?</div><div class="ws-body" style="left:38pt;top:176pt;width:520pt;font-size:13pt;">Fill in the table using what Tara, Kabir and Maa discovered! In the second column, write which thing pushes or pulls which.</div><div class="chip" style="left:38.2pt;top:224.0pt;width:196.0pt;height:32.0pt;font-size:13pt;">SITUATION</div><div class="chip" style="left:238.2pt;top:224.0pt;width:116.0pt;height:32.0pt;font-size:13pt;">FORCES ACTING</div><div class="chip" style="left:358.2pt;top:224.0pt;width:110.0pt;height:32.0pt;font-size:11pt;">BALANCED OR UNBALANCED</div><div class="chip" style="left:472.2pt;top:224.0pt;width:96.0pt;height:32.0pt;font-size:13pt;">WHAT HAPPENS</div><div class="rowlab" style="left:42.2pt;top:264.0pt;width:188.0pt;height:44.0pt;font-size:9.5pt;">LOADED CART, TARA PUSHING, NOT MOVING</div><div class="rowlab" style="left:42.2pt;top:308.0pt;width:188.0pt;height:44.0pt;font-size:9.5pt;">TARA PUSHES HARDER, CART STARTS MOVING</div><div class="hrule" style="left:38.2pt;top:308.0pt;width:530.0pt;"></div><div class="rowlab" style="left:42.2pt;top:352.0pt;width:188.0pt;height:44.0pt;font-size:9.5pt;">CART ROLLING AT STEADY SPEED, TARA STILL PUSHING</div><div class="hrule" style="left:38.2pt;top:352.0pt;width:530.0pt;"></div><div class="rowlab" style="left:42.2pt;top:396.0pt;width:188.0pt;height:44.0pt;font-size:9.5pt;">TARA STOPS SUDDENLY, TRAYS SLIDE FORWARD</div><div class="hrule" style="left:38.2pt;top:396.0pt;width:530.0pt;"></div><div class="vrule" style="left:236.2pt;top:264.0pt;height:176.0pt;"></div><div class="vrule" style="left:356.2pt;top:264.0pt;height:176.0pt;"></div><div class="vrule" style="left:470.2pt;top:264.0pt;height:176.0pt;"></div><div class="ws-h" style="left:38pt;top:462.0pt;">EXERCISE 2: FINISH TARA&#x27;S CART!</div><div class="ws-body" style="left:38pt;top:488.0pt;width:520pt;font-size:13pt;">Tara&#x27;s cart still needs TWO things:</div><div class="ws-body" style="left:38pt;top:505.0pt;width:520pt;font-size:13pt;">1. Something so the loaded cart is easier to get moving</div><div class="ws-body" style="left:38pt;top:522.0pt;width:520pt;font-size:13pt;">2. Something so the trays stop when the cart stops</div><div class="q" style="left:38pt;top:549.0pt;width:520pt;font-size:12.5pt;"><b>Q1:</b> What should Tara change so the loaded cart is easier to get moving? Why?</div><div class="qa" style="left:38pt;top:565.0pt;font-size:12.5pt;">My answer:</div><div class="arule" style="left:112pt;top:565.0pt;width:446pt;height:14pt;"></div><div class="q" style="left:38pt;top:591.0pt;width:520pt;font-size:12.5pt;"><b>Q2:</b> What should Tara add so the trays stop when the cart stops? Why?</div><div class="qa" style="left:38pt;top:607.0pt;font-size:12.5pt;">My answer:</div><div class="arule" style="left:112pt;top:607.0pt;width:446pt;height:14pt;"></div><div class="q" style="left:38pt;top:633.0pt;width:520pt;font-size:12.5pt;"><b>Q3:</b> Could ONE single change fix both problems? Why / why not?</div><div class="qa" style="left:38pt;top:649.0pt;font-size:12.5pt;">My answer:</div><div class="arule" style="left:112pt;top:649.0pt;width:446pt;height:14pt;"></div><div class="ws-sub" style="left:38pt;top:679.0pt;width:340.7pt;font-size:12.0pt;line-height:1.24;">BONUS: Draw the cart rolling at a steady speed. Draw one arrow for Tara&#x27;s push and one arrow for the friction. Make the two arrows the same length.</div><div class="drawbox" style="left:38.4pt;top:731.64pt;width:384.1pt;height:86.25pt;"></div><div class="panel open" style="left:392.7pt;top:619.7pt;width:202.57599999999996pt;height:222.18999999999994pt;"><div class="ph"><div class="ph-id">W3-tara-kiko &middot; art pending</div><div class="ph-txt">bleeds off the right and bottom edges, one hand on the finished cart handle, rope visibly lashed across the load on the cart rail with the bottle cap, overlapping the draw box border</div><div class="ph-note">worksheet art</div></div><img class="art" src="art/W3-tara-kiko.png" alt="" onerror="this.remove()"></div><div class="folio" style="right:14pt;bottom:6pt;">3</div></section>
+</body></html>
