@@ -6,7 +6,7 @@ A reproducible pipeline that generates NCERT-aligned educational comics for **Pr
 
 ## Status
 
-**Phases 1–3 complete. Issue 1 (*TARA'S CART TROUBLE*) has a full beat sheet, panel script and worksheet, passing all 34 executable validators with 0 errors.**
+**Phases 1–3 complete. Issue 1 (*TARA'S CART TROUBLE*) has a full beat sheet, panel script and worksheet, passing all 37 executable validators with 0 errors.**
 
 | Phase | Scope | State |
 |---|---|---|
@@ -107,7 +107,9 @@ pt_a4 = round(pt_ref * RENDER_SCALE_A4, 1)
 
 **Never inline `0.62`.** Read `constants.RENDER_SCALE_A4`.
 
-Three independent slots confirm the factor against the delivered comic: speech `22 → 13.6` vs 14.0 measured, masthead `72 → 44.6` vs 45.0, large SFX `48 → 29.8` vs 30.4. All within 3%. Full derivation in `ASSUMPTIONS.md` §A3.
+Three independent slots confirm the factor against the delivered comic: speech `22 → 13.64` vs 14.0 measured, masthead `72 → 44.6` vs 45.0, large SFX `48 → 29.8` vs 30.4. All within 3%. Full derivation in `ASSUMPTIONS.md` §A3.
+
+Rounding has a guard: `13.64` becomes **13.7**, not 13.6, because 22pt_ref is also the speech and SFX register minimum and `canvas.rounding` forbids rounding below a minimum. Phase 1 got this wrong and `LT010` caught it — see §A25.
 
 SPEC also contains a *second*, incompatible title scale (80/56/44/36pt in §01 and §07). It is retained as `deprecated_title_scale` for traceability and must not be used — it predicts a 49.6pt masthead against the 45pt actually shipped.
 
