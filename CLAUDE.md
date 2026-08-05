@@ -6,14 +6,19 @@ A reproducible pipeline that generates NCERT-aligned educational comics for **Pr
 
 ## Status
 
-**Phases 1–3 complete. Issue 1 (*TARA'S CART TROUBLE*) has a full beat sheet, panel script and worksheet, passing all 37 executable validators with 0 errors.**
+**Phases 1–6 complete. Issue 1 (*TARA'S CART TROUBLE*) has a full beat sheet, panel script and worksheet, passing all 37 executable validators with 0 errors.**
 
 | Phase | Scope | State |
 |---|---|---|
 | 1 | Extract every machine-checkable constraint from the three reference PDFs into JSON | done |
 | 2 | Syllabus grounding — Class IX Ch 6 objectives, activities, misconceptions, assessment hooks | done |
 | 3 | Beat sheet, panel script and worksheet for issue 1, mapped onto objective and misconception IDs | done |
-| 4 | Productionise the validator; art generation | not started |
+| 4 | Validator harness — 37 rules over LT/SY/ST families | done (`pipeline/validate.py`) |
+| 5 | Renderer — `comic.html` + A4 `comic.pdf` from the panel script | done (`render/build.py`) |
+| 6 | Image prompt spec — 5 sheets + 18 panels + worksheet art | done (`render/image-prompts.md`) |
+
+Phases 4–6 were built against a 90-minute deadline. [README.md](README.md) states plainly what
+was cut and what defects are known. Art is not generated — prompts only.
 
 Run the self-check at any time:
 
@@ -41,6 +46,11 @@ pipeline/beat-sheet.json                 issue 1 — target_objectives, 18 beats
 pipeline/panel-script.json               issue 1 — per-panel composition, dialogue, SFX, narration,
                                          the page 3 worksheet, asset manifest
 pipeline/validate.py                     self-check harness: runs the LT + SY + ST rule sets
+render/build.py                          panel-script.json -> comic.html (never hand-edit the html)
+render/comic.html · comic.pdf            rendered issue 1, A4 x 3 pages
+render/image-prompts.md                  generated prompt spec: 5 sheets, 18 panels, worksheet art
+render/art/                              drop P1.png .. P18.png here; renderer picks them up
+README.md                                project overview, architecture, what is not done and why
 pipeline/prompts/                         (empty — Phase 4)
 output/panels/                            (empty — Phase 4)
 references/                               (empty — the PDFs currently live at the repo root)
